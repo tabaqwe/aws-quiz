@@ -1,0 +1,164 @@
+{
+  "date": "2026-11-29",
+  "title": "Daily CLF-C02 quiz — 2026-11-29",
+  "questions": [
+    {
+      "domain": "Cloud Concepts",
+      "q": "After moving to AWS, a logistics company keeps having the same kinds of incidents every few weeks. It wants a practice for finding and removing the root causes of recurring incidents, plus event management and service continuity so that its applications keep meeting agreed availability targets. Which AWS Cloud Adoption Framework (AWS CAF) perspective provides these capabilities?",
+      "options": [
+        "Governance",
+        "Operations",
+        "Security",
+        "Platform"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Ask whether this is about steering the cloud program, or about keeping live workloads healthy every day.",
+      "explanation": "The Operations perspective includes event management, incident and problem management, and availability and continuity management, which keep workloads running at agreed service levels. Governance covers program and project management, benefits management, risk and cloud financial management for the transformation itself, not running workloads day to day.",
+      "homework": true,
+      "reviewOf": "2026-11-10#1"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "An IAM user belongs to a group whose policy allows ec2:*. An inline policy on the same user has a statement that denies ec2:TerminateInstances on all resources, with no conditions. The user signs in to the console with MFA and tries to terminate an instance. What happens?",
+      "options": [
+        "The request is allowed, because the user authenticated with MFA",
+        "The request is allowed, because group policies take precedence over inline user policies",
+        "The request is allowed, because the allow (ec2:*) is broader than the deny",
+        "The request is denied, because an explicit deny overrides any allow"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Signing in with MFA only changes the outcome if some policy has a condition that checks for MFA. Does this deny have one?",
+      "explanation": "In IAM policy evaluation an explicit deny always wins over any allow, whichever policy it is in, so TerminateInstances is denied. Using MFA does not override a deny; it only matters when a policy statement has an aws:MultiFactorAuthPresent condition, and this deny has no conditions at all.",
+      "homework": true,
+      "reviewOf": "2026-11-10#2"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's rule is that no security group may allow inbound SSH (port 22) from 0.0.0.0/0. It needs every security group checked as soon as it is changed, a recorded history of each security group's settings over time, and violations corrected automatically. Which solution meets all of these requirements?",
+      "options": [
+        "Review the AWS Trusted Advisor 'Security Groups - Specific Ports Unrestricted' check every week",
+        "Use Amazon GuardDuty to detect SSH brute-force attempts",
+        "Use an AWS Config rule with automatic remediation through AWS Systems Manager Automation",
+        "Turn on VPC Flow Logs and review rejected SSH traffic"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Trusted Advisor can spot the problem, but which service keeps a configuration timeline per resource and can trigger a fix when a change happens?",
+      "explanation": "AWS Config records each security group's configuration history, evaluates rules such as restricted-ssh whenever the resource changes, and can run Systems Manager Automation to remove the offending rule. Trusted Advisor's check flags open ports as a best-practice recommendation, but it provides no per-resource configuration history and does not automatically remediate against your own rules.",
+      "homework": true,
+      "reviewOf": "2026-11-10#3"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A gaming company is building a cloud-rendered game for smartphones on 5G networks. Game servers must run so close to the players' mobile network that round-trip latency is in the single-digit milliseconds, without traffic leaving the carrier's network to reach a Region. Which AWS infrastructure option fits best?",
+      "options": [
+        "AWS Wavelength Zones",
+        "AWS Local Zones",
+        "AWS Outposts",
+        "Amazon CloudFront edge locations"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "One option is built into telecommunications providers' 5G networks.",
+      "explanation": "AWS Wavelength embeds AWS compute and storage inside communications service providers' 5G networks, so traffic from mobile devices reaches the application without leaving the carrier network. Local Zones place AWS infrastructure near large metro areas for low latency to end users generally, but they sit outside the mobile carrier's network."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A law firm must keep scanned case files for 10 years to meet regulations. The files are almost never read, and when an auditor does request one, a retrieval time of up to 48 hours is acceptable. Which Amazon S3 storage class stores this data at the lowest cost?",
+      "options": [
+        "S3 Standard-Infrequent Access",
+        "S3 Glacier Instant Retrieval",
+        "S3 One Zone-Infrequent Access",
+        "S3 Glacier Deep Archive"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The firm can wait hours or even days for a file, so it does not need to pay for fast access.",
+      "explanation": "S3 Glacier Deep Archive is the lowest-cost S3 storage class, designed for long-term retention of rarely accessed data with retrieval within 12 hours (standard) or 48 hours (bulk). S3 Glacier Instant Retrieval returns data in milliseconds, but its storage price is higher, which this firm does not need to pay."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A security team wants administrators to get an interactive shell on Amazon EC2 instances in private subnets without opening inbound SSH ports, running bastion hosts or managing SSH keys, and with every session logged. Which AWS service should it use?",
+      "options": [
+        "AWS Direct Connect",
+        "AWS Systems Manager Session Manager",
+        "Amazon EC2 Instance Connect with a public IP address on each instance",
+        "AWS Client VPN"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Look for the option that works through an agent on the instance instead of inbound network access.",
+      "explanation": "Systems Manager Session Manager gives browser or CLI shell access through the SSM Agent, with no inbound ports, bastion hosts or SSH keys, and can log session activity to Amazon S3 or CloudWatch Logs. AWS Client VPN gives users network access to the VPC, but administrators would still need open SSH ports and keys on the instances."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A retailer has thousands of Amazon S3 buckets created by different teams over many years. Before an audit it must find out which buckets contain personally identifiable information such as credit card numbers and passport numbers. Which AWS service automates this discovery?",
+      "options": [
+        "Amazon GuardDuty",
+        "Amazon Inspector",
+        "Amazon Macie",
+        "Amazon Detective"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "You are looking for sensitive data inside objects, not for threats or software vulnerabilities.",
+      "explanation": "Amazon Macie uses machine learning and pattern matching to discover and report sensitive data, such as PII and financial data, in Amazon S3. Amazon GuardDuty detects threats such as suspicious API calls or compromised credentials, but it does not inspect object contents for sensitive data."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "An operations team is reviewing its workloads against the Operational Excellence pillar of the AWS Well-Architected Framework. Which TWO are design principles of this pillar? (Choose two.)",
+      "options": [
+        "Perform operations as code",
+        "Protect data in transit and at rest",
+        "Stop guessing capacity",
+        "Make frequent, small, reversible changes",
+        "Analyze and attribute expenditure"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "hint": "Think about how teams run, change and improve workloads, not how they secure them or pay for them.",
+      "explanation": "Operational Excellence design principles include performing operations as code and making frequent, small, reversible changes, along with refining procedures often and anticipating failure. Protecting data in transit and at rest belongs to the Security pillar, stopping capacity guessing to Reliability, and analyzing expenditure to Cost Optimization."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company runs steady compute usage that it expects to keep for three years, but it often changes EC2 instance families and Regions and is moving some services to AWS Fargate and AWS Lambda. It wants the largest commitment-based discount that still applies automatically across all of these changes. Which option should it buy?",
+      "options": [
+        "EC2 Instance Savings Plans",
+        "Compute Savings Plans",
+        "Standard Reserved Instances",
+        "Spot Instances"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "One commitment option is tied to an instance family in a single Region; the other follows your spend wherever it goes.",
+      "explanation": "Compute Savings Plans apply to EC2 usage regardless of instance family, size, Region, operating system or tenancy, and also cover AWS Fargate and AWS Lambda. EC2 Instance Savings Plans give a somewhat larger discount, but only for a chosen instance family in one Region, so they would not follow the company's changes."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company has tagged all of its resources with the key 'Project'. The finance team opens AWS Cost Explorer to group costs by project, but the Project tag does not appear as an option. What must the company do?",
+      "options": [
+        "Enable AWS CloudTrail in all Regions",
+        "Move each project into its own organizational unit in AWS Organizations",
+        "Upgrade to the AWS Business Support plan",
+        "Activate 'Project' as a cost allocation tag in the AWS Billing and Cost Management console"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Tags on resources are not automatically used for billing reports. Something has to be switched on first.",
+      "explanation": "User-defined tags must be activated as cost allocation tags in the Billing and Cost Management console before they can be used to group and filter costs in Cost Explorer and cost reports. Reorganizing accounts into OUs changes account structure, but it does not make resource tags available for cost grouping."
+    }
+  ]
+}
