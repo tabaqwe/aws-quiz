@@ -1,0 +1,164 @@
+{
+  "date": "2026-11-30",
+  "title": "Daily CLF-C02 quiz — 2026-11-30",
+  "questions": [
+    {
+      "domain": "Security & Compliance",
+      "q": "A company runs its CI/CD pipeline in a central tooling account. The pipeline must deploy AWS CloudFormation stacks into 15 workload accounts in the same AWS Organization. The security team forbids long-term access keys and does not want separate IAM users created in each workload account. What should the company do?",
+      "options": [
+        "Add a resource-based policy to every resource in the workload accounts that allows the tooling account",
+        "Create a deployment IAM role in each workload account that trusts the tooling account, and have the pipeline assume it with AWS STS to get temporary credentials",
+        "Create an IAM user with access keys in each workload account and store the keys in the pipeline",
+        "Attach a service control policy (SCP) to the workload accounts that grants the tooling account deployment permissions"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Think about how one account's principal can temporarily 'become' someone inside another account, for any kind of resource.",
+      "explanation": "Cross-account access is done with an IAM role in each target account whose trust policy allows the tooling account; the pipeline calls sts:AssumeRole and gets short-lived credentials. Resource-based policies only exist for some services (such as S3 buckets or KMS keys) and would have to be maintained resource by resource, so they don't cover creating arbitrary CloudFormation resources; SCPs never grant permissions.",
+      "homework": true,
+      "reviewOf": "2026-11-10#4"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "An HR department wants to automate employee onboarding: create the user's directory account, then order a laptop and add the user to payroll in parallel, then pause until the new hire's manager approves access to finance systems (which can take several days). Failed steps must be retried automatically, and HR wants a visual view of where each new hire's onboarding currently stands. Which AWS service should coordinate this process?",
+      "options": [
+        "Amazon Simple Notification Service (Amazon SNS)",
+        "Amazon Simple Queue Service (Amazon SQS)",
+        "Amazon EventBridge",
+        "AWS Step Functions"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Something has to remember which step each onboarding is on, including while it waits days for a person.",
+      "explanation": "AWS Step Functions runs state machines with sequential and parallel steps, built-in retries and error handling, wait-for-callback steps for human approval, and a visual execution history. Amazon SNS only pushes a message out to subscribers; it keeps no workflow state, ordering, retries per step or long waits for approval.",
+      "homework": true,
+      "reviewOf": "2026-11-10#5"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A retailer has 25 VPCs in several AWS accounts in one Region, and 12 branch offices that each connect to AWS with a Site-to-Site VPN. Today every VPC is peered with many others, and adding a new VPC means creating and routing a dozen new peering connections. The retailer wants a hub-and-spoke design where each VPC and VPN attaches once to a central hub. Which service should it use?",
+      "options": [
+        "AWS Transit Gateway",
+        "AWS Direct Connect",
+        "More VPC peering connections with larger route tables",
+        "An internet gateway in each VPC"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "You need a regional router that VPCs and VPNs plug into, not a faster cable to the data center.",
+      "explanation": "AWS Transit Gateway acts as a central regional hub: VPCs (across accounts) and VPN or Direct Connect connections each attach once, and routing between them is managed centrally. AWS Direct Connect is only a dedicated private link between on-premises and AWS; it does not route traffic between VPCs or replace a peering mesh.",
+      "homework": true,
+      "reviewOf": "2026-11-10#6"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "An online bookstore wants to show each shopper real-time 'recommended for you' titles based on their browsing and purchase history, and update the suggestions as shoppers click. The company has no machine learning experts and wants a fully managed service that uses the same kind of technology as Amazon.com. Which AWS service should it use?",
+      "options": [
+        "Amazon Comprehend",
+        "Amazon Rekognition",
+        "Amazon Personalize",
+        "Amazon Textract"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The goal is predicting what a user is likely to want next, not understanding text or images.",
+      "explanation": "Amazon Personalize is a managed ML service that builds real-time, individualized recommendations from user interaction data without ML expertise. Amazon Comprehend extracts sentiment, entities and key phrases from text; it does not generate product recommendations."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A solutions architect is explaining how Amazon EC2 security groups differ from network ACLs. Which TWO statements describe security groups? (Choose two.)",
+      "options": [
+        "They are stateful: return traffic for an allowed inbound request is automatically allowed",
+        "They are stateless, so return traffic must be explicitly allowed by a separate rule",
+        "Their rules are evaluated in number order, starting with the lowest numbered rule",
+        "They support allow rules only; you cannot write a rule that explicitly denies traffic",
+        "They can contain explicit deny rules to block a specific IP address range"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "hint": "Two of the choices describe one firewall type that sits on the instance; the other three describe the subnet-level one.",
+      "explanation": "Security groups act at the instance (network interface) level, are stateful and contain allow rules only, all evaluated together. Being stateless, using numbered rule order and allowing explicit deny rules are characteristics of network ACLs, which act at the subnet level."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company with 30 AWS accounts in AWS Organizations wants its 2,000 employees to sign in once with their existing corporate identity provider (Microsoft Entra ID) and then access the AWS accounts they need with centrally assigned permissions. It does not want to create IAM users in any account. Which AWS service should it use?",
+      "options": [
+        "Amazon Cognito user pools",
+        "IAM users with the same password in every account",
+        "AWS Security Hub",
+        "AWS IAM Identity Center"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "This is workforce sign-in for employees across many accounts, not sign-up for an app's customers.",
+      "explanation": "AWS IAM Identity Center provides single sign-on for the workforce across all accounts in AWS Organizations, can federate with an external identity provider such as Microsoft Entra ID, and assigns access through permission sets. Amazon Cognito is built for customer (end-user) identities in web and mobile apps, not for employee access to AWS accounts."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A concert-ticketing website is nearly idle most of the week, but when a popular tour goes on sale its traffic rises 50-fold within minutes and then drops back an hour later. On AWS, the company configures its resources to be added automatically as demand rises and removed as it falls, so it pays only for what it uses. Which cloud computing concept does this describe?",
+      "options": [
+        "Fault tolerance",
+        "Elasticity",
+        "Economies of scale",
+        "Data sovereignty"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Focus on capacity following demand both up and down, automatically.",
+      "explanation": "Elasticity is the ability to acquire resources when you need them and release them when you don't, matching capacity to demand in near real time. Fault tolerance is about keeping a system running when components fail, not about scaling capacity up and down with load."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "An architecture team is reviewing a payments workload against the Reliability pillar of the AWS Well-Architected Framework. Which of the following is a design principle of the Reliability pillar?",
+      "options": [
+        "Go global in minutes",
+        "Implement a strong identity foundation",
+        "Automatically recover from failure",
+        "Analyze and attribute expenditure"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Which principle is about the workload healing itself when something breaks?",
+      "explanation": "Reliability design principles include automatically recovering from failure, testing recovery procedures, scaling horizontally, stopping guessing capacity and managing change through automation. 'Go global in minutes' is a Performance Efficiency principle, 'Implement a strong identity foundation' belongs to Security, and 'Analyze and attribute expenditure' to Cost Optimization."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company suspects that many of its Amazon EC2 instances, Amazon EBS volumes and AWS Lambda functions are over-provisioned. It wants AWS to analyze historical utilization metrics with machine learning and recommend better instance types, EBS volume types and Lambda memory sizes to lower cost. Which AWS service should it use?",
+      "options": [
+        "AWS Compute Optimizer",
+        "AWS Budgets",
+        "AWS Pricing Calculator",
+        "AWS Cost and Usage Report"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "You need right-sizing advice based on how resources are actually used, not alerts, estimates or raw billing data.",
+      "explanation": "AWS Compute Optimizer analyzes utilization metrics with machine learning and recommends optimal configurations for EC2 instances, Auto Scaling groups, EBS volumes, Lambda functions and more. AWS Budgets only tracks spending or usage against thresholds you set and alerts you; it does not recommend resource sizes."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company plans to migrate 200 applications to AWS but its IT staff has little cloud experience. It wants to hire an outside consulting firm that AWS has validated for migration expertise to plan and carry out the work. Where should the company look?",
+      "options": [
+        "AWS re:Post",
+        "AWS Trusted Advisor",
+        "AWS Partner Network (AWS Partners)",
+        "AWS Health Dashboard"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "You want a company that can be hired to do the work, not a forum or an automated check.",
+      "explanation": "The AWS Partner Network includes consulting and services partners, many with validated AWS competencies such as Migration, that customers can hire to plan and run projects. AWS re:Post is a community Q&A site where you can get answers to questions, but it does not provide a firm to deliver a migration."
+    }
+  ]
+}
