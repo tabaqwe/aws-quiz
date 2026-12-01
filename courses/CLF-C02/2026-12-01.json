@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-01",
+  "title": "Daily CLF-C02 quiz — 2026-12-01",
+  "questions": [
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A pharmaceutical research company is building a knowledge graph that links drugs, genes, proteins, diseases and clinical trials. Researchers need interactive queries such as \"find every path of up to four links between this drug and that disease\", returning results in milliseconds as new research data is added. Which AWS database service is the best fit?",
+      "options": [
+        "Amazon Redshift",
+        "Amazon DynamoDB",
+        "Amazon Neptune",
+        "Amazon RDS for PostgreSQL"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The key data here isn't the rows themselves but the many-hop links between them. Which engine is built to traverse relationships, not to aggregate huge tables?",
+      "explanation": "Amazon Neptune is a managed graph database designed for fast traversals of highly connected data, such as paths across several relationships in a knowledge graph. Amazon Redshift is a columnar data warehouse optimized for analytic aggregations (sums, trends, reports) over large datasets, not low-latency multi-hop relationship queries.",
+      "homework": true,
+      "reviewOf": "2026-11-10#7"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company is moving a commercial database to Amazon EC2 using licenses it already owns. The vendor's terms say the software may run only on servers fully dedicated to the company, and fees are based on the number of physical cores, which must be reported to auditors. Which EC2 purchasing option lets the company meet these terms?",
+      "options": [
+        "Dedicated Hosts",
+        "Spot Instances",
+        "Dedicated Instances",
+        "On-Demand Instances on shared tenancy covered by a Compute Savings Plan"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Cheap spare capacity doesn't help with licensing. Which option hands you an entire physical server whose sockets and cores you can see?",
+      "explanation": "EC2 Dedicated Hosts give you a whole physical server, with visibility into its sockets and physical cores, so you can bring per-core or per-socket licenses and prove compliance. Spot Instances are only a discounted pricing model for spare, interruptible capacity on shared hardware; they give no control over or visibility into the physical server (and Dedicated Instances, while single-tenant, also don't expose cores).",
+      "homework": true,
+      "reviewOf": "2026-11-10#8"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company has 80 member accounts whose spending patterns differ widely and change with seasons, so the finance team cannot pick sensible fixed dollar limits for each account and service. It wants AWS to learn each account's normal spending, flag unusual increases, show which service, Region and usage type caused them, and send a daily email summary. Which AWS tool should it use?",
+      "options": [
+        "AWS Trusted Advisor cost optimization checks",
+        "AWS Budgets with a fixed monthly budget per account",
+        "AWS Cost and Usage Report delivered to Amazon S3",
+        "AWS Cost Anomaly Detection"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Look for the tool that compares spending to its own learned history, rather than checking resources against a best-practice list.",
+      "explanation": "AWS Cost Anomaly Detection uses machine learning to learn normal spending patterns, detects unusual spend, gives a root-cause breakdown (service, account, Region, usage type) and sends individual alerts or daily/weekly summaries. Trusted Advisor's cost checks look for idle or underused resources and savings opportunities against best practices; they don't detect spending spikes compared with historical patterns.",
+      "homework": true,
+      "reviewOf": "2026-11-10#9"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company wants to move its on-premises Oracle database to Amazon Aurora PostgreSQL. The database must stay online for users during the move, with only a few minutes of downtime at cutover, and the schema and stored procedures need converting to the new engine. Which AWS service should it use?",
+      "options": [
+        "AWS DataSync",
+        "AWS Database Migration Service (AWS DMS) with its schema conversion capability",
+        "AWS Application Migration Service",
+        "AWS Storage Gateway"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The job involves both changing database engines and keeping the source and target in sync until cutover.",
+      "explanation": "AWS DMS migrates databases with minimal downtime by continuously replicating changes from source to target, and DMS Schema Conversion (or the AWS Schema Conversion Tool) converts the schema and code for heterogeneous moves like Oracle to Aurora PostgreSQL. AWS Application Migration Service rehosts whole servers as-is, so it would not change the database engine."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A genomics lab needs to run hundreds of thousands of compute-intensive analysis jobs each month. Some jobs run for many hours, and they must be queued, prioritized and run on EC2 or Spot capacity that AWS provisions and scales automatically based on the jobs waiting. The lab does not want to install or manage its own job scheduler. Which service fits best?",
+      "options": [
+        "AWS Lambda",
+        "Amazon EventBridge Scheduler",
+        "AWS Step Functions",
+        "AWS Batch"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Notice the job length and the word 'queued'. Which service is a managed scheduler for large-scale batch computing?",
+      "explanation": "AWS Batch manages job queues and scheduling and dynamically provisions the right amount of EC2 (including Spot) or Fargate capacity for batch jobs of any length. AWS Lambda functions are limited to 15 minutes per invocation, so it can't run multi-hour jobs."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A healthcare startup will store protected health information on AWS. Before it does, its compliance officer must review AWS's SOC 2 report and accept the AWS Business Associate Addendum (BAA) for the account. Where can the company do both, on demand, from the AWS Management Console?",
+      "options": [
+        "AWS Artifact",
+        "AWS Audit Manager",
+        "AWS Security Hub",
+        "AWS Config conformance packs"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "You need AWS's own compliance documents and agreements, not a tool that assesses your resources.",
+      "explanation": "AWS Artifact is the self-service portal for AWS compliance reports (such as SOC and PCI reports) and for reviewing and accepting agreements such as the BAA. AWS Audit Manager collects evidence about your own AWS usage to help you prepare for audits; it doesn't provide AWS's reports or agreements."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "An online retailer suffered a large DDoS attack on its website last holiday season, and its AWS bill spiked as Auto Scaling added capacity. It now wants 24/7 access to AWS DDoS experts during attacks, advanced detection for its CloudFront and Application Load Balancer resources, and credits for scaling charges caused by DDoS attacks. Which service should it subscribe to?",
+      "options": [
+        "AWS Shield Standard",
+        "Amazon GuardDuty",
+        "AWS Shield Advanced",
+        "AWS WAF with rate-based rules only"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "One version of this protection is free and automatic; the scenario asks for extras that come with a paid subscription.",
+      "explanation": "AWS Shield Advanced adds enhanced DDoS detection and mitigation, 24/7 access to the Shield Response Team, and DDoS cost protection that credits scaling charges caused by attacks. Shield Standard is included automatically at no cost and protects against common network and transport layer attacks, but it doesn't include the response team or cost protection."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "Someone changed a security group in a production account so that it allows inbound traffic from the whole internet. The security team must find out which IAM identity made the change, at what time, and from which source IP address. Which AWS service records this information?",
+      "options": [
+        "Amazon CloudWatch metrics",
+        "AWS CloudTrail",
+        "VPC Flow Logs",
+        "Amazon Inspector"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "You're looking for a log of API calls (who did what, when, and from where), not a log of network packets.",
+      "explanation": "AWS CloudTrail records API activity in the account, including the calling identity, the time, the source IP address and the request parameters, such as an AuthorizeSecurityGroupIngress call. VPC Flow Logs capture IP traffic flowing through network interfaces, not who changed the configuration."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "As part of its migration to AWS, a company decides to stop running its self-hosted, heavily customized CRM software and instead move its sales teams to a commercial software-as-a-service (SaaS) CRM product. Which migration strategy is this?",
+      "options": [
+        "Rehost",
+        "Replatform",
+        "Refactor",
+        "Repurchase",
+        "Retain"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The company isn't moving its existing application at all; it's buying a different product to do the same job.",
+      "explanation": "Repurchase (sometimes called 'drop and shop') means replacing an existing application with a different product, usually SaaS. Rehost would move the same CRM software to AWS unchanged (lift and shift), and refactor would re-architect the existing application to be cloud-native."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A security architect is reviewing a workload against the Security pillar of the AWS Well-Architected Framework. Which TWO are design principles of the Security pillar? (Choose two.)",
+      "options": [
+        "Rely on one strong network firewall at the perimeter so internal resources can trust each other",
+        "Apply security at all layers",
+        "Grant broad permissions during development and tighten them after launch",
+        "Stop guessing your capacity needs",
+        "Keep people away from data"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "hint": "Think defense in depth, and reducing the need for humans to touch sensitive information directly.",
+      "explanation": "The Security pillar's design principles include applying security at all layers (defense in depth, rather than a single perimeter) and keeping people away from data by using tools and automation instead of direct access. 'Stop guessing capacity' is a Reliability pillar and general cloud principle, and broad permissions contradict the principle of a strong identity foundation with least privilege."
+    }
+  ]
+}
