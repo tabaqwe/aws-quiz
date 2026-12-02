@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-02",
+  "title": "Daily CLF-C02 quiz — 2026-12-02",
+  "questions": [
+    {
+      "domain": "Cloud Concepts",
+      "q": "An e-commerce company's website went down during a holiday sale because nobody had forecast the traffic, and a release pushed the same day had not gone through any change review. Leadership now wants mature change and release management, capacity planning, and availability management so that services consistently meet the levels agreed with the business. Which AWS Cloud Adoption Framework (AWS CAF) perspective focuses on these capabilities?",
+      "options": [
+        "Governance",
+        "Platform",
+        "Operations",
+        "Business"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Think about who keeps cloud services running day to day at the agreed service level, not who steers and funds the overall cloud program.",
+      "explanation": "The Operations perspective covers running cloud services at agreed service levels, including change and release management, performance and capacity management, and availability and continuity management. Governance is about orchestrating the cloud program (program and project management, benefits, risk and cloud financial management), not the day-to-day operation of workloads.",
+      "homework": true,
+      "reviewOf": "2026-11-10#1"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "An S3 bucket named 'audit-logs' has a bucket policy with a statement that denies s3:DeleteObject to all principals (\"Principal\": \"*\"), with no conditions. An administrator in the same account has the AWS managed AdministratorAccess policy attached to their IAM user and signs in with MFA. What happens when the administrator tries to delete an object in 'audit-logs'?",
+      "options": [
+        "The request is denied, because an explicit deny in any applicable policy overrides any allow",
+        "The request is allowed, because AdministratorAccess grants every action on every resource",
+        "The request is allowed, because the administrator signed in with MFA",
+        "The request is allowed, because identity-based policies take precedence over bucket policies"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Look closely at the deny statement: is there any condition in it that MFA (or anything else) could satisfy?",
+      "explanation": "AWS evaluates all applicable policies, identity-based and resource-based, and an explicit deny anywhere always wins over any allow. MFA only matters if a policy has a condition such as aws:MultiFactorAuthPresent; this deny has no conditions, so signing in with MFA does not change the result.",
+      "homework": true,
+      "reviewOf": "2026-11-10#2"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's policy says every Amazon S3 bucket must have versioning enabled. The security team needs each bucket to be evaluated automatically whenever it is created or changed, a timeline of each bucket's configuration changes for auditors, and noncompliant buckets fixed automatically. Which solution meets these requirements?",
+      "options": [
+        "Run AWS Trusted Advisor checks weekly and review the results",
+        "Turn on AWS CloudTrail and search the logs for PutBucketVersioning calls",
+        "Enable Amazon Inspector for the S3 buckets",
+        "Use an AWS Config rule with automatic remediation"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "You need something that records resource configurations over time, evaluates them against your own rule, and can trigger a fix. Which service is a recommendations dashboard rather than that?",
+      "explanation": "AWS Config continuously records resource configuration history, evaluates resources against rules such as s3-bucket-versioning-enabled, and can run automatic remediation through Systems Manager Automation. Trusted Advisor gives AWS best-practice recommendations, but it does not keep a configuration history, evaluate your own compliance rules, or fix resources automatically.",
+      "homework": true,
+      "reviewOf": "2026-11-10#3"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company runs a real-time multiplayer game that uses UDP, with game servers in two AWS Regions. Players around the world complain about lag and jitter caused by the public internet, and partner networks need a small, fixed set of IP addresses to allow-list. If one Region fails, traffic must move to the other within seconds. Which service should the company use?",
+      "options": [
+        "Amazon CloudFront",
+        "AWS Global Accelerator",
+        "Amazon Route 53 latency-based routing",
+        "AWS Direct Connect"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The traffic is UDP game packets, not cacheable web content, and the requirement mentions static IP addresses.",
+      "explanation": "AWS Global Accelerator gives two static anycast IP addresses, carries TCP and UDP traffic over the AWS global network to the closest healthy Regional endpoint, and fails over quickly. CloudFront is a content delivery network that caches HTTP(S) content at edge locations; it does not accelerate arbitrary UDP traffic or provide a fixed set of static IPs."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company stores data in Amazon EC2 instances with EBS volumes, Amazon RDS databases, Amazon DynamoDB tables and Amazon EFS file systems across several accounts. Auditors require one central place to define backup schedules and retention periods, copy backups to another Region, and report on backup compliance. Which service should the company use?",
+      "options": [
+        "Amazon Data Lifecycle Manager",
+        "AWS Storage Gateway",
+        "AWS Backup",
+        "AWS DataSync"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Look for the service that covers many different AWS storage and database services from one set of policies, not one that handles only EBS snapshots.",
+      "explanation": "AWS Backup centrally manages backup plans across services such as EC2, EBS, RDS, DynamoDB and EFS, including retention rules, cross-Region and cross-account copies, and compliance reporting with Backup Audit Manager. Amazon Data Lifecycle Manager automates only EBS snapshots and EBS-backed AMIs, so it can't protect RDS, DynamoDB or EFS."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A marketing team keeps clickstream logs as Parquet files in Amazon S3. Analysts want to run occasional ad-hoc SQL queries directly on those files, without loading the data into a database or managing any servers or clusters, and pay only for the queries they run. Which service fits best?",
+      "options": [
+        "Amazon Athena",
+        "Amazon RDS for PostgreSQL",
+        "Amazon EMR",
+        "Amazon DynamoDB"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "The data should stay where it is in S3, and the analysts only want to write SQL.",
+      "explanation": "Amazon Athena is a serverless, interactive query service that runs standard SQL directly against data in Amazon S3 and charges based on the data scanned per query. Amazon EMR can process data in S3 too, but it requires running and sizing big data clusters (Spark, Hive and so on), which is more than ad-hoc SQL needs."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company serves its website through an Application Load Balancer and Amazon CloudFront. It wants HTTPS for its domain using public SSL/TLS certificates, and it does not want to pay for the certificates or track their expiration dates and renew them manually. Which AWS service should it use?",
+      "options": [
+        "AWS Key Management Service (AWS KMS)",
+        "AWS Secrets Manager",
+        "AWS CloudHSM",
+        "AWS Certificate Manager (ACM)"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The requirement is about certificates for encryption in transit, not about encryption keys for data at rest.",
+      "explanation": "AWS Certificate Manager provisions public SSL/TLS certificates at no extra charge for use with integrated services such as Elastic Load Balancing and CloudFront, and renews them automatically. AWS KMS creates and manages encryption keys for data at rest; it does not issue TLS certificates for websites."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A solutions architect is explaining the AWS global infrastructure to a new team. Which TWO statements about AWS Regions and Availability Zones are correct? (Choose two.)",
+      "options": [
+        "An Availability Zone is always exactly one data center",
+        "Each AWS Region consists of multiple, isolated, and physically separate Availability Zones",
+        "Data stored in a Region is automatically replicated to every other Region",
+        "Edge locations are where customers launch Amazon EC2 instances for the lowest latency",
+        "Availability Zones in a Region are connected with low-latency, high-throughput, redundant networking"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "hint": "Think about how AWS lets one Region tolerate the failure of a single facility, and remember that data stays where you put it unless you copy it.",
+      "explanation": "Each Region is made up of multiple isolated Availability Zones, which are linked by redundant, low-latency, high-throughput networking so workloads can be spread across them for high availability. An Availability Zone is one or more discrete data centers, not always exactly one, and AWS never replicates your data to other Regions unless you configure it."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company has 12 AWS accounts in AWS Organizations with consolidated billing enabled. Each account by itself uses a modest amount of Amazon S3 storage. What is a direct pricing benefit of consolidated billing in this situation?",
+      "options": [
+        "Each member account automatically receives AWS Business Support at no cost",
+        "Usage across all accounts is combined, so the organization reaches lower volume pricing tiers sooner",
+        "All Amazon S3 storage in the organization is billed at Reserved Instance rates",
+        "Member accounts are no longer charged for data transfer between Regions"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Think about what happens to tiered prices when many small amounts of usage are added together on one bill.",
+      "explanation": "With consolidated billing, AWS treats all accounts in the organization as one for pricing, so combined usage reaches volume discount tiers (such as cheaper S3 storage tiers) sooner, and Reserved Instance and Savings Plans discounts can be shared. It doesn't provide free support plans or remove data transfer charges; support plans are bought and billed separately."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A visual-effects studio renders animation frames in large batches. Each frame is an independent job that can be retried if it is stopped, and deadlines are flexible by a few hours. The studio wants the lowest possible Amazon EC2 compute cost and has no steady baseline usage to commit to. Which purchasing option is the best fit?",
+      "options": [
+        "Spot Instances",
+        "Standard Reserved Instances for 3 years",
+        "Dedicated Hosts",
+        "On-Demand Capacity Reservations"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "The jobs tolerate interruption, and there is no steady usage to commit to for one or three years.",
+      "explanation": "Spot Instances use spare EC2 capacity at up to 90% off On-Demand prices and suit fault-tolerant, flexible, interruptible work such as independent rendering jobs. Standard Reserved Instances give discounts only in exchange for a 1- or 3-year commitment to steady usage, which this bursty workload doesn't have."
+    }
+  ]
+}
