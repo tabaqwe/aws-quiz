@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-03",
+  "title": "Daily CLF-C02 quiz — 2026-12-03",
+  "questions": [
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's incident-response team works from a central security account. During an investigation, responders must be able to view Amazon EC2 instances, Amazon CloudWatch logs and VPC configurations in any of the company's 40 member accounts in AWS Organizations. Management does not want long-term credentials for the responders to exist in the member accounts. What should the company do?",
+      "options": [
+        "Create an IAM user with access keys for each responder in every member account",
+        "Add resource-based policies that grant the security account access to each EC2 instance and VPC",
+        "Create an IAM role with the needed read permissions in each member account that trusts the security account, and let responders assume it through AWS STS",
+        "Share the root user credentials of each member account with the responders in a password vault"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Ask yourself whether services like EC2 and VPC even support resource-based policies, and what gives temporary credentials across accounts.",
+      "explanation": "A cross-account IAM role trusted by the security account lets responders call sts:AssumeRole and receive temporary credentials, so no long-term credentials live in the member accounts. Resource-based policies only exist for some services (such as S3, SQS and KMS); EC2 instances and VPCs cannot be shared that way, and editing a policy on every resource would not scale anyway.",
+      "homework": true,
+      "reviewOf": "2026-11-10#4"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "An insurance company wants to automate claim handling. Each claim must be checked for fraud by calling an external API (with automatic retries if the API times out); claims over $10,000 must then pause until a human adjuster approves or rejects them, which can take several days; approved claims go to payment and rejected ones to a notification step. Auditors want to see the path and current step of every individual claim. Which AWS service should coordinate this process?",
+      "options": [
+        "Amazon Simple Notification Service (Amazon SNS)",
+        "AWS Step Functions",
+        "Amazon Simple Queue Service (Amazon SQS)",
+        "Amazon EventBridge Scheduler"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "You need something that remembers where each claim is, branches on a value, and waits for a human — not something that just pushes a message out once.",
+      "explanation": "AWS Step Functions runs state machines with built-in retries, choice branches, wait-for-callback steps for human approval (standard workflows can run for up to a year), and a visual history of each execution. Amazon SNS only fans out messages to subscribers; it keeps no state about where a claim is, cannot branch or pause for days, and shows no per-claim execution path.",
+      "homework": true,
+      "reviewOf": "2026-11-10#5"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A manufacturer already has an AWS Direct Connect connection from its factory data center to AWS. It now has 30 VPCs in several accounts in the same Region, and every VPC needs to reach the data center and many of the other VPCs. Managing hundreds of VPC peering connections and separate routes per VPC has become error-prone. Which service lets the company connect all the VPCs and the on-premises network through one central hub?",
+      "options": [
+        "A second AWS Direct Connect connection",
+        "VPC interface endpoints (AWS PrivateLink)",
+        "Amazon Route 53 Resolver",
+        "AWS Transit Gateway"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The company already has its private link to AWS; the problem is routing between many networks, not the physical connection.",
+      "explanation": "AWS Transit Gateway acts as a regional hub: each VPC, VPN and Direct Connect gateway attaches once, and route tables on the hub control traffic between them, replacing a mesh of peering connections. Direct Connect is a dedicated physical connection between on premises and AWS; adding another one adds bandwidth or redundancy but does not route traffic between VPCs.",
+      "homework": true,
+      "reviewOf": "2026-11-10#6"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "Amazon GuardDuty has raised a finding that an Amazon EC2 instance is communicating with a known cryptocurrency-mining domain. A security analyst now needs to dig into the root cause: which IAM roles and IP addresses interacted with that instance over the past several weeks, and how its behavior differs from normal, shown as linked visualizations built from CloudTrail logs, VPC Flow Logs and GuardDuty findings. Which service should the analyst use?",
+      "options": [
+        "Amazon Detective",
+        "Amazon Inspector",
+        "Amazon Macie",
+        "AWS Shield Advanced"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Detection has already happened. Which service is built for the follow-up investigation of a finding?",
+      "explanation": "Amazon Detective automatically builds a behavior graph from CloudTrail, VPC Flow Logs and GuardDuty findings so analysts can investigate the scope and root cause of a security finding. Amazon Inspector scans workloads for software vulnerabilities and network exposure; it does not investigate what happened after a threat was detected."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company is moving its order-validation logic to AWS Lambda. Under the AWS shared responsibility model, which TWO tasks remain the company's responsibility? (Choose two.)",
+      "options": [
+        "Writing secure function code and keeping its third-party libraries up to date",
+        "Patching the operating system and language runtime on the servers that run the functions",
+        "Granting the function's execution role only the permissions it needs",
+        "Maintaining the physical security of the data centers where the functions run",
+        "Adding servers to the fleet when the number of invocations grows"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "hint": "With a serverless service, AWS takes over more of the stack — but what you write and what you allow are still yours.",
+      "explanation": "For Lambda, the customer is responsible for its own code and dependencies, the data it handles, and IAM permissions such as the execution role. AWS manages the underlying infrastructure, including patching the operating system and managed runtimes, scaling the compute fleet and physical security."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company is moving several Windows-based applications to AWS. They need shared file storage that is accessed over the SMB protocol, integrates with the company's Microsoft Active Directory for user permissions, and supports Windows features such as NTFS access control lists. The company does not want to run and patch its own file servers. Which service should it choose?",
+      "options": [
+        "Amazon Elastic File System (Amazon EFS)",
+        "Amazon S3 Glacier Flexible Retrieval",
+        "Amazon FSx for Windows File Server",
+        "Amazon Elastic Block Store (Amazon EBS)"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Match the file protocol and the operating system: which managed file system speaks the language Windows clients use natively?",
+      "explanation": "Amazon FSx for Windows File Server provides fully managed Windows file shares over SMB with Active Directory integration and NTFS permissions. Amazon EFS is a managed NFS file system intended for Linux workloads, so it does not offer SMB access or native Windows ACLs."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A finance team is reviewing a data-analytics workload against the Cost Optimization pillar of the AWS Well-Architected Framework. Which of the following is a design principle of the Cost Optimization pillar?",
+      "options": [
+        "Scale horizontally to increase aggregate workload availability",
+        "Apply security at all layers",
+        "Use serverless architectures to remove the need to run servers for performance",
+        "Adopt a consumption model, paying only for the computing resources you require"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Each option belongs to a pillar. Pick the one whose main concern is money rather than availability, protection or speed.",
+      "explanation": "The Cost Optimization pillar's design principles include implementing cloud financial management, adopting a consumption model, measuring overall efficiency, stopping spending on undifferentiated heavy lifting, and analyzing and attributing expenditure. Scaling horizontally is a Reliability principle, applying security at all layers is a Security principle, and using serverless architectures is a Performance Efficiency principle."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A video-streaming startup based in Canada has signed partners in Germany and Japan and needs its application running close to viewers in both countries within the next two weeks. It has no staff or budget to lease data center space abroad. Which advantage of cloud computing does this situation highlight most directly?",
+      "options": [
+        "Go global in minutes",
+        "Benefit from massive economies of scale",
+        "Trade fixed expense for variable expense",
+        "Stop guessing capacity"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Focus on the geographic part of the requirement and the short timeline.",
+      "explanation": "Because AWS already operates Regions around the world, a company can deploy its application in multiple Regions with a few clicks, which is the \"go global in minutes\" advantage. Economies of scale explains why AWS can offer lower prices, not how the startup reaches distant users quickly."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company is estimating the networking part of its monthly AWS bill for a public web application hosted on Amazon EC2 in a single Region. Which type of data transfer is generally NOT charged?",
+      "options": [
+        "Data sent from the EC2 instances out to users on the internet",
+        "Data replicated from the application's Region to another AWS Region",
+        "Data sent between EC2 instances in different Availability Zones",
+        "Data uploaded from the internet into the EC2 instances"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "AWS pricing usually encourages bringing data in; think about which direction is free.",
+      "explanation": "Inbound data transfer from the internet into AWS is generally free. Data transfer out to the internet is charged per GB, as is data transfer between Regions and, in most cases, between Availability Zones."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company wants to deploy a third-party next-generation firewall appliance and a commercial monitoring tool in its AWS accounts. It wants to find, subscribe to and launch these products quickly, pay for them by the hour or by usage, and see the charges on its regular AWS bill. Which should it use?",
+      "options": [
+        "AWS Service Catalog",
+        "AWS Marketplace",
+        "AWS License Manager",
+        "AWS Partner Network (APN)"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "One of these is a storefront for software from independent vendors; another is for an organization's own pre-approved products.",
+      "explanation": "AWS Marketplace is a curated digital catalog where customers can find, buy and deploy third-party software, with pay-as-you-go pricing billed through the AWS bill. AWS Service Catalog lets an organization publish its own approved portfolio of products for internal users; it is not a store for buying vendor software."
+    }
+  ]
+}
