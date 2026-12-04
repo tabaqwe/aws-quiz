@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-04",
+  "title": "Daily CLF-C02 quiz — 2026-12-04",
+  "questions": [
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A social networking app wants to show each user a 'people you may know' list: friends of their friends who also went to the same school or work at the same company. The suggestion must be calculated in milliseconds every time a user opens the app, by following several levels of connections between people, schools and employers. Which AWS database is the best fit?",
+      "options": [
+        "Amazon Redshift",
+        "Amazon RDS for MySQL",
+        "Amazon S3 with Amazon Athena",
+        "Amazon Neptune"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The data is mostly about how things are connected, and the query walks those connections live, per user, in milliseconds. Is that an analytics job or something else?",
+      "explanation": "Amazon Neptune is a managed graph database built to traverse relationships (friend → friend → employer) with low latency for online queries. Amazon Redshift is a data warehouse for large analytical aggregations and reports, not for millisecond, per-request multi-hop traversals.",
+      "homework": true,
+      "reviewOf": "2026-11-10#7"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company is moving Windows Server workloads to Amazon EC2 and wants to reuse Windows Server licenses it already owns. Its licensing terms count physical cores and require the software to stay on the same physical server for at least 90 days. The company must be able to show auditors exactly which physical server and how many cores it used. Which EC2 purchasing option meets these requirements?",
+      "options": [
+        "Spot Instances",
+        "Dedicated Hosts",
+        "Dedicated Instances",
+        "On-Demand Instances on shared tenancy"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Which option gives you a physical server that you can see into — its sockets and cores — and keep instances pinned to it?",
+      "explanation": "Dedicated Hosts give you an entire physical server with visibility of sockets and cores and host affinity, which is what core-based bring-your-own-license terms need. Spot Instances are only a discounted pricing model for spare capacity that AWS can interrupt; they give no control over, or visibility into, the underlying hardware.",
+      "homework": true,
+      "reviewOf": "2026-11-10#8"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A developer accidentally deployed an AWS Lambda function that triggered itself in a loop, and the company only noticed when the monthly invoice arrived. Finance now wants AWS to learn each account's normal spending pattern with machine learning, send an alert by email or Amazon SNS soon after spending deviates from it, and show which service, account and usage type caused the jump. Which tool should it use?",
+      "options": [
+        "AWS Cost Anomaly Detection",
+        "AWS Trusted Advisor",
+        "AWS Cost and Usage Report",
+        "AWS Pricing Calculator"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "You need something that watches actual spend over time and decides on its own what 'unusual' looks like.",
+      "explanation": "AWS Cost Anomaly Detection uses machine learning to model normal spend, alerts through email or SNS when it detects an anomaly, and provides root-cause analysis by service, account, Region and usage type. AWS Trusted Advisor runs best-practice checks (such as idle or underused resources) against your configuration; it does not monitor spending trends or alert on sudden cost spikes.",
+      "homework": true,
+      "reviewOf": "2026-11-10#9"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "Amazon EC2 instances in a private subnet must read and write objects in Amazon S3 buckets in the same Region. Security requires that this traffic never goes over the internet, and the team wants to avoid paying NAT gateway data-processing charges for it. What should the team use?",
+      "options": [
+        "A gateway VPC endpoint for Amazon S3",
+        "A NAT gateway in a public subnet",
+        "An internet gateway attached to the VPC",
+        "An AWS Site-to-Site VPN connection"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Look for a way to reach an AWS service privately from inside the VPC, with no internet path at all.",
+      "explanation": "A gateway VPC endpoint adds a route so instances reach Amazon S3 over the AWS network without an internet gateway or NAT, and gateway endpoints for S3 have no additional charge. A NAT gateway would send the traffic toward S3's public endpoints and adds hourly and per-GB processing charges."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A large company keeps thousands of policy documents, manuals and FAQs in Amazon S3, Microsoft SharePoint and Confluence. Employees want to type natural-language questions such as 'How many vacation days do new hires get?' and get the most relevant passage back, instead of a list of keyword matches. Which AWS service is designed for this?",
+      "options": [
+        "Amazon Comprehend",
+        "Amazon Lex",
+        "Amazon Kendra",
+        "Amazon Textract"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The task is searching across many existing document sources and understanding the question, not building a chatbot or analyzing text.",
+      "explanation": "Amazon Kendra is an ML-powered intelligent search service with connectors for sources like S3, SharePoint and Confluence that returns relevant answers to natural-language questions. Amazon Comprehend extracts insights such as entities and sentiment from text but does not index and search a document collection."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company is creating a new multi-account AWS environment. It wants a ready-made, best-practice landing zone set up automatically, with a centralized log archive and audit account, preventive and detective controls applied across all accounts, a dashboard that shows compliance with those controls, and a self-service way to provision new accounts that follow the same baseline. Which service should it use?",
+      "options": [
+        "AWS Trusted Advisor",
+        "AWS Config",
+        "AWS Service Catalog",
+        "AWS Control Tower"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Look for the service that orchestrates several others (Organizations, IAM Identity Center, Config and more) to build and govern the whole environment for you.",
+      "explanation": "AWS Control Tower automates setting up a well-architected multi-account landing zone, applies preventive and detective controls, shows their compliance on a dashboard, and provides Account Factory for new accounts. AWS Config only records and evaluates resource configurations; it does not build a landing zone or provision accounts."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A team is choosing how to manage encryption keys for data in Amazon S3 and Amazon EBS. Which TWO statements about AWS Key Management Service (AWS KMS) are correct? (Choose two.)",
+      "options": [
+        "AWS KMS lets you export the plaintext key material of a KMS key so you can use it outside AWS",
+        "Use of KMS keys through the AWS KMS API is recorded in AWS CloudTrail, so you can audit who used which key and when",
+        "A KMS key created in one Region can automatically be used in every other Region",
+        "AWS KMS gives you a single-tenant hardware security module that only your company controls",
+        "Key policies let you control which IAM principals can use and manage a customer managed key"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "hint": "Think about what KMS offers for auditing and access control, and remember which other service gives you dedicated HSMs.",
+      "explanation": "AWS KMS integrates with CloudTrail to log key usage, and key policies (together with IAM policies) control who can use and administer customer managed keys. Key material never leaves KMS unencrypted, KMS keys are Regional unless you create multi-Region replicas, and dedicated single-tenant HSMs are AWS CloudHSM, not KMS."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company must inspect all traffic entering and leaving its VPCs. It needs stateful filtering, intrusion prevention using Suricata-compatible rules, and the ability to block outbound connections to specific domain names. Which AWS service should it deploy?",
+      "options": [
+        "Security groups on every EC2 instance",
+        "AWS Network Firewall",
+        "AWS WAF",
+        "Amazon GuardDuty"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "You need a managed firewall at the VPC level that can do more than allow ports and IP addresses, and that actually blocks traffic rather than just reporting it.",
+      "explanation": "AWS Network Firewall is a managed, stateful network firewall and intrusion prevention service for VPCs that supports Suricata-compatible rules and domain-name filtering. AWS WAF protects only HTTP(S) requests to web resources such as CloudFront, ALB and API Gateway, and GuardDuty detects threats but does not filter traffic."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company's cloud migration is behind schedule. Staff worry that their jobs will disappear, few employees have cloud skills, and teams are still organized around old data-center roles. Leadership wants guidance on culture, organizational design, workforce transformation and change management. Which perspective of the AWS Cloud Adoption Framework (AWS CAF) addresses this?",
+      "options": [
+        "Platform",
+        "Operations",
+        "People",
+        "Business"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The problem here is not technology or processes — it is the humans and how they are organized.",
+      "explanation": "The People perspective of the AWS CAF bridges technology and business, covering culture, organizational structure, leadership, workforce transformation and change acceleration. The Operations perspective is about running workloads at agreed service levels (monitoring, incident and capacity management), not about skills or organizational change."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "An architecture team wants to review its workloads against the six pillars of the AWS Well-Architected Framework by answering a guided set of questions in the AWS Management Console. It wants to record the high-risk issues it finds, get links to improvement guidance, and save milestones to track progress over time, at no additional charge. Which AWS service should it use?",
+      "options": [
+        "AWS Trusted Advisor",
+        "AWS Config",
+        "AWS Health Dashboard",
+        "AWS Well-Architected Tool"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Look for the service that is named after the framework itself and is built around a questionnaire-style review.",
+      "explanation": "The AWS Well-Architected Tool is a free console service for reviewing workloads against the Well-Architected pillars, recording high and medium risks, linking to improvement plans and saving milestones. AWS Trusted Advisor runs automated checks on your account's resources, but it does not conduct a question-based architecture review of a workload."
+    }
+  ]
+}
