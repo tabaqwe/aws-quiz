@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-05",
+  "title": "Daily CLF-C02 quiz — 2026-12-05",
+  "questions": [
+    {
+      "domain": "Cloud Concepts",
+      "q": "Six months after migrating to AWS, a media company finds that nobody tracks whether its applications meet their availability targets, operating system patches are applied inconsistently, and changes reach production without a controlled release process. Which AWS Cloud Adoption Framework (AWS CAF) perspective contains the capabilities the company needs to strengthen?",
+      "options": [
+        "Governance",
+        "Platform",
+        "Business",
+        "Operations"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Availability targets, patching and release control are about running workloads day to day, not about steering the cloud program or managing its risk and spend.",
+      "explanation": "The Operations perspective covers running cloud services at agreed levels: observability, incident and problem management, change and release management, patch management, and availability and continuity. Governance is about orchestrating cloud initiatives, benefits, risk and cloud financial management, not the day-to-day operation of workloads.",
+      "homework": true,
+      "reviewOf": "2026-11-10#1"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A developer's IAM role in a member account of AWS Organizations has a policy that allows dynamodb:*. A service control policy (SCP) attached to that account denies dynamodb:DeleteTable. The developer signed in with multi-factor authentication (MFA) before assuming the role. What happens when the developer tries to delete a DynamoDB table?",
+      "options": [
+        "The request succeeds, because signing in with MFA lets the developer override deny statements",
+        "The request is denied, because an explicit deny in any applicable policy, including an SCP, overrides any allow",
+        "The request succeeds, because permissions granted in an IAM policy take precedence over SCPs",
+        "The request is denied only if the table is encrypted with an AWS KMS key"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "In AWS policy evaluation, there is one kind of statement that no other statement, and no sign-in method, can outweigh.",
+      "explanation": "AWS evaluates all applicable policies, and an explicit deny anywhere (identity policy, resource policy or SCP) always wins over an allow. MFA can be used as a condition in policies, but signing in with MFA never cancels an explicit deny.",
+      "homework": true,
+      "reviewOf": "2026-11-10#2"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "Auditors ask a company to show what settings one of its Amazon RDS databases had six months ago and exactly when they changed. The company also needs any RDS database created without storage encryption to be flagged automatically and fixed through an automated runbook. Which AWS service meets these requirements?",
+      "options": [
+        "AWS Config",
+        "AWS Trusted Advisor",
+        "Amazon Inspector",
+        "AWS Artifact"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "You need a per-resource timeline of configuration states plus rules that evaluate each resource whenever it changes.",
+      "explanation": "AWS Config records a configuration history for each resource, evaluates resources against managed or custom rules (such as checking that RDS storage is encrypted) and can trigger automatic remediation with Systems Manager Automation runbooks. Trusted Advisor runs periodic account-wide best-practice checks; it keeps no per-resource configuration history and does not remediate.",
+      "homework": true,
+      "reviewOf": "2026-11-10#3"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "An online news site stores articles in Amazon RDS for PostgreSQL. When a story goes viral, the same few articles are read millions of times, database CPU climbs to 100% and page loads slow down. The team wants to serve these repeated reads in sub-millisecond time and take load off the database without changing the database engine. Which service should it add?",
+      "options": [
+        "Amazon Redshift",
+        "Amazon ElastiCache",
+        "Amazon RDS Multi-AZ standby",
+        "AWS Storage Gateway"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Think of a layer that keeps frequently read data in memory in front of the database.",
+      "explanation": "Amazon ElastiCache (Valkey, Redis OSS or Memcached) is an in-memory cache that serves hot data in microseconds and offloads repeated reads from the database. A Multi-AZ standby is for high availability and failover; it does not serve read traffic, so it would not relieve the load."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A ride-sharing company collects GPS locations from hundreds of thousands of drivers every second. Several applications must read the same stream at the same time: one updates live maps, another calculates surge pricing, and a third archives the data. Records must be processed within seconds and kept so they can be replayed for up to 7 days. Which service fits best?",
+      "options": [
+        "Amazon Simple Queue Service (Amazon SQS)",
+        "Amazon Simple Notification Service (Amazon SNS)",
+        "AWS Batch",
+        "Amazon Kinesis Data Streams"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Several independent consumers read the same ordered records, and the records stay available to be read again later.",
+      "explanation": "Amazon Kinesis Data Streams ingests high-volume real-time data, lets multiple consumers read the same stream independently and retains records (24 hours by default, extendable up to 365 days) for replay. In an SQS queue a message is processed by one consumer and then deleted, so several applications cannot each replay the same data."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A small development team has a Java web application and no infrastructure specialists. They want to upload their code and have AWS automatically handle capacity provisioning, load balancing, Auto Scaling and health monitoring, while still being able to access and adjust the underlying Amazon EC2 instances if needed. Which service should they use?",
+      "options": [
+        "AWS Elastic Beanstalk",
+        "AWS CloudFormation",
+        "Amazon EC2 Auto Scaling",
+        "AWS CodeCommit"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Look for the service where you hand over application code and AWS builds and runs the environment around it.",
+      "explanation": "AWS Elastic Beanstalk deploys uploaded application code and automatically provisions and manages the EC2 instances, load balancer, Auto Scaling and monitoring, while leaving the resources accessible to the team. CloudFormation provisions infrastructure from templates the team must write itself; it does not take application code and manage the environment for them."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A security team wants to find out whether any of its Amazon S3 buckets, IAM roles or AWS KMS keys can be accessed by principals outside its AWS organization, including anything that is publicly accessible, based on the resource policies currently in place. Which AWS service identifies this?",
+      "options": [
+        "Amazon Macie",
+        "Amazon Inspector",
+        "AWS Identity and Access Management Access Analyzer",
+        "Amazon GuardDuty"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The question is about who is allowed in by the policies, not about what data is inside or about suspicious activity.",
+      "explanation": "IAM Access Analyzer analyzes resource-based policies and reports resources (such as S3 buckets, IAM roles and KMS keys) that are shared with external entities or the public. Amazon Macie discovers sensitive data such as PII inside S3 objects; it does not evaluate cross-account access to roles or keys."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company is reviewing its workloads against the Sustainability pillar of the AWS Well-Architected Framework. Which TWO are design principles of this pillar? (Choose two.)",
+      "options": [
+        "Overprovision capacity so that hardware is never under heavy load",
+        "Keep using the same instance types for as long as possible to avoid manufacturing new hardware",
+        "Maximize utilization",
+        "Always deploy workloads in the Region closest to company headquarters",
+        "Use managed services"
+      ],
+      "answer": [
+        2,
+        4
+      ],
+      "hint": "The pillar is about getting more work out of fewer resources and sharing infrastructure efficiently.",
+      "explanation": "Sustainability design principles include maximizing utilization and using managed services, along with understanding your impact, setting goals, adopting more efficient hardware and software, and reducing downstream impact. Overprovisioning wastes energy, and the pillar encourages moving to newer, more efficient instance types rather than holding on to old ones."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company needs extra Amazon EC2 capacity for a 10-week data-migration project. The migration jobs must run continuously and cannot be interrupted, and the company does not want any long-term commitment. Which purchasing option is most cost-effective?",
+      "options": [
+        "Spot Instances",
+        "1-year Standard Reserved Instances",
+        "On-Demand Instances",
+        "3-year Compute Savings Plan"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Two requirements rule options out: no interruptions, and no commitment beyond a few weeks.",
+      "explanation": "On-Demand Instances are billed per second with no commitment and are not interrupted, which suits a short, uninterruptible project. Spot Instances are cheaper but AWS can reclaim them with a two-minute warning, and Reserved Instances and Savings Plans require 1- or 3-year commitments."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company gives each development team its own AWS account. If a team's actual monthly spend goes over $2,000, the company wants an alert sent and a restrictive IAM policy applied automatically so the team cannot launch new resources until finance reviews it. Which AWS feature does this?",
+      "options": [
+        "AWS Cost Explorer",
+        "AWS Cost Anomaly Detection",
+        "AWS Trusted Advisor",
+        "AWS Budgets with budget actions"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "You need a fixed threshold that you set, plus something that acts automatically when it is crossed.",
+      "explanation": "AWS Budgets tracks spend against thresholds you define and, through budget actions, can automatically apply an IAM policy or SCP, or stop EC2 and RDS instances, when a threshold is reached. Cost Anomaly Detection uses machine learning to alert on unusual spending patterns, but it does not enforce a fixed dollar limit or apply policies automatically."
+    }
+  ]
+}
