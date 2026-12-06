@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-06",
+  "title": "Daily CLF-C02 quiz — 2026-12-06",
+  "questions": [
+    {
+      "domain": "Security & Compliance",
+      "q": "A company runs an asset-inventory tool in a central operations account. The tool must call ec2:DescribeInstances and other read-only APIs in 15 member accounts of its AWS Organization every hour. The security team does not want any long-term access keys stored for this. What is the recommended way to give the tool access?",
+      "options": [
+        "Add a resource-based policy to the EC2 instances in each member account that allows the operations account",
+        "Attach a service control policy (SCP) to the member accounts that grants the operations account read-only access",
+        "Create a read-only IAM role in each member account that trusts the operations account, and have the tool assume the roles through AWS STS",
+        "Create an IAM user with access keys in each member account and store the keys in the operations account"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Think about how one account's identity can temporarily act inside another account, without anything being attached to the resources themselves.",
+      "explanation": "Cross-account access is done with an IAM role in each target account whose trust policy allows the central account; the tool calls sts:AssumeRole and gets temporary credentials. Resource-based policies only exist on certain services (such as S3 buckets or KMS keys) and cannot be put on EC2 instances, and SCPs never grant permissions, they only limit them.",
+      "homework": true,
+      "reviewOf": "2026-11-10#4"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A media company processes every uploaded video in several steps: transcode it, then run content moderation and thumbnail generation in parallel, wait for an editor to approve the result, and finally publish it. Failed steps must be retried automatically, and operators want to see exactly which step each video is in. Which AWS service should coordinate this process?",
+      "options": [
+        "Amazon Simple Notification Service (Amazon SNS)",
+        "AWS Step Functions",
+        "Amazon Simple Queue Service (Amazon SQS)",
+        "Amazon EventBridge"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Sending a message to many subscribers is not the same as remembering where each item is in a multi-step process and deciding what happens next.",
+      "explanation": "AWS Step Functions is a workflow orchestrator: it runs steps in sequence or in parallel, supports retries, error handling and wait-for-approval (callback) steps, and shows each execution's state visually. Amazon SNS only pushes messages to subscribers (pub/sub fan-out); it keeps no workflow state and cannot wait, branch or retry a sequence of steps.",
+      "homework": true,
+      "reviewOf": "2026-11-10#5"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A university runs 50 VPCs in one AWS Region, one for each department. Every VPC must reach a shared-services VPC and the campus network, which connects to AWS over Site-to-Site VPN. Maintaining a separate peering connection and VPN for each VPC has become unmanageable. Which service provides a central hub to connect all of the VPCs and the on-premises network?",
+      "options": [
+        "AWS Direct Connect",
+        "Amazon Route 53",
+        "VPC peering",
+        "AWS Transit Gateway"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The problem is not the link between the campus and AWS; it is how many VPCs need to reach each other and that link.",
+      "explanation": "AWS Transit Gateway acts as a regional hub: each VPC and the VPN attach to it once, replacing a mesh of non-transitive peering connections. AWS Direct Connect only provides a dedicated private connection from on premises to AWS; it does not interconnect VPCs, so the peering sprawl would remain.",
+      "homework": true,
+      "reviewOf": "2026-11-10#6"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "An operations team wants to run a cleanup AWS Lambda function every night at 01:00, and also invoke a different Lambda function automatically whenever any Amazon EC2 instance changes to the 'stopped' state. They do not want to run any servers for this. Which service should they use?",
+      "options": [
+        "Amazon EventBridge",
+        "Amazon Simple Queue Service (Amazon SQS)",
+        "AWS Step Functions",
+        "Amazon CloudWatch Logs"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Look for the serverless service that can both fire on a schedule and match events emitted by AWS services, then route them to targets.",
+      "explanation": "Amazon EventBridge can run schedules (cron or rate expressions) and use rules that match AWS service events, such as EC2 state changes, to invoke targets like Lambda. Step Functions orchestrates multi-step workflows but does not by itself watch for service events or run on a schedule; something like EventBridge would still have to start it."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A brokerage must keep trade confirmation records in Amazon S3 for 7 years in WORM (write once, read many) form. Regulators require that nobody, not even the AWS account root user, can delete or overwrite a record until its retention period ends. What should the company use?",
+      "options": [
+        "S3 Object Lock in governance mode",
+        "S3 Versioning with MFA Delete",
+        "S3 Object Lock in compliance mode",
+        "An S3 Lifecycle rule that moves the objects to S3 Glacier Deep Archive"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "One retention mode allows specially permitted users to override it; the regulators here allow no exceptions.",
+      "explanation": "In compliance mode, S3 Object Lock prevents any user, including the root user, from deleting or overwriting a locked object version or shortening its retention period. Governance mode can be bypassed by users with the s3:BypassGovernanceRetention permission, so it does not meet a 'nobody can delete' requirement."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company is reviewing how its teams use AWS Identity and Access Management (IAM). Which TWO practices follow IAM best practices? (Choose two.)",
+      "options": [
+        "Create one IAM user whose credentials the whole operations team shares",
+        "Grant each user and workload only the permissions it needs to do its job",
+        "Use the root user's access keys for automation scripts",
+        "Store long-term access keys in the code of applications running on Amazon EC2",
+        "Have workloads use IAM roles so that they receive temporary credentials"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "hint": "Good answers reduce how much power each identity has and how long any credential stays valid.",
+      "explanation": "Least privilege and using IAM roles (which issue temporary, automatically rotated credentials) are core IAM best practices. Shared users, root access keys and long-term keys embedded in code all make credentials harder to trace and easier to leak."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company needs its order system to recover within minutes if its primary AWS Region fails. To control cost, it keeps a scaled-down but fully functional copy of the whole application running at all times in a second Region, and scales it up only when a failover happens. Which disaster recovery strategy is this?",
+      "options": [
+        "Backup and restore",
+        "Pilot light",
+        "Multi-site active/active",
+        "Warm standby"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Ask whether the application servers in the second Region are already running and able to take traffic, or whether only the data layer is kept live.",
+      "explanation": "Warm standby keeps a smaller, fully working copy of the workload running in the recovery Region that can serve traffic immediately and be scaled up. Pilot light keeps only the core pieces, such as replicated data, live, while application servers are off and must be started, so recovery takes longer."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "An online store's web tier calls its order-processing tier directly. When order processing slows down, customers' requests on the website start failing too. Architects place a message queue between the two tiers so that each tier can scale and fail independently. Which architectural design principle are they applying?",
+      "options": [
+        "Vertical scaling",
+        "Loosely coupled components",
+        "Stop guessing capacity",
+        "Deploying into a single Availability Zone"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The change is about how strongly a problem in one component affects another.",
+      "explanation": "Putting a queue between tiers decouples them: components interact through a buffer instead of depending on each other directly, so a slowdown or failure in one does not cascade. Stop guessing capacity is about scaling resources to demand, which does not by itself remove the direct dependency between the tiers."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company has decided to buy 3-year Standard Reserved Instances for a database server that runs constantly. It has cash available and wants the largest possible discount compared with On-Demand pricing. Which payment option should it choose?",
+      "options": [
+        "No Upfront",
+        "All Upfront",
+        "Partial Upfront",
+        "Monthly billing at the On-Demand rate with a capacity reservation"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The more of the commitment you pay before using it, the more AWS rewards you.",
+      "explanation": "For Reserved Instances, paying All Upfront gives the biggest discount, followed by Partial Upfront and then No Upfront. Partial Upfront still saves money but leaves part of the cost as an hourly charge at a slightly higher effective rate."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A team is estimating the monthly cost of a web application that runs on Amazon EC2 instances behind a load balancer in a VPC. Which of the following features has NO additional charge of its own (you pay only for the resources it launches)?",
+      "options": [
+        "NAT gateway",
+        "Elastic Load Balancing",
+        "Amazon EC2 Auto Scaling",
+        "Public IPv4 addresses",
+        "AWS Shield Advanced"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "One of these just decides how many instances should be running; it does not carry traffic or provide a paid protection service itself.",
+      "explanation": "Amazon EC2 Auto Scaling is free; you pay only for the EC2 instances and related resources it launches (plus any CloudWatch usage). NAT gateways and load balancers are billed per hour and per amount of traffic processed, public IPv4 addresses are billed per hour, and Shield Advanced has a monthly subscription fee."
+    }
+  ]
+}
