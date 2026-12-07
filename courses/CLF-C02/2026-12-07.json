@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-07",
+  "title": "Daily CLF-C02 quiz — 2026-12-07",
+  "questions": [
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A logistics company models its delivery network as warehouses, ports, trucking routes and carriers that are linked to each other. When a port suddenly closes, the dispatch application must find, within milliseconds, every alternative path to a customer that passes through up to four intermediate hubs. Which AWS database is the best fit for this lookup?",
+      "options": [
+        "Amazon Redshift",
+        "Amazon DynamoDB",
+        "Amazon Neptune",
+        "Amazon RDS for PostgreSQL"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The question is not 'sum up last quarter's shipments' but 'walk the links between connected things, live, right now'.",
+      "explanation": "Amazon Neptune is a managed graph database designed to traverse many hops of relationships (hub → route → hub) with low latency for online applications. Amazon Redshift is a data warehouse for large analytical queries and reporting; it is not built for millisecond, per-request multi-hop path finding.",
+      "homework": true,
+      "reviewOf": "2026-11-10#7"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A vendor audits a company's middleware licenses once a year and charges per physical CPU socket the software ran on. The company wants to move this middleware to Amazon EC2, pack several instances onto the same physical server to keep the socket count low, and give the auditor socket and core reports. Which EC2 option should it choose?",
+      "options": [
+        "Dedicated Hosts",
+        "Spot Instances",
+        "Dedicated Instances",
+        "Regional Reserved Instances on shared tenancy"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Discounts don't matter here. Which option lets you see and control the actual physical machine your instances land on?",
+      "explanation": "Dedicated Hosts give the company a whole physical server it controls, with visibility into sockets and cores and control over instance placement, which is what socket-based licensing requires. Spot Instances are just a discounted way to buy spare capacity that AWS can reclaim; they provide no hardware visibility or placement control (and Dedicated Instances isolate hardware but still hide sockets and cores).",
+      "homework": true,
+      "reviewOf": "2026-11-10#8"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A finance team maintains dozens of fixed-amount budgets per service and per account, and keeps having to adjust them as usage grows. It wants a tool that learns what normal spending looks like for each linked account, sends a daily summary of any unexpected cost increases, and points to the service and usage type behind each one. Which tool fits?",
+      "options": [
+        "AWS Trusted Advisor",
+        "AWS Budgets",
+        "AWS Cost Explorer forecasts",
+        "AWS Cost Anomaly Detection"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "They want to stop hand-setting thresholds and let something figure out on its own what is 'unexpected' in actual spend.",
+      "explanation": "AWS Cost Anomaly Detection uses machine learning to learn spending patterns per monitor (for example, per linked account), sends individual or daily/weekly summary alerts, and gives root-cause analysis by service, account, Region and usage type. AWS Trusted Advisor checks resource configuration against best practices (such as idle resources) and does not watch spending trends or alert on unusual cost increases.",
+      "homework": true,
+      "reviewOf": "2026-11-10#9"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company's product catalog application stores flexible JSON documents in a self-managed MongoDB cluster on premises. The team wants to move to a fully managed AWS database that is compatible with MongoDB, so the application can keep using its existing MongoDB drivers and queries with minimal code changes. Which service should it use?",
+      "options": [
+        "Amazon DynamoDB",
+        "Amazon DocumentDB (with MongoDB compatibility)",
+        "Amazon Neptune",
+        "Amazon Aurora PostgreSQL"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Several of these can store JSON, but only one is built to speak the same API the application already uses.",
+      "explanation": "Amazon DocumentDB is a fully managed document database that supports MongoDB APIs and drivers, so MongoDB workloads move with little or no code change. Amazon DynamoDB is a key-value and document database too, but it has its own API, so the application would need to be rewritten."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company is exposing its AWS Lambda-based order service to external partners as a REST API. It must authenticate partners, throttle each partner's request rate, enforce monthly request quotas with API keys and usage plans, and avoid managing any servers. Which service should sit in front of the Lambda functions?",
+      "options": [
+        "Application Load Balancer",
+        "Amazon CloudFront",
+        "AWS Global Accelerator",
+        "Amazon API Gateway"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Look for the service whose whole job is to be the managed 'front door' for APIs, with per-client controls.",
+      "explanation": "Amazon API Gateway is a fully managed service for creating and publishing REST, HTTP and WebSocket APIs, with throttling, API keys, usage plans with quotas, and authorizers, and it integrates directly with Lambda. An Application Load Balancer can route HTTP requests to Lambda, but it has no API keys, per-client usage plans or quotas."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company has 60 accounts in AWS Organizations. The security team wants one place to define AWS WAF rules and AWS Shield Advanced protections, and have them applied automatically to every existing and newly created Application Load Balancer and CloudFront distribution across all accounts. Which service should it use?",
+      "options": [
+        "AWS Firewall Manager",
+        "AWS Security Hub",
+        "AWS Network Firewall",
+        "AWS Control Tower"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "The key words are central management of protection rules across many accounts, including resources that do not exist yet.",
+      "explanation": "AWS Firewall Manager centrally configures and enforces AWS WAF rules, Shield Advanced protections, security group and Network Firewall policies across accounts in AWS Organizations, automatically covering new resources. AWS Network Firewall is itself a VPC firewall you deploy; it does not manage WAF rules or Shield Advanced across accounts."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A security team already uses Amazon GuardDuty, Amazon Inspector and Amazon Macie in several accounts, but has to check each console separately. It wants a single dashboard that aggregates findings from these services across accounts and also runs automated checks against the AWS Foundational Security Best Practices standard. Which service meets this need?",
+      "options": [
+        "Amazon Detective",
+        "AWS Audit Manager",
+        "AWS Security Hub",
+        "AWS Trusted Advisor"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "You need something that collects and prioritizes other services' findings and scores you against security standards, rather than investigating one finding in depth.",
+      "explanation": "AWS Security Hub aggregates and prioritizes findings from GuardDuty, Inspector, Macie and partner tools across accounts and Regions, and runs automated security best-practice checks such as AWS Foundational Security Best Practices and CIS benchmarks. Amazon Detective helps investigate the root cause of a specific finding using graph analysis; it is not a central findings and compliance-check dashboard."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company is reviewing how it protects data in transit between its users, its on-premises data center and its AWS workloads. Which TWO actions encrypt data in transit? (Choose two.)",
+      "options": [
+        "Serve the website over HTTPS using a TLS certificate from AWS Certificate Manager (ACM)",
+        "Enable default encryption with SSE-KMS on the Amazon S3 buckets",
+        "Turn on Amazon EBS encryption by default in each Region",
+        "Connect the data center to the VPC through an AWS Site-to-Site VPN using IPsec tunnels",
+        "Enable S3 Versioning on the buckets that receive uploads"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "hint": "Separate what protects data while it is moving over a network from what protects data sitting on a disk or in a bucket.",
+      "explanation": "TLS (HTTPS) and IPsec VPN tunnels both encrypt data as it travels across networks. SSE-KMS on S3 and EBS encryption protect data at rest, and S3 Versioning protects against overwrites and deletions rather than encrypting anything."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A retailer's leadership team wants its cloud adoption to create new revenue, not just cut data center costs. It wants to find ways to monetize its customer data, use analytics to generate business insights, and set up a structured process for launching new digital products. Which perspective of the AWS Cloud Adoption Framework (AWS CAF) focuses on these capabilities?",
+      "options": [
+        "Governance",
+        "Business",
+        "Platform",
+        "Operations"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Which perspective is about making sure cloud investments serve the company's strategy and business outcomes?",
+      "explanation": "The Business perspective covers capabilities such as strategy management, innovation management, product management, data monetization and business insights, so that cloud investments accelerate business outcomes. Governance focuses on orchestrating cloud initiatives through program and project management, benefits and risk management, and cloud financial management, not on defining new revenue opportunities."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A small team wants to add speech-to-text and image recognition to its app, but nobody on the team has machine learning expertise. Instead of hiring specialists to build, train and host models, it calls AWS managed AI services that do this for them. Which AWS Well-Architected design principle does this follow?",
+      "options": [
+        "Perform operations as code",
+        "Stop guessing capacity",
+        "Experiment more often",
+        "Democratize advanced technologies"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The principle is about letting the cloud provider carry the complex, specialist work so your team simply consumes it.",
+      "explanation": "Democratize advanced technologies (Performance Efficiency pillar) means consuming complex technologies such as machine learning as services, delegating the hard work to the cloud vendor so your team can focus on its product. Experiment more often is about using virtual resources to quickly test different configurations, not about avoiding the need for specialist expertise."
+    }
+  ]
+}
