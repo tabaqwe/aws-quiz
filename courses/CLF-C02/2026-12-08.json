@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-08",
+  "title": "Daily CLF-C02 quiz — 2026-12-08",
+  "questions": [
+    {
+      "domain": "Cloud Concepts",
+      "q": "After moving its applications to AWS, a bank's cloud team is overwhelmed: alerts fire constantly with no triage process, changes go to production without review, operating system patches are applied inconsistently, and outages are closed without anyone finding the root cause. Which perspective of the AWS Cloud Adoption Framework (AWS CAF) addresses these gaps?",
+      "options": [
+        "Governance",
+        "Platform",
+        "Operations",
+        "Security"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Every gap listed happens day to day, while workloads are already running. Which perspective is about keeping them running well, rather than steering the overall cloud program?",
+      "explanation": "The Operations perspective covers running cloud services at agreed levels: observability and event management, incident and problem management, change and release management, and patch management. Governance is about directing the cloud program itself (program and project management, benefits, risk and cloud financial management), not the daily operation of workloads.",
+      "homework": true,
+      "reviewOf": "2026-11-10#1"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A developer's IAM role has a policy that allows ec2:*. A second policy attached to the same role contains a statement that denies ec2:TerminateInstances on any instance tagged Environment=Production; the statement has no conditions about MFA. The developer signs in with MFA and tries to terminate a production-tagged instance. What happens?",
+      "options": [
+        "The termination is denied, because an explicit deny in any applicable policy overrides every allow",
+        "The termination is allowed, because signing in with MFA overrides the deny statement",
+        "The termination is allowed, because ec2:* is broader than the specific deny",
+        "The termination is denied only if the developer did not sign in with MFA"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Look closely at what the deny statement actually checks. Does anything in it mention how the developer signed in?",
+      "explanation": "In IAM policy evaluation, an explicit Deny always wins over any Allow, no matter how broad the allow is. MFA only changes the result when a policy has an MFA condition (such as aws:MultiFactorAuthPresent), and this deny has none, so signing in with MFA does not affect it.",
+      "homework": true,
+      "reviewOf": "2026-11-10#2"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's rule is that no security group may allow SSH (port 22) from 0.0.0.0/0. The security team wants every security group evaluated automatically whenever it changes, a timeline showing when each group became noncompliant and who it was changed to, and offending rules removed automatically. Which solution meets all of these requirements?",
+      "options": [
+        "AWS Trusted Advisor security checks",
+        "Amazon Inspector network reachability findings",
+        "Amazon GuardDuty findings",
+        "AWS Config with the restricted-ssh managed rule and automatic remediation"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "One tool can flag open ports in a periodic best-practice report. You need one that also records configuration history and can act on a rule you choose.",
+      "explanation": "AWS Config evaluates resources against rules every time their configuration changes, keeps a configuration and compliance history for each resource, and can trigger automatic remediation through Systems Manager Automation. Trusted Advisor can flag unrestricted ports in its best-practice checks, but it keeps no configuration timeline and cannot automatically fix resources against your own rules.",
+      "homework": true,
+      "reviewOf": "2026-11-10#3"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A freelance designer wants to host a small WordPress portfolio site on AWS. She has no cloud experience and wants a preconfigured virtual server bundled with SSD storage, a data transfer allowance and a static IP address, all for a low, predictable monthly price. Which service fits best?",
+      "options": [
+        "Amazon EC2 Dedicated Hosts",
+        "Amazon Lightsail",
+        "AWS Outposts",
+        "Amazon EKS"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Look for the service designed for simple projects, with everything bundled into one fixed monthly plan.",
+      "explanation": "Amazon Lightsail provides easy-to-use virtual private servers with bundled compute, storage, data transfer and a static IP at a fixed monthly price, plus ready-made blueprints such as WordPress. Dedicated Hosts are physical servers for licensing or compliance needs; they are far more complex and costly than a small site needs."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company runs critical applications on physical and virtual servers in its own data center. It wants AWS as its disaster recovery site: servers should be replicated continuously to a low-cost staging area in AWS, with a recovery point objective (RPO) of seconds and a recovery time objective (RTO) of minutes, without paying for full duplicate servers until a disaster happens. Which service should it use?",
+      "options": [
+        "AWS Backup",
+        "AWS DataSync",
+        "AWS Storage Gateway",
+        "AWS Elastic Disaster Recovery"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Scheduled backups or file copies cannot reach an RPO measured in seconds. You need continuous, block-level replication of entire servers.",
+      "explanation": "AWS Elastic Disaster Recovery continuously replicates source servers at the block level into a low-cost staging area and launches fully provisioned recovery instances in minutes when needed. AWS Backup takes scheduled, point-in-time backups, so it cannot give an RPO of seconds or quickly launch whole replicated servers."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A news publisher wants to offer a 'listen to this article' button that turns each written article into natural-sounding speech in several languages, without recording human narrators. Which AWS service should it use?",
+      "options": [
+        "Amazon Polly",
+        "Amazon Transcribe",
+        "Amazon Comprehend",
+        "Amazon Lex"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "The input is text and the output is audio. One of the distractors works the other way around.",
+      "explanation": "Amazon Polly is a text-to-speech service that turns text into lifelike speech in many languages and voices. Amazon Transcribe does the opposite (speech-to-text), and Comprehend analyzes text for meaning and sentiment."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A startup serves its website through Amazon CloudFront and Amazon Route 53. It has not subscribed to any extra security services. Which protection against common network- and transport-layer DDoS attacks does it already have, at no additional charge?",
+      "options": [
+        "AWS Shield Advanced",
+        "AWS WAF managed rules",
+        "AWS Shield Standard",
+        "Amazon GuardDuty"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "One option is turned on automatically for every AWS customer. The others need you to enable or pay for them.",
+      "explanation": "AWS Shield Standard is enabled automatically for all AWS customers at no extra cost and protects against common layer 3 and layer 4 DDoS attacks, especially for CloudFront and Route 53. Shield Advanced is a paid subscription that adds enhanced detection, the AWS Shield Response Team and cost protection; it is not included by default."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company's monolithic ticketing application cannot scale its busy search feature independently of the rest of the system. During migration to AWS, the company decides to break the application into microservices and rebuild parts of it on AWS Lambda and Amazon DynamoDB to gain scalability and agility. Which migration strategy is this?",
+      "options": [
+        "Replatform",
+        "Refactor (re-architect)",
+        "Rehost",
+        "Repurchase"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "This goes beyond small optimizations on the way to the cloud. The application's architecture itself is being changed.",
+      "explanation": "Refactor (re-architect) means changing how an application is built, often moving to microservices and cloud-native services, to gain capabilities that are hard to get in its current form. Replatform makes only a few cloud optimizations (for example, moving to a managed database) and keeps the core architecture unchanged."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company runs steady workloads on Amazon EC2, AWS Fargate and AWS Lambda, and expects to change instance families and Regions over the next three years. It is evaluating Compute Savings Plans. Which TWO statements about Compute Savings Plans are correct? (Choose two.)",
+      "options": [
+        "They reserve capacity for specific instances in a chosen Availability Zone",
+        "The discount applies automatically to EC2 usage in any instance family, size, OS or Region, and also to Fargate and Lambda",
+        "Unused commitment can be sold on the Reserved Instance Marketplace",
+        "They give discounts of up to 90%, the same as Spot Instances",
+        "The company commits to a consistent amount of compute usage, measured in dollars per hour, for a 1-year or 3-year term"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "hint": "Think about what the company commits to, and how far the discount reaches across services and Regions.",
+      "explanation": "Compute Savings Plans are a $/hour spend commitment for 1 or 3 years, and the discount applies automatically across EC2 instance families, sizes, operating systems and Regions, as well as to Fargate and Lambda. They do not reserve capacity (zonal Reserved Instances or On-Demand Capacity Reservations do that), and they cannot be resold on the RI Marketplace."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A finance manager wants to look at how the company's AWS costs have changed month by month over the past several months, break them down by service and by linked account, and see a forecast of likely spending for the coming months. She does not need alerts. Which tool should she use?",
+      "options": [
+        "AWS Pricing Calculator",
+        "AWS Budgets",
+        "AWS Cost Anomaly Detection",
+        "AWS Cost Explorer"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "She wants to explore and chart historical spending, not estimate a new architecture or be notified about anything.",
+      "explanation": "AWS Cost Explorer lets you view and analyze historical costs and usage with filters and groupings (such as service or linked account) and provides cost forecasts. AWS Budgets is mainly for setting thresholds and sending alerts or actions, and the Pricing Calculator estimates costs for planned workloads rather than analyzing actual spend."
+    }
+  ]
+}
