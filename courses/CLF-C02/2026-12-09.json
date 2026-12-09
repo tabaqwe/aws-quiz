@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-09",
+  "title": "Daily CLF-C02 quiz — 2026-12-09",
+  "questions": [
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's CI/CD pipeline runs in a central tooling account and must deploy AWS CloudFormation stacks into 15 workload accounts in its AWS Organization. The security team forbids long-term access keys and does not want to create IAM users in the workload accounts. How should the pipeline get access?",
+      "options": [
+        "Create an IAM user with access keys in each workload account and store the keys in the pipeline's configuration",
+        "Add a resource-based policy to every resource in the workload accounts that allows the tooling account",
+        "Create a deployment IAM role in each workload account that trusts the tooling account, and have the pipeline assume it through AWS STS",
+        "Attach a service control policy (SCP) that grants the tooling account CloudFormation permissions in each workload account"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Think about how one account's identities get temporary credentials to act inside another account.",
+      "explanation": "A cross-account IAM role with a trust policy for the tooling account lets the pipeline call sts:AssumeRole and receive short-lived credentials in each account, with no IAM users or stored keys. Resource-based policies exist only on some services (such as S3 buckets) and would have to be maintained resource by resource, so they cannot cover deploying whole stacks; SCPs only limit permissions and never grant them.",
+      "homework": true,
+      "reviewOf": "2026-11-10#4"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A bank is automating loan applications. Each application calls an external credit-scoring API (retrying if it times out), branches depending on the score, pauses for days if a human underwriter must approve it, and then generates the loan documents. Staff must be able to see which step every application is currently at. Which AWS service should coordinate this process?",
+      "options": [
+        "Amazon SNS",
+        "Amazon SQS",
+        "Amazon EventBridge",
+        "AWS Step Functions"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "You need something that remembers where each application is in a multi-step flow, not just something that delivers messages.",
+      "explanation": "AWS Step Functions is a workflow orchestrator: it keeps state for each execution, has built-in retries, choice branches and wait-for-callback steps for human approval, and shows each execution visually. Amazon SNS only pushes notifications to subscribers; it keeps no workflow state, cannot branch or wait for an approval, and offers no per-application progress view.",
+      "homework": true,
+      "reviewOf": "2026-11-10#5"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "After an acquisition, a company has 25 VPCs spread across three AWS accounts in one Region, plus two branch offices connected through AWS Site-to-Site VPN. It wants every VPC and office to connect through a single central hub, with separate route tables to keep development and production traffic apart. Which service should it use?",
+      "options": [
+        "AWS Transit Gateway",
+        "AWS Direct Connect",
+        "VPC peering",
+        "AWS PrivateLink"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "The key phrase is 'single central hub' for many VPCs and VPN connections.",
+      "explanation": "AWS Transit Gateway is a regional hub that attaches many VPCs (across accounts) and VPN or Direct Connect connections, with its own route tables for segmentation. AWS Direct Connect is a dedicated private physical link between a site and AWS; it does not interconnect VPCs with each other, so it cannot replace a hub.",
+      "homework": true,
+      "reviewOf": "2026-11-10#6"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A research lab stores millions of data files in Amazon S3. Some files are read every day for weeks and then never again, while others sit untouched for months and suddenly become popular. Nobody can predict which. The lab wants to cut storage costs automatically, with no retrieval fees and no lifecycle rules to maintain. Which storage class fits best?",
+      "options": [
+        "S3 Standard-Infrequent Access",
+        "S3 Intelligent-Tiering",
+        "S3 Glacier Flexible Retrieval",
+        "S3 One Zone-Infrequent Access"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Which storage class moves each object between access tiers for you based on how it is actually used?",
+      "explanation": "S3 Intelligent-Tiering monitors access and automatically moves each object between frequent and infrequent (and optional archive) tiers, with no retrieval fees, for a small per-object monitoring fee, which suits unknown or changing access patterns. S3 Standard-IA charges a retrieval fee per GB, so files that suddenly become popular would cost more there."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's security team plans to run penetration tests against its own workloads on AWS. Which TWO statements about this are correct? (Choose two.)",
+      "options": [
+        "Penetration testing is AWS's responsibility under the shared responsibility model, so customers are not allowed to perform it",
+        "Customers can run penetration tests against their own resources on approved services, such as Amazon EC2 instances, without asking AWS for prior approval",
+        "Customers may also test the physical hosts and hypervisors that run their EC2 instances, as long as the tests are limited to their own account",
+        "Every penetration test needs a signed approval form submitted to AWS Support at least two weeks in advance",
+        "Simulated DDoS attacks are not covered by the general penetration-testing permission and must follow AWS's separate DDoS simulation testing policy"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "hint": "AWS relaxed its rules for testing your own resources years ago, but some kinds of testing still have special rules.",
+      "explanation": "AWS lets customers run security assessments and penetration tests on their own resources for a list of permitted services (including EC2, RDS, Lambda and CloudFront) without prior approval, but DoS/DDoS simulations are prohibited unless done under AWS's DDoS simulation testing policy. The old requirement to request approval in advance no longer applies, and AWS-owned infrastructure such as hosts and hypervisors may never be tested by customers."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A retailer is building a mobile shopping app for millions of consumers. Shoppers must be able to sign up, sign in with an email and password or with their Google or Apple accounts, and receive temporary AWS credentials to upload profile photos to Amazon S3. Which service should the company use?",
+      "options": [
+        "IAM users, one for each shopper",
+        "AWS IAM Identity Center",
+        "AWS Directory Service for Microsoft Active Directory",
+        "Amazon Cognito"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Is this identity for the company's employees, or for the customers of its app?",
+      "explanation": "Amazon Cognito provides customer identity for web and mobile apps: user pools handle sign-up, sign-in and social identity providers, and identity pools exchange tokens for temporary AWS credentials. AWS IAM Identity Center is for workforce access to AWS accounts and business applications, not for millions of app consumers."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "While building its migration portfolio, a company discovers that 40 of its on-premises applications have had no users for over a year and are kept only because nobody switched them off. What should it do with these applications, according to the AWS migration strategies?",
+      "options": [
+        "Retire",
+        "Retain",
+        "Rehost",
+        "Repurchase"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "If an application provides no business value, does it need to move anywhere at all?",
+      "explanation": "Retire means decommissioning applications that are no longer needed, which shrinks the migration scope and cuts cost and risk. Retain means keeping an application running on premises for now (for example because it is still needed but not ready to move), which does not fit applications that nobody uses."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "An architecture team reads a pillar of the AWS Well-Architected Framework whose design principles include 'automatically recover from failure', 'test recovery procedures' and 'scale horizontally to increase aggregate workload availability'. Which pillar is it?",
+      "options": [
+        "Performance Efficiency",
+        "Operational Excellence",
+        "Reliability",
+        "Security"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "These principles are all about a workload continuing to perform its intended function when things break.",
+      "explanation": "These are design principles of the Reliability pillar, which focuses on a workload recovering from disruptions and meeting demand consistently. Performance Efficiency is about using computing resources efficiently (for example, going global in minutes and using serverless architectures), not about recovery from failure."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company runs several projects in one AWS account. Every resource already carries a 'Project' tag, but the finance team still cannot group or filter costs by project in AWS Cost Explorer. What must the company do?",
+      "options": [
+        "Move each project into a different AWS Region",
+        "Activate the 'Project' tag as a cost allocation tag in the Billing and Cost Management console",
+        "Enable AWS Trusted Advisor cost optimization checks",
+        "Create an AWS Budget for each project"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Tags on resources don't show up in billing data until a specific setting is turned on.",
+      "explanation": "User-defined tags appear in Cost Explorer and the cost and usage reports only after they are activated as cost allocation tags in the billing console (and only for costs incurred after activation). Creating budgets per project does not make the tag a cost dimension; budgets can only filter on tags that are already activated."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "An operations team suspects many of its Amazon EC2 instances, Amazon EBS volumes and AWS Lambda functions are larger than they need to be. It wants recommendations for better-fitting instance types and memory sizes, based on the resources' actual historical utilization. Which service provides this?",
+      "options": [
+        "AWS Pricing Calculator",
+        "AWS Budgets",
+        "AWS Cost and Usage Report",
+        "AWS Compute Optimizer"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Look for the service that analyzes utilization metrics and suggests right-sizing.",
+      "explanation": "AWS Compute Optimizer uses machine learning on CloudWatch utilization metrics to recommend optimal configurations for EC2 instances, Auto Scaling groups, EBS volumes, Lambda functions and more. AWS Pricing Calculator only estimates costs for configurations you enter; it does not look at your real usage."
+    }
+  ]
+}
