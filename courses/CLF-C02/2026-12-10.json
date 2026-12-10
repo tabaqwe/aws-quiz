@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-10",
+  "title": "Daily CLF-C02 quiz — 2026-12-10",
+  "questions": [
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "An IT operations team models its environment as servers, applications, databases, network switches and the dependencies between them. When a switch fails, the team's incident tool must instantly list every application that depends on it, directly or through several layers of other components. Which AWS database is the best fit for these lookups?",
+      "options": [
+        "Amazon Redshift",
+        "Amazon RDS for MySQL",
+        "Amazon Neptune",
+        "Amazon Timestream"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The question is about following chains of connections in real time, not about scanning huge tables for reports.",
+      "explanation": "Amazon Neptune is a managed graph database built to traverse relationships many hops deep with low latency, which is exactly what dependency (impact) analysis needs. Amazon Redshift is a data warehouse for large analytical and reporting queries; it is not designed for fast, per-request walks through connected entities.",
+      "homework": true,
+      "reviewOf": "2026-11-10#7"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company is moving a database server to Amazon EC2 and will bring its existing licenses. The license is tied to one identified physical server and counted by its physical cores, so after any stop and start the instance must come back on that same physical server, and the company must be able to report the server's core count to the vendor. Which EC2 option meets these requirements?",
+      "options": [
+        "Dedicated Hosts",
+        "Spot Instances",
+        "On-Demand Instances with default (shared) tenancy",
+        "Compute Savings Plans"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Price is not the problem here. Which option gives you a specific physical machine you can see and keep your instance pinned to?",
+      "explanation": "Dedicated Hosts give the company a whole physical server with visibility into its sockets and cores, and host affinity keeps an instance on the same host after a stop and start, which is what server-bound BYOL licensing needs. Spot Instances are only a discounted way to use spare capacity that AWS can reclaim; they give no control over or visibility into the underlying hardware.",
+      "homework": true,
+      "reviewOf": "2026-11-10#8"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "In the middle of a month, a misconfigured job in one linked account starts moving large amounts of data across Regions, and data transfer charges jump far above that account's usual pattern. The company wants to be notified within about a day whenever spending in any account deviates from its normal history like this, with the responsible service and usage type identified, and without setting a fixed dollar limit for each account. Which tool should it use?",
+      "options": [
+        "AWS Trusted Advisor",
+        "AWS Cost and Usage Report",
+        "AWS Budgets",
+        "AWS Cost Anomaly Detection"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The key words are 'deviates from its normal history' and 'without setting a fixed dollar limit'. Which tool learns what normal spend looks like?",
+      "explanation": "AWS Cost Anomaly Detection uses machine learning to learn each monitor's normal spending pattern, alerts on unusual increases, and gives a root-cause breakdown by account, service, Region and usage type. AWS Trusted Advisor checks resources against best practices (for example idle or underused resources) but does not watch spending trends or alert on sudden cost spikes; AWS Budgets needs a threshold you set yourself.",
+      "homework": true,
+      "reviewOf": "2026-11-10#9"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company's checkout request passes through an API, four microservices on AWS Lambda and Amazon ECS, and an Amazon DynamoDB table. Customers report that checkout is sometimes slow, and developers want to follow individual requests end to end, see a service map, and find which component adds the most latency. Which AWS service should they use?",
+      "options": [
+        "AWS CloudTrail",
+        "AWS X-Ray",
+        "VPC Flow Logs",
+        "AWS Config"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "You need to follow one request as it hops between services and time each hop.",
+      "explanation": "AWS X-Ray provides distributed tracing: it records each request as it moves through services, builds a service map, and shows where time is spent or errors occur. AWS CloudTrail records who made which AWS API calls for auditing; it does not trace application requests or measure per-component latency."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company hires 300 contractors for a six-month project. Each contractor needs a persistent Windows desktop with the company's applications that they can reach from their own laptop or tablet, while the company's data stays in AWS and not on the contractors' devices. The company does not want to buy or manage desktop hardware. Which AWS service fits best?",
+      "options": [
+        "Amazon Lightsail",
+        "AWS Outposts",
+        "Amazon EC2 Auto Scaling",
+        "Amazon WorkSpaces"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Think 'desktop as a service' rather than servers or hosting.",
+      "explanation": "Amazon WorkSpaces is a managed virtual desktop service that provides persistent Windows or Linux desktops users can access from many devices, with data kept in AWS. Amazon Lightsail offers simple virtual private servers for hosting websites and small apps, not managed end-user desktops."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "An application running on Amazon EC2 instances needs to read and write items in an Amazon DynamoDB table. Today, developers paste an IAM user's access key and secret key into the application's configuration file. What is the most secure way to give the application access?",
+      "options": [
+        "Store the IAM user's access keys in the EC2 user data so they load at boot",
+        "Store the IAM user's access keys in AWS Secrets Manager and rotate them every 90 days",
+        "Attach an IAM role with the needed DynamoDB permissions to the instances through an instance profile",
+        "Use the AWS account root user's access keys, because they never expire"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The best credential is one nobody has to store or rotate by hand.",
+      "explanation": "An IAM role attached through an instance profile gives the application temporary credentials that AWS delivers through the instance metadata and rotates automatically, so no long-term keys exist anywhere. Keeping IAM user keys in Secrets Manager is better than a config file, but they are still long-term credentials that can leak; roles are the recommended approach."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "During an investigation, a regulator asks a company to prove that the AWS CloudTrail log files it delivered to Amazon S3 were not modified or deleted after CloudTrail wrote them. What should the company have enabled?",
+      "options": [
+        "CloudTrail log file integrity validation",
+        "Amazon S3 Transfer Acceleration on the log bucket",
+        "Amazon GuardDuty S3 Protection",
+        "AWS Trusted Advisor security checks"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "CloudTrail has its own built-in way to produce cryptographic proof about its log files.",
+      "explanation": "With log file integrity validation, CloudTrail delivers signed digest files containing SHA-256 hashes of each log file, so the company can verify that logs were not changed or deleted after delivery. Amazon GuardDuty S3 Protection detects suspicious access to S3 data, but it does not produce proof that individual log files are unaltered."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "Under the AWS shared responsibility model, a company must keep the operating systems of its 400 Amazon EC2 instances up to date with security updates. It wants to define which patches are approved, apply them automatically during scheduled maintenance windows, and report which instances are not compliant. Which AWS capability should it use?",
+      "options": [
+        "Amazon Inspector",
+        "AWS Systems Manager Patch Manager",
+        "AWS Config",
+        "AWS Shield Standard"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "One of these finds vulnerabilities; you need the one that actually installs the fixes.",
+      "explanation": "AWS Systems Manager Patch Manager automates patching of managed instances using patch baselines and maintenance windows, and reports patch compliance. Amazon Inspector scans instances for software vulnerabilities and exposure, but it does not install the patches; it tells you what needs fixing."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company's CISO is using the AWS Cloud Adoption Framework (AWS CAF) to plan cloud adoption. Which TWO capabilities belong to the Security perspective of AWS CAF? (Choose two.)",
+      "options": [
+        "Cloud financial management",
+        "Identity and access management",
+        "Workforce transformation",
+        "Platform architecture",
+        "Threat detection"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "hint": "Think about confidentiality, integrity and availability of data and workloads, not money, people or architecture.",
+      "explanation": "The Security perspective includes capabilities such as security governance, identity and access management, threat detection, vulnerability management, infrastructure protection, data protection and incident response. Cloud financial management belongs to the Governance perspective, workforce transformation to the People perspective, and platform architecture to the Platform perspective."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "Before moving to AWS, a company's developers waited about six weeks for new servers to be ordered and installed before they could test an idea. Now they create a test environment in minutes, try the idea, and delete the environment if it fails. Which advantage of cloud computing does this BEST describe?",
+      "options": [
+        "Benefit from massive economies of scale",
+        "Go global in minutes",
+        "Increase speed and agility",
+        "Stop spending money running and maintaining data centers"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Focus on how quickly the developers can experiment, not on price or geography.",
+      "explanation": "Getting resources in minutes instead of weeks lowers the cost and time of experimenting, which is the 'increase speed and agility' advantage. Economies of scale refers to lower pay-as-you-go prices because AWS aggregates usage from many customers, not to how fast resources are available."
+    }
+  ]
+}
