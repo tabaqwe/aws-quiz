@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-11",
+  "title": "Daily CLF-C02 quiz — 2026-12-11",
+  "questions": [
+    {
+      "domain": "Cloud Concepts",
+      "q": "A logistics company has finished moving its tracking applications to AWS. Leadership now wants a team that defines service level objectives for each workload, watches health dashboards and alarms, runs a consistent incident and problem process, and plans capacity ahead of the holiday peak. In the AWS Cloud Adoption Framework (AWS CAF), which perspective covers these capabilities?",
+      "options": [
+        "Governance",
+        "Operations",
+        "Platform",
+        "Business"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Ask yourself whether this is about running workloads day to day, or about steering the cloud program, its budget and its risks.",
+      "explanation": "The Operations perspective covers observability, event, incident and problem management, service level management and capacity planning, so cloud services are delivered at agreed levels. Governance is about orchestrating the cloud program itself (program and project management, benefits, risk and cloud financial management), not the daily running of workloads.",
+      "homework": true,
+      "reviewOf": "2026-11-10#1"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "An analyst's IAM user has an identity-based policy that allows s3:GetObject on all buckets. The bucket policy on the 'payroll' bucket has a statement that denies s3:GetObject to that user, with no conditions. The analyst always signs in with multi-factor authentication (MFA). What happens when the analyst tries to download an object from 'payroll'?",
+      "options": [
+        "The request is allowed, because the identity-based policy grants s3:GetObject",
+        "The request is allowed, because signing in with MFA overrides the bucket policy",
+        "The request is allowed only if the object is encrypted with AWS KMS",
+        "The request is denied, because an explicit deny in any applicable policy overrides every allow"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Look at whether the deny statement has any condition attached. If it has none, does anything about how the user signed in matter?",
+      "explanation": "IAM evaluates all applicable policies, including resource-based ones, and an explicit deny always wins over any allow. MFA only changes the result if a policy statement has an MFA condition (such as aws:MultiFactorAuthPresent); this deny has no condition, so signing in with MFA does not help.",
+      "homework": true,
+      "reviewOf": "2026-11-10#2"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company requires every Amazon EC2 instance to carry a 'CostCenter' tag. The cloud team wants each instance checked automatically whenever it is created or changed, a timeline of each instance's configuration changes kept for audits, and missing tags fixed automatically. Which AWS service should it use?",
+      "options": [
+        "AWS Config with a required-tags rule and automatic remediation",
+        "AWS Trusted Advisor",
+        "Amazon Inspector",
+        "AWS Cost Explorer"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "You need a service that records configuration history for each resource and evaluates your own rules every time a resource changes.",
+      "explanation": "AWS Config records configuration changes for each resource, evaluates them against rules such as the managed required-tags rule, and can run remediation through Systems Manager Automation. Trusted Advisor runs a fixed set of AWS best-practice checks; it does not keep a resource's configuration history, let you write custom compliance rules, or fix resources automatically.",
+      "homework": true,
+      "reviewOf": "2026-11-10#3"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A team of front-end developers is building a React web app that needs user sign-in and a simple data backend. They want to connect their Git repository so every push to the main branch is built and deployed automatically to a hosted site with a global CDN, without managing servers. Which AWS service is designed for this?",
+      "options": [
+        "AWS Elastic Beanstalk",
+        "AWS Outposts",
+        "AWS Amplify",
+        "Amazon EC2 Image Builder"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Look for the service aimed at front-end and mobile developers that bundles Git-based hosting with backend features like authentication.",
+      "explanation": "AWS Amplify provides Git-connected CI/CD and hosting for web front ends, plus tools to add backend features such as authentication and data. Elastic Beanstalk deploys server-based application code onto EC2 instances it provisions for you; it is not a front-end hosting and backend-building toolkit."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company runs a web application on Amazon EC2 with an Amazon RDS database in a single Availability Zone. An AZ outage would take the whole application offline. Which TWO changes improve the application's availability? (Choose two.)",
+      "options": [
+        "Run EC2 instances in an Auto Scaling group across multiple Availability Zones behind an Elastic Load Balancer",
+        "Move every instance into a single cluster placement group",
+        "Upgrade the existing EC2 instance to a larger instance type",
+        "Take daily Amazon EBS snapshots of the web server",
+        "Enable Multi-AZ for the Amazon RDS database"
+      ],
+      "answer": [
+        0,
+        4
+      ],
+      "hint": "The risk is losing one whole Availability Zone. Which changes keep a working copy of each tier somewhere else?",
+      "explanation": "Spreading instances across AZs behind a load balancer and enabling RDS Multi-AZ (a standby in another AZ with automatic failover) both remove the single-AZ point of failure. A bigger instance or a cluster placement group still sits in one AZ, and daily snapshots help with backup and recovery, not with staying available during an outage."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A bank's business partners send daily settlement files using SFTP, and they cannot change their software. The bank wants those files to land directly in Amazon S3 without running and patching its own SFTP servers. Which AWS service should it use?",
+      "options": [
+        "AWS DataSync",
+        "AWS Transfer Family",
+        "Amazon S3 Transfer Acceleration",
+        "AWS Direct Connect"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The partners keep using the same file transfer protocol; you only need a managed endpoint that speaks it.",
+      "explanation": "AWS Transfer Family provides fully managed SFTP, FTPS and FTP endpoints that store files directly in Amazon S3 or Amazon EFS. DataSync moves data between storage systems you control using its own agent; it does not give external partners an SFTP endpoint."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A development team stores the password for its Amazon RDS database in plain text in the application's configuration file. Security now requires that the credential be stored encrypted, retrieved by the application at runtime, and rotated automatically every 30 days. Which AWS service meets all of these requirements?",
+      "options": [
+        "AWS Key Management Service (AWS KMS)",
+        "AWS Certificate Manager (ACM)",
+        "Amazon Cognito",
+        "AWS Secrets Manager"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Encryption alone isn't enough here: the requirement that stands out is changing the password on a schedule.",
+      "explanation": "AWS Secrets Manager stores secrets encrypted with AWS KMS, lets applications fetch them through an API at runtime, and has built-in automatic rotation for Amazon RDS credentials. AWS KMS manages encryption keys, but it does not store or rotate database passwords."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "An online ticketing site sees traffic jump about 20 times higher for two hours whenever tickets for a popular concert go on sale. On AWS, it automatically adds servers as traffic climbs and removes them when the rush is over, so it pays only for the extra capacity while it is used. Which benefit of the cloud does this describe?",
+      "options": [
+        "Elasticity",
+        "High availability",
+        "Economies of scale",
+        "Global reach"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "The focus is on capacity growing and shrinking with demand, not on surviving failures.",
+      "explanation": "Elasticity is the ability to scale resources out and in automatically to match demand, paying only for what is used. High availability is about keeping a workload running when components fail, which is not what this scenario describes."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "An AWS reseller manages AWS Organizations for several customers. It wants to group accounts by customer, apply its own pricing rules such as a markup or a negotiated discount, and produce a separate pro forma bill for each customer. Which AWS service is designed for this?",
+      "options": [
+        "AWS Budgets",
+        "AWS Cost Categories",
+        "AWS Billing Conductor",
+        "AWS Pricing Calculator"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The key need is to apply custom rates and produce a different version of the bill, not just to label or track costs.",
+      "explanation": "AWS Billing Conductor lets you group accounts into billing groups, apply custom pricing rules, and generate pro forma billing data for showback or chargeback. Cost Categories only groups and labels costs; it cannot change the rates shown or produce a customized bill."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company wants to deploy a third-party next-generation firewall appliance in its VPC. It would like to find the product, launch it in a few clicks, and pay for the software by the hour on its existing AWS bill instead of signing a separate contract with the vendor. Where should it look?",
+      "options": [
+        "AWS Service Catalog",
+        "AWS Marketplace",
+        "AWS Professional Services",
+        "AWS Artifact"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Think about where independent software vendors list their products for AWS customers to buy.",
+      "explanation": "AWS Marketplace is a curated catalog of third-party software that customers can subscribe to and launch, with charges such as hourly usage appearing on their AWS bill. AWS Service Catalog is for a company's own administrators to publish approved internal products to their users; it is not a store for buying vendor software."
+    }
+  ]
+}
