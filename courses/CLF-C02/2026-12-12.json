@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-12",
+  "title": "Daily CLF-C02 quiz — 2026-12-12",
+  "questions": [
+    {
+      "domain": "Security & Compliance",
+      "q": "A company runs a compliance-reporting application on AWS Lambda in a central compliance account. Every week it must read Amazon EC2 instance details, Amazon RDS settings and Amazon S3 bucket configurations in 12 member accounts. The security team forbids long-term access keys and wants one access method that works the same way for every service. What should the company do?",
+      "options": [
+        "Add a resource-based policy to each S3 bucket in the member accounts that grants the compliance account read access",
+        "Create a read-only IAM role in each member account that trusts the compliance account, and have the Lambda function assume it through AWS STS",
+        "Create an IAM user with read-only permissions in each member account and store its access keys in AWS Secrets Manager in the compliance account",
+        "Assign the Lambda function an AWS IAM Identity Center permission set for each member account"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Think about how one account gets temporary credentials in another account, and whether EC2 and RDS describe calls can even be granted through a policy on the resource.",
+      "explanation": "A cross-account IAM role that trusts the compliance account lets the function call sts:AssumeRole and get temporary credentials for any service the role permits, with no stored keys. Bucket policies only cover S3; services such as EC2 and RDS have no resource-based policy that could grant these describe calls, so that approach can't meet the requirement.",
+      "homework": true,
+      "reviewOf": "2026-11-10#4"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A travel site books a trip in three steps: reserve a flight, reserve a hotel, then charge the customer's card. If the hotel or payment step fails, the earlier reservations must be cancelled in reverse order, and support staff want to see the state and history of every booking run. Which AWS service should coordinate this process?",
+      "options": [
+        "Amazon Simple Notification Service (Amazon SNS)",
+        "Amazon Simple Queue Service (Amazon SQS)",
+        "Amazon EventBridge",
+        "AWS Step Functions"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "You need something that remembers which step each booking reached and can run different steps when one fails, not just deliver messages.",
+      "explanation": "AWS Step Functions runs a state machine that executes steps in order, catches errors to trigger compensating steps (cancel hotel, cancel flight), and records each execution's history visually. Amazon SNS only pushes a message to subscribers at once; it keeps no workflow state, enforces no order and has no failure branches, so the cancel-in-reverse logic would have to be built elsewhere.",
+      "homework": true,
+      "reviewOf": "2026-11-10#5"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A game studio creates a new VPC for each game it launches and now has 35 VPCs across several AWS accounts in one Region. They are connected with VPC peering, which has grown to hundreds of connections because peering is not transitive, and each new VPC needs route updates everywhere. The studio wants a hub where each VPC needs only one attachment to reach all the others. Which service should it use?",
+      "options": [
+        "AWS Transit Gateway",
+        "AWS Direct Connect",
+        "Additional VPC peering connections managed with AWS CloudFormation",
+        "AWS PrivateLink"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "The problem is routing between many VPCs, not getting a private line from a building into AWS.",
+      "explanation": "AWS Transit Gateway is a regional network hub: each VPC (and any VPN or Direct Connect connection) attaches once and routes to the others through it, replacing a peering mesh. AWS Direct Connect is a dedicated physical connection from an on-premises location to AWS; it does not interconnect VPCs with each other, so it would not remove the peering mesh.",
+      "homework": true,
+      "reviewOf": "2026-11-10#6"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "Amazon EC2 instances in private subnets download several terabytes from Amazon S3 buckets in the same Region every day. Today this traffic goes through a NAT gateway, and its data processing charges have become large. The company wants the instances to reach S3 privately without using the internet path and without the NAT gateway charges for this traffic. What should it add?",
+      "options": [
+        "An internet gateway, with public IP addresses on the instances",
+        "A second NAT gateway in each Availability Zone",
+        "A gateway VPC endpoint for Amazon S3",
+        "An AWS Site-to-Site VPN connection"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "There is a type of VPC endpoint for S3 (and DynamoDB) that is added to route tables and has no hourly or data processing charge.",
+      "explanation": "A gateway VPC endpoint for S3 adds a route so traffic from the private subnets reaches S3 over the AWS network without a NAT gateway or internet gateway, and gateway endpoints carry no additional charge. Adding more NAT gateways still sends the traffic through NAT and adds more processing and hourly charges; an internet gateway would expose the instances publicly."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company is moving Windows servers and SharePoint to Amazon EC2. The servers must join an Active Directory domain and use Group Policy, but the company does not want to patch, back up or monitor domain controllers itself. Which AWS service should it use?",
+      "options": [
+        "AWS Directory Service for Microsoft Active Directory (AWS Managed Microsoft AD)",
+        "Amazon Cognito user pools",
+        "AWS IAM Identity Center",
+        "IAM users with group-based policies"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Domain join and Group Policy are features of one specific directory technology; look for the managed version of it.",
+      "explanation": "AWS Managed Microsoft AD runs real Microsoft Active Directory domain controllers that AWS deploys, patches and backs up, so EC2 Windows instances can join the domain and use Group Policy. Amazon Cognito manages sign-up and sign-in for customers of web and mobile apps and cannot act as a Windows domain; IAM Identity Center handles workforce sign-in to AWS accounts and apps, not domain join."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company is building an order API on AWS Lambda. Under the AWS shared responsibility model, which TWO tasks are the company's responsibility? (Choose two.)",
+      "options": [
+        "Patching the operating system of the servers that run the functions",
+        "Writing secure function code and keeping its third-party libraries up to date",
+        "Maintaining the physical hosts in AWS data centers",
+        "Adding compute capacity when the number of requests grows",
+        "Granting the function's execution role only the permissions it needs"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "hint": "With serverless, AWS takes over everything below your code. What is still yours?",
+      "explanation": "With Lambda, customers remain responsible for their own code, the libraries they package with it, and IAM permissions such as a least-privilege execution role. AWS operates, patches and scales the underlying servers and operating systems and maintains the physical infrastructure, so OS patching and capacity are not the customer's tasks."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company's operations team wants to define its infrastructure and runbooks as code, deploy in frequent, small, reversible changes, and hold regular reviews to learn from operational events and improve its procedures. Which pillar of the AWS Well-Architected Framework describes these practices?",
+      "options": [
+        "Reliability",
+        "Security",
+        "Performance Efficiency",
+        "Operational Excellence"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "These practices are about how the team runs and improves its day-to-day operations, not about recovering from failure.",
+      "explanation": "'Perform operations as code', 'make frequent, small, reversible changes', 'refine operations procedures frequently' and 'learn from all operational events and failures' are design principles of the Operational Excellence pillar. Reliability focuses on a workload recovering from failure and meeting demand, with principles such as automatically recovering from failure and scaling horizontally."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A CFO compares the cost of running an application on premises with running it on AWS. The on-premises estimate includes only the purchase price of the servers. Which additional costs should be added to make the total cost of ownership (TCO) comparison fair?",
+      "options": [
+        "Charges for transferring data from the internet into AWS",
+        "Data center space, power, cooling, and staff time spent maintaining hardware",
+        "The cost of using the AWS Pricing Calculator",
+        "Fees for creating additional AWS accounts in AWS Organizations"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Owning servers brings costs beyond the hardware itself that AWS absorbs in its prices.",
+      "explanation": "A fair TCO comparison includes the indirect costs of owning infrastructure, such as facilities, power, cooling, and the people who rack, repair and replace hardware, which are built into AWS pricing. Inbound data transfer from the internet is generally free, and the Pricing Calculator and creating accounts in Organizations cost nothing, so they add nothing to the comparison."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A team runs a report job on an Amazon Linux On-Demand EC2 instance. Each run takes 7 minutes and 20 seconds, and the instance is stopped right after. How is the compute time billed?",
+      "options": [
+        "Per second, with a 60-second minimum, so the team pays for 7 minutes and 20 seconds",
+        "A full hour for each run, because On-Demand instances are billed hourly",
+        "A full day, because instances are billed per day they are started",
+        "Nothing, as long as the run takes less than 15 minutes"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "For Linux On-Demand instances, AWS moved to a much finer billing unit than the hour years ago.",
+      "explanation": "On-Demand instances running Linux such as Amazon Linux are billed per second with a one-minute minimum, so the team pays only for the 7 minutes 20 seconds used. Hourly billing still applies to some operating systems and commercial software images, but not to Amazon Linux; no 15-minute free allowance exists."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company's finance team wants to report costs by business unit. Some business units own whole AWS accounts, while others share accounts and are identified by a 'Team' tag. Finance wants one 'Business Unit' dimension built from rules on accounts and tags, available in AWS Cost Explorer and AWS Budgets, without retagging resources. What should it use?",
+      "options": [
+        "AWS Trusted Advisor cost optimization checks",
+        "AWS Compute Optimizer",
+        "AWS Cost Categories",
+        "A new AWS Organizations organizational unit for each business unit"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Look for the billing feature that lets you write your own rules that combine accounts, tags and services into one grouping.",
+      "explanation": "AWS Cost Categories let you define rules (for example 'these accounts plus anything tagged Team=X') that map costs into values like business units, which then appear in Cost Explorer, Budgets and the Cost and Usage Report. Moving accounts into OUs organizes accounts for policies but cannot split shared accounts by tag, and Trusted Advisor and Compute Optimizer recommend savings rather than allocate costs."
+    }
+  ]
+}
