@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-13",
+  "title": "Daily CLF-C02 quiz — 2026-12-13",
+  "questions": [
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A social networking app wants to show each user a 'people you may know' list built from friends of friends, shared groups and common employers, traversing several levels of connections and returning results in milliseconds while users browse. Which AWS database is designed for this kind of query?",
+      "options": [
+        "Amazon Redshift",
+        "Amazon Neptune",
+        "Amazon RDS for PostgreSQL",
+        "Amazon ElastiCache"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The question is about following links between connected items in real time for one user, not about scanning huge volumes of history for reports.",
+      "explanation": "Amazon Neptune is a managed graph database built to traverse relationships (friend → friend → group) quickly for interactive, low-latency queries. Amazon Redshift is a data warehouse optimized for analytic aggregations over large datasets; it is not designed for real-time, multi-hop relationship traversals for individual users.",
+      "homework": true,
+      "reviewOf": "2026-11-10#7"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company is migrating Windows Server workloads to Amazon EC2 and will use its existing per-core licenses. The license terms require the company to report the physical cores its software runs on, and an instance must keep running on the same physical server even after it is stopped and started. Which EC2 option meets these requirements?",
+      "options": [
+        "Spot Instances",
+        "Dedicated Instances",
+        "On-Demand Capacity Reservations",
+        "Dedicated Hosts"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Licensing compliance is about seeing and pinning the physical hardware, not about getting the lowest price for the compute.",
+      "explanation": "Dedicated Hosts give you a whole physical server with visibility into its sockets and cores and host affinity, so an instance can stay on the same host across stop/start, which is what server-bound licenses need. Spot Instances are only a discounted purchase option for spare capacity that can be interrupted; they give no visibility into or control over the physical server, so they don't help with license compliance.",
+      "homework": true,
+      "reviewOf": "2026-11-10#8"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company with 30 AWS accounts wants to be notified automatically when spending on any service suddenly departs from its usual pattern, such as a forgotten test cluster doubling Amazon EC2 costs overnight. It does not want to set or maintain fixed thresholds, and it wants each alert to point to the likely account, service and Region responsible. Which AWS service should it use?",
+      "options": [
+        "AWS Trusted Advisor",
+        "AWS Budgets",
+        "AWS Cost Anomaly Detection",
+        "AWS Cost and Usage Report"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Look for the tool that learns what 'normal' spending looks like and reacts when today's costs don't match it.",
+      "explanation": "AWS Cost Anomaly Detection uses machine learning to learn spending patterns, alerts on unusual spikes without fixed thresholds, and shows a root-cause analysis (account, service, Region, usage type). AWS Trusted Advisor runs best-practice checks, such as flagging idle or underused resources; it doesn't monitor spending trends or alert on sudden cost spikes.",
+      "homework": true,
+      "reviewOf": "2026-11-10#9"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A security team stores months of application logs as CSV and Parquet files in Amazon S3. Occasionally it needs to run ad hoc SQL queries against those files to investigate incidents. It does not want to load the data into a database or manage any servers, and it wants to pay only for the queries it runs. Which AWS service should it use?",
+      "options": [
+        "Amazon Athena",
+        "Amazon Redshift",
+        "Amazon EMR",
+        "Amazon QuickSight"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "The data should stay exactly where it is, and the team wants to query it directly with standard SQL.",
+      "explanation": "Amazon Athena is a serverless, interactive query service that runs standard SQL directly on data in Amazon S3 and charges per query (by data scanned). Amazon Redshift is a data warehouse that is usually loaded with data and provisioned for ongoing analytics, which is more than occasional ad hoc queries need."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A visual effects studio in a large city runs graphics rendering and editing workstations that need single-digit millisecond latency to compute resources. The nearest AWS Region is too far away, and the studio does not want to install or manage any AWS hardware in its own building. Which AWS infrastructure option should it use?",
+      "options": [
+        "Amazon CloudFront edge locations",
+        "AWS Outposts",
+        "AWS Local Zones",
+        "An additional Availability Zone in the nearest Region"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "You need compute that AWS runs close to the city's users, not a cache and not equipment placed in the customer's own facility.",
+      "explanation": "AWS Local Zones place AWS compute, storage and other services in large metropolitan areas, run by AWS, so latency-sensitive workloads such as rendering get single-digit millisecond latency to nearby users. AWS Outposts would also bring AWS close, but it is AWS hardware installed in the customer's own data center, which the studio wants to avoid."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company wants to automatically and continuously scan its Amazon EC2 instances and container images in Amazon ECR for known software vulnerabilities, and also discover which of its Amazon S3 buckets contain personally identifiable information (PII). Which TWO AWS services should it use? (Choose two.)",
+      "options": [
+        "Amazon Inspector",
+        "Amazon GuardDuty",
+        "Amazon Detective",
+        "Amazon Macie",
+        "AWS Shield Advanced"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "hint": "One requirement is about weaknesses in installed software; the other is about classifying the sensitive data stored in buckets.",
+      "explanation": "Amazon Inspector continuously scans EC2 instances, ECR container images and Lambda functions for software vulnerabilities (CVEs) and unintended network exposure, and Amazon Macie uses machine learning to discover sensitive data such as PII in S3. Amazon GuardDuty detects threats from activity such as malicious IPs or compromised credentials; it does not scan software for vulnerabilities or classify data in buckets."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "An external auditor reviewing a healthcare company asks for evidence of AWS's own security controls, including AWS's SOC 2 report and ISO 27001 certificate. The company also needs to review and accept the AWS Business Associate Addendum (BAA). Where can the company get these documents on demand?",
+      "options": [
+        "AWS Trust and Safety team by email",
+        "AWS Artifact",
+        "AWS Audit Manager",
+        "AWS Security Hub"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Think of the self-service portal for AWS's compliance reports and agreements, not a tool that assesses your own resources.",
+      "explanation": "AWS Artifact is the self-service portal for downloading AWS compliance reports (such as SOC and ISO) and for reviewing and accepting agreements such as the BAA. AWS Audit Manager helps collect evidence about the customer's own use of AWS for audits; it does not provide AWS's third-party audit reports."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company must encrypt data in Amazon S3 and Amazon EBS with keys it controls. It wants to decide in a key policy who can use or manage each key, turn on automatic yearly key rotation, and record every use of a key in AWS CloudTrail, without operating any hardware security modules itself. Which approach meets these requirements?",
+      "options": [
+        "Use AWS CloudHSM and manage the HSM cluster and keys itself",
+        "Use AWS Certificate Manager (ACM) certificates",
+        "Store the keys in AWS Secrets Manager",
+        "Use AWS Key Management Service (AWS KMS) customer managed keys"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The company wants control over the keys, but someone else should run the underlying hardware.",
+      "explanation": "AWS KMS customer managed keys let the customer control access through key policies, enable automatic rotation, and log every key use in CloudTrail, while AWS operates the underlying HSMs; S3 and EBS integrate with KMS natively. AWS CloudHSM gives dedicated single-tenant HSMs, but the customer must manage the cluster and keys itself, which the company wants to avoid."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company reviews its workloads against a pillar of the AWS Well-Architected Framework whose design principles include 'maximize utilization', 'use managed services', 'anticipate and adopt new, more efficient hardware and software offerings' and 'reduce the downstream impact of your cloud workloads'. Which pillar is this?",
+      "options": [
+        "Sustainability",
+        "Cost Optimization",
+        "Performance Efficiency",
+        "Operational Excellence"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "These principles focus on the environmental footprint of running workloads.",
+      "explanation": "These are design principles of the Sustainability pillar, which aims to minimize the environmental impact of cloud workloads, for example by right-sizing to raise utilization and using shared managed services. Cost Optimization also values high utilization, but its principles are about money (for example 'adopt a consumption model' and 'measure overall efficiency'), not reducing environmental impact."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "During a migration, a company moves its self-managed MySQL databases from on-premises virtual machines to Amazon RDS for MySQL. The application code does not change, but the team no longer has to patch the database software or manage backups. Which migration strategy is this?",
+      "options": [
+        "Rehost",
+        "Refactor",
+        "Replatform",
+        "Repurchase"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Something was optimized along the way, but the application's architecture and code stayed the same.",
+      "explanation": "Replatform ('lift, tinker and shift') makes a few cloud optimizations, such as moving to a managed database service, without changing the core architecture or code. Rehost would move the same VMs to Amazon EC2 as they are, so the team would still patch and back up MySQL itself."
+    }
+  ]
+}
