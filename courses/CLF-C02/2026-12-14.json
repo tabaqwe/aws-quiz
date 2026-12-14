@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-14",
+  "title": "Daily CLF-C02 quiz — 2026-12-14",
+  "questions": [
+    {
+      "domain": "Cloud Concepts",
+      "q": "An online retailer has moved its storefront to AWS, but the same database slowdown keeps causing outages because nobody investigates root causes, and the team has never forecast how much capacity it will need before the holiday peak. Leadership wants a team responsible for workload health monitoring, event and incident response, problem management, and performance and capacity management. Which AWS CAF perspective focuses on these capabilities?",
+      "options": [
+        "Governance",
+        "Platform",
+        "Operations",
+        "Business"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Ask whether this is about overseeing the cloud program and its risks, or about keeping running workloads healthy day to day.",
+      "explanation": "The Operations perspective covers running cloud services at agreed levels: observability, event and incident management, problem management, change and release management, and performance and capacity management. Governance is about orchestrating the cloud program itself (program and project management, benefits management, risk, cloud financial management, data governance), not operating workloads.",
+      "homework": true,
+      "reviewOf": "2026-11-10#1"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A database administrator belongs to an IAM group with the AdministratorAccess managed policy. An inline policy on her IAM user contains a statement that denies dynamodb:DeleteTable on all resources, with no conditions. She signs in to the console using MFA and tries to delete a DynamoDB table. What is the result?",
+      "options": [
+        "Allowed, because she authenticated with MFA",
+        "Allowed, because AdministratorAccess grants all actions",
+        "Denied only if the table belongs to a different account",
+        "Denied, because an explicit deny in any applicable policy overrides every allow"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Look closely at whether the deny statement has any condition attached, and what an explicit deny does in IAM policy evaluation.",
+      "explanation": "In IAM policy evaluation an explicit deny always wins over any allow, including AdministratorAccess. Signing in with MFA does not affect this: MFA would only matter if the deny statement had a condition such as aws:MultiFactorAuthPresent, and this one has no conditions.",
+      "homework": true,
+      "reviewOf": "2026-11-10#2"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A healthcare company must ensure that none of its Amazon S3 buckets ever allow public access. Auditors also want to see exactly what a given bucket's settings were on a specific date three months ago, and the security team wants any bucket that becomes public to be fixed automatically. Which AWS service meets all of these requirements?",
+      "options": [
+        "AWS Config with a managed rule for S3 public access and automatic remediation",
+        "AWS Trusted Advisor",
+        "AWS CloudTrail",
+        "Amazon Inspector"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Two of the requirements are a recorded timeline of each resource's settings and automatic fixes. Which service records configuration items over time?",
+      "explanation": "AWS Config records the configuration history of resources, evaluates them continuously against rules (such as managed rules that detect public S3 buckets), and can trigger automatic remediation through Systems Manager Automation. Trusted Advisor offers best-practice checks, including S3 bucket permissions, but it does not keep a history of each resource's configuration or remediate it automatically.",
+      "homework": true,
+      "reviewOf": "2026-11-10#3"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A genomics company runs large Apache Spark, Apache Hive and Presto jobs on a self-managed Hadoop cluster in its data center. It wants to move these big data frameworks to AWS on managed clusters that it can scale up for a nightly batch and shrink afterward, while keeping its existing Spark code. Which AWS service should it use?",
+      "options": [
+        "Amazon Redshift",
+        "Amazon EMR",
+        "Amazon Kinesis Data Streams",
+        "Amazon QuickSight"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The company wants to keep running open-source big data frameworks, just on managed infrastructure.",
+      "explanation": "Amazon EMR is a managed big data platform for running open-source frameworks such as Apache Spark, Hive, HBase and Presto on clusters that can be resized or terminated when not needed. Amazon Redshift is a SQL data warehouse; it does not run existing Spark and Hive jobs as they are."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company runs a self-managed Elasticsearch cluster to index application logs, run full-text searches across them and view near real-time operational dashboards. The team is tired of patching and scaling the cluster itself. Which AWS service provides a managed replacement?",
+      "options": [
+        "Amazon Athena",
+        "Amazon Redshift",
+        "Amazon Neptune",
+        "Amazon OpenSearch Service"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Look for the managed service that descends from the same search engine the company already uses.",
+      "explanation": "Amazon OpenSearch Service is a managed service for search and log analytics, derived from Elasticsearch, with OpenSearch Dashboards for visualization. Amazon Athena runs ad hoc SQL queries over files in S3; it is not a search index built for full-text search and live dashboards."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company wants to understand which AWS services deliver content or answer requests from AWS edge locations, rather than only from within an AWS Region. Which TWO services use the edge location network? (Choose two.)",
+      "options": [
+        "Amazon RDS",
+        "Amazon CloudFront",
+        "Amazon EBS",
+        "Amazon EFS",
+        "Amazon Route 53"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "hint": "Edge locations sit close to end users and handle content caching and DNS queries.",
+      "explanation": "Amazon CloudFront caches and serves content from edge locations, and Amazon Route 53 answers DNS queries from a global network of edge locations. Amazon RDS, EBS and EFS are regional (or Availability Zone-scoped) services that run inside AWS Regions, not at edge locations."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A networking team manages a central VPC in a shared-services account of an AWS Organization. Application teams in other member accounts must launch their own Amazon EC2 instances directly into subnets of that VPC, without creating their own VPCs or setting up VPC peering. Which AWS service enables this?",
+      "options": [
+        "Cross-account IAM roles assumed through AWS STS",
+        "VPC peering between every account",
+        "AWS Resource Access Manager (AWS RAM)",
+        "AWS Control Tower"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The goal is for another account to use a resource it does not own, not for people to sign in to the owning account.",
+      "explanation": "AWS RAM lets an account share resources such as VPC subnets, Transit Gateways and Route 53 Resolver rules with other accounts or the whole organization, so participants can launch their own resources into shared subnets. A cross-account IAM role only lets users act inside the owning account; resources they create would belong to that account, not to their own."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company following the AWS Cloud Adoption Framework (AWS CAF) has defined its cloud goals and prioritized gaps in its capabilities. It now wants to deliver a few pilot initiatives into production to show incremental business value and learn from them before expanding. Which phase of the AWS CAF cloud transformation journey is this?",
+      "options": [
+        "Scale",
+        "Launch",
+        "Envision",
+        "Align"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The four phases go from seeing the opportunity, to preparing the organization, to first production pilots, to broad expansion.",
+      "explanation": "In the Launch phase, organizations deliver pilot initiatives in production and demonstrate incremental business value. Scale comes afterward, expanding those production pilots and their business value to the desired breadth and scope."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A development team stops its Amazon EC2 On-Demand Linux instances every Friday evening and starts them again on Monday morning. Each instance has a 200 GB Amazon EBS root volume. What does the company continue to pay for over the weekend?",
+      "options": [
+        "Instance hours for the stopped instances",
+        "Inbound data transfer to the instances",
+        "The operating system license for the instances",
+        "The storage provisioned for the attached EBS volumes"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Stopping an instance releases its compute, but something it keeps data on still exists.",
+      "explanation": "EBS volumes are billed for provisioned storage per GB-month whether or not the instance they are attached to is running, so the 200 GB volumes keep accruing charges. Stopped instances do not incur instance-hour charges, so compute is not billed over the weekend."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A ticketing company expects a one-week surge when a major sports tournament starts. It must be certain that a specific number of m7i.xlarge instances will be available in one Availability Zone during that week, and it does not want any 1-year or 3-year commitment. Which EC2 option meets this need?",
+      "options": [
+        "On-Demand Capacity Reservations",
+        "Spot Instances",
+        "Standard Reserved Instances",
+        "Compute Savings Plans"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "One option is about guaranteeing capacity rather than earning a discount, and can be created and cancelled at any time.",
+      "explanation": "On-Demand Capacity Reservations reserve EC2 capacity for a chosen instance type in a specific Availability Zone for any duration, with no long-term commitment, billed at On-Demand rates. Compute Savings Plans give a discount for a 1- or 3-year spend commitment but do not reserve capacity."
+    }
+  ]
+}
