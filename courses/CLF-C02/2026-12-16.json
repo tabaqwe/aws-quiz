@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-16",
+  "title": "Daily CLF-C02 quiz — 2026-12-16",
+  "questions": [
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A software company sells an access-governance product. Customers' users belong to groups, groups are nested inside other groups, and groups are granted roles on thousands of resources. When an administrator opens a user's page, the product must show every resource that user can reach through any chain of memberships, within milliseconds. Which AWS database is the best fit?",
+      "options": [
+        "Amazon Neptune",
+        "Amazon Redshift",
+        "Amazon DynamoDB",
+        "Amazon Timestream"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "The value is in following chains of connections, not in adding up columns over large tables.",
+      "explanation": "Amazon Neptune is a graph database: it stores users, groups and resources as nodes and their memberships as edges, so it can follow many hops in milliseconds. Amazon Redshift is a data warehouse for SQL analytics, such as totals and trends over large data sets, and is not built for interactive multi-hop relationship lookups.",
+      "homework": true,
+      "reviewOf": "2026-11-10#7"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company will run a commercial simulation package on Amazon EC2 around the clock for the next three years. Its existing license is counted per physical socket, so it must see the sockets of the servers it uses and choose which server each instance is placed on. It also wants a discount in return for its long-term commitment. Which option meets all of these requirements?",
+      "options": [
+        "Spot Instances",
+        "Dedicated Instances covered by Reserved Instances",
+        "Dedicated Hosts with a Dedicated Host Reservation",
+        "On-Demand Instances on shared tenancy"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "First find the option that shows you the physical server itself, then look at how it is discounted.",
+      "explanation": "Dedicated Hosts give visibility into sockets and cores plus control over instance placement, and a Dedicated Host Reservation lowers the price for a 1-year or 3-year commitment. Spot Instances are cheap, but they use spare capacity that AWS can reclaim, with no socket visibility; Dedicated Instances run on single-customer hardware but do not expose sockets or let you pick the host.",
+      "homework": true,
+      "reviewOf": "2026-11-10#8"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company reviews AWS Trusted Advisor every week to find idle and underused resources. Even so, a bug that sent millions of extra requests to a busy, fully used service went unnoticed for ten days and doubled that service's cost. The company now wants AWS to learn its normal spending pattern, alert the team when costs depart from it, and show the likely cause, without choosing dollar limits. What should it add?",
+      "options": [
+        "More frequent AWS Trusted Advisor checks",
+        "AWS Cost Anomaly Detection",
+        "AWS Compute Optimizer",
+        "AWS Pricing Calculator"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The resource was not idle or oversized. What was unusual was the spending itself.",
+      "explanation": "AWS Cost Anomaly Detection uses machine learning to model normal spend, alerts on deviations and shows likely root causes such as service, account and Region. Trusted Advisor compares resources with best practices, for example flagging idle instances, but it does not learn spending patterns or alert on unusual spikes.",
+      "homework": true,
+      "reviewOf": "2026-11-10#9"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company's on-premises applications exchange messages through a RabbitMQ broker using the AMQP protocol. It wants to move to AWS without rewriting the messaging code, and it wants AWS to handle broker provisioning and maintenance. Which AWS service should it use?",
+      "options": [
+        "Amazon SQS",
+        "Amazon SNS",
+        "Amazon Kinesis Data Streams",
+        "Amazon MQ"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Look for a service that runs the same open-source broker engine rather than one with its own AWS API.",
+      "explanation": "Amazon MQ is a managed message broker service for RabbitMQ and Apache ActiveMQ, so applications can keep using standard protocols such as AMQP. Amazon SQS is a good choice for new cloud-native applications, but it uses its own API, so the messaging code would need changes."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A retailer wants to open a customer service contact center in the cloud within a few days. It needs phone and chat channels, call routing to agents who work from home with a browser, and pay-as-you-go pricing with no telephone hardware to buy. Which AWS service is designed for this?",
+      "options": [
+        "Amazon Pinpoint",
+        "Amazon Connect",
+        "Amazon Polly",
+        "Amazon WorkSpaces"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "One of these is a complete contact center, not just a building block for voice or messaging.",
+      "explanation": "Amazon Connect is a cloud contact center service that provides voice and chat channels, routing and a browser-based agent workspace with usage-based pricing. Amazon Polly only turns text into speech; it does not route customer calls to agents."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "In the AWS shared responsibility model, some controls are 'shared controls': AWS handles them for the infrastructure layer, and the customer handles them separately for its own use of AWS. Which TWO are shared controls? (Choose two.)",
+      "options": [
+        "Patch management",
+        "Physical security of data centers",
+        "Awareness and training",
+        "Environmental controls such as fire suppression",
+        "Disposal of failed storage hardware"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "hint": "Ask which activities both AWS and the customer must carry out, each in their own environment.",
+      "explanation": "Patch management is shared because AWS patches the infrastructure while customers patch their guest operating systems and applications, and awareness and training is shared because each trains its own employees. Physical, environmental and hardware disposal controls are handled entirely by AWS, so customers inherit them."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "An application on an Amazon EC2 instance cannot reach a database in another subnet. The security team wants to see records of the IP traffic to and from the instance's network interface, including source and destination addresses, ports, and whether each connection was accepted or rejected. Which feature should it enable?",
+      "options": [
+        "AWS CloudTrail",
+        "Amazon Inspector",
+        "AWS Config",
+        "VPC Flow Logs"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The team needs information about network traffic, not about API calls or resource settings.",
+      "explanation": "VPC Flow Logs capture information about IP traffic for network interfaces, subnets or VPCs, including an ACCEPT or REJECT action. AWS CloudTrail records API activity in the account, such as who changed a security group, not the network connections themselves."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company stores internal data in hundreds of Amazon S3 buckets in one AWS account. It is worried that a developer could accidentally expose a bucket to the internet with a bucket policy or an ACL. It wants one account-wide setting that prevents public access to every existing and future bucket. What should it use?",
+      "options": [
+        "S3 Versioning",
+        "S3 default encryption",
+        "S3 Block Public Access at the account level",
+        "Amazon Macie"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "You need a preventive control that overrides permissive policies, not one that protects copies of data or reports on it.",
+      "explanation": "S3 Block Public Access can be turned on for the whole account and overrides bucket policies and ACLs that would grant public access, for current and future buckets. Amazon Macie can discover sensitive data and report buckets that are public, but it does not block the access."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company wants a disaster recovery plan in a second AWS Region for an internal reporting tool. The business can accept up to 24 hours of downtime and the loss of a day of data, and it wants the lowest possible ongoing cost. Which disaster recovery strategy fits BEST?",
+      "options": [
+        "Backup and restore",
+        "Pilot light",
+        "Warm standby",
+        "Multi-site active/active"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "The longer the downtime a business accepts, the less it needs to keep running in the recovery Region.",
+      "explanation": "With backup and restore, only backups are kept in the recovery Region and the infrastructure is recreated after a disaster, which gives the lowest cost but recovery in hours. Pilot light recovers faster but costs more, because core components such as replicated databases stay live in the second Region."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company using the AWS Cloud Adoption Framework (AWS CAF) has already agreed on the business outcomes it wants from the cloud. It now runs workshops to find capability gaps across the six AWS CAF perspectives, uncover dependencies between departments, and surface stakeholder concerns, so that it can build an action plan. Which phase of the cloud transformation journey is this?",
+      "options": [
+        "Envision",
+        "Launch",
+        "Align",
+        "Scale"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The goals are already set and nothing has been delivered yet, so this phase sits between the two.",
+      "explanation": "The Align phase identifies capability gaps and cross-organizational dependencies and surfaces stakeholder concerns, leading to an action plan for cloud readiness. The Envision phase comes earlier and focuses on how the cloud will help achieve business outcomes."
+    }
+  ]
+}
