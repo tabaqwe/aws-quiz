@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-17",
+  "title": "Daily CLF-C02 quiz — 2026-12-17",
+  "questions": [
+    {
+      "domain": "Cloud Concepts",
+      "q": "An airline already has cloud policies, budgets and a risk register in place, but its workloads on AWS still suffer: releases go out without a controlled change process, servers miss their patch cycles, and recovery after failures is never tested. It wants to build capabilities in change and release management, patch management, and availability and continuity management. Which AWS CAF perspective should it focus on?",
+      "options": [
+        "Governance",
+        "Business",
+        "People",
+        "Operations"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The policies, budgets and risk register already exist. Which perspective is about running services day to day at the level the business expects?",
+      "explanation": "The Operations perspective helps ensure that cloud services are delivered at the agreed level, and it includes change and release, patch, and availability and continuity management. Governance is about directing and controlling the cloud program, such as risk, cloud financial and portfolio management, not about running the workloads.",
+      "homework": true,
+      "reviewOf": "2026-11-10#1"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A contractor belongs to two IAM groups. The 'Developers' group policy allows lambda:*. The 'Contractors' group policy denies lambda:DeleteFunction on all resources, with no conditions. The contractor gets an access denied error when deleting a function. What must an administrator do so that the contractor can delete functions?",
+      "options": [
+        "Require the contractor to sign in with multi-factor authentication (MFA)",
+        "Remove the contractor from the 'Contractors' group or change its deny statement",
+        "Attach the AdministratorAccess managed policy directly to the contractor's user",
+        "Add a second policy to the 'Developers' group that allows lambda:DeleteFunction"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Adding more permissions does not help here. Think about what wins when an allow and a deny both apply.",
+      "explanation": "An explicit deny in any applicable policy overrides every allow, so the request keeps failing until the deny no longer applies to the contractor. MFA matters only when a policy has a condition that checks for it, and this deny has no conditions; extra allow policies, even AdministratorAccess, cannot override it.",
+      "homework": true,
+      "reviewOf": "2026-11-10#2"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's policy says every Amazon RDS database must have automated backups turned on. The company needs each database evaluated whenever its settings change, a record of what the settings were at any earlier point in time, and automatic correction of any database that breaks the policy. Which AWS service should it use?",
+      "options": [
+        "AWS Trusted Advisor",
+        "AWS CloudTrail",
+        "AWS Config",
+        "Amazon Inspector"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "One service records the configuration of each resource over time and compares it with rules you choose.",
+      "explanation": "AWS Config records configuration history, evaluates resources against rules when they change, and can start remediation actions through AWS Systems Manager Automation. AWS Trusted Advisor gives best-practice recommendations, but it does not keep a configuration timeline for each resource or fix noncompliant resources by itself.",
+      "homework": true,
+      "reviewOf": "2026-11-10#3"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company has packaged an application as Docker containers and wants to run it with Amazon ECS. The team does not want to choose instance types, patch host operating systems or scale a cluster of servers. It wants to specify only the CPU and memory that each task needs. Which option should it use?",
+      "options": [
+        "AWS Fargate",
+        "Amazon EC2 instances in an Auto Scaling group",
+        "Amazon Lightsail",
+        "AWS Outposts"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Look for the serverless way to run containers.",
+      "explanation": "AWS Fargate is a serverless compute engine for containers: you define CPU and memory for each task, and AWS manages the underlying servers. Running Amazon ECS on EC2 instances also works, but the team would then have to choose, patch and scale those instances."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A mortgage company receives thousands of scanned application forms and pay slips every day. Employees type the values from form fields and tables into a system by hand. The company wants to extract the printed and handwritten text automatically, while keeping the structure of the forms and tables. Which AWS service is designed for this?",
+      "options": [
+        "Amazon Comprehend",
+        "Amazon Rekognition",
+        "Amazon Transcribe",
+        "Amazon Textract"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The input is documents, and the output must keep field names and table cells, not only raw words.",
+      "explanation": "Amazon Textract uses machine learning to extract text, handwriting, form fields and tables from scanned documents. Amazon Comprehend finds insights such as sentiment and entities in text that has already been extracted, and Amazon Rekognition focuses on analyzing images and video."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company runs a content management system on Linux Amazon EC2 instances in three Availability Zones. All instances must read and write the same set of files at the same time through a standard file system, and storage should grow and shrink automatically as files are added and removed. Which AWS storage service should it use?",
+      "options": [
+        "Amazon EBS",
+        "Amazon EFS",
+        "Amazon EC2 instance store",
+        "Amazon S3 Glacier Flexible Retrieval"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The storage must be shared by many instances across Availability Zones and mounted like a file system.",
+      "explanation": "Amazon EFS is an elastic, managed NFS file system that many Linux instances in multiple Availability Zones can mount at the same time. An Amazon EBS volume is block storage that exists in a single Availability Zone, and its size must be provisioned in advance."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company uses AWS Organizations and plans to apply service control policies (SCPs) to its accounts. Which TWO statements about SCPs are correct? (Choose two.)",
+      "options": [
+        "They set the maximum available permissions for IAM users and roles in member accounts",
+        "They grant permissions, so IAM policies are no longer needed in member accounts",
+        "They also restrict the root user of member accounts",
+        "They restrict users and roles in the organization's management account",
+        "They encrypt data that is shared between member accounts"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "hint": "Think of an SCP as a guardrail: what does it limit, and which account is never limited by it?",
+      "explanation": "SCPs define the maximum permissions available in member accounts, and that limit applies even to each member account's root user. They never grant permissions, so IAM policies are still needed, and they do not affect users or roles in the management account."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "An engineering team regularly benchmarks new instance types, compares serverless and container options for each workload, and runs quick experiments to find the resource type and size that best meets its latency and throughput requirements as demand changes. Which pillar of the AWS Well-Architected Framework does this BEST represent?",
+      "options": [
+        "Reliability",
+        "Operational Excellence",
+        "Performance Efficiency",
+        "Security"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The goal of the experiments is to match the right resources to speed and throughput requirements.",
+      "explanation": "The Performance Efficiency pillar is about using computing resources efficiently to meet requirements and keeping that efficiency as demand and technology change; 'experiment more often' is one of its design principles. Reliability focuses on a workload performing its function correctly and recovering from failure, not on choosing the fastest fit."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A startup has not deployed anything on AWS yet. Before its board approves the project, it needs to estimate the monthly cost of a planned architecture with Amazon EC2, Amazon RDS and Amazon S3, and share the estimate through a link. Which AWS tool should it use?",
+      "options": [
+        "AWS Pricing Calculator",
+        "AWS Cost Explorer",
+        "AWS Budgets",
+        "AWS Cost and Usage Report"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "There is no usage history to analyze yet.",
+      "explanation": "AWS Pricing Calculator estimates the cost of planned AWS services and lets you save and share the estimate, even without an AWS account. AWS Cost Explorer analyzes and forecasts from the costs and usage an account already has, so it does not help before anything is deployed."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company will run Amazon EC2 instances continuously for three years and has decided to buy Reserved Instances. It expects to move to a different instance family and possibly a different operating system during the term, and wants to be able to exchange its reservations when that happens. Which offering should it buy?",
+      "options": [
+        "Standard Reserved Instances",
+        "Scheduled Reserved Instances",
+        "Dedicated Instances",
+        "Convertible Reserved Instances"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "One type of reservation offers a smaller discount in return for more freedom to change it.",
+      "explanation": "Convertible Reserved Instances can be exchanged during the term for other Convertible Reserved Instances with a different instance family, operating system or tenancy. Standard Reserved Instances usually give a larger discount, but they cannot be exchanged for a different instance family."
+    }
+  ]
+}
