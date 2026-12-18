@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-18",
+  "title": "Daily CLF-C02 quiz — 2026-12-18",
+  "questions": [
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's CI/CD pipeline runs in a central tooling account. It must deploy AWS CloudFormation stacks, update Amazon EC2 launch templates and change security groups in 15 workload accounts of its AWS Organization. Security forbids long-term access keys and does not want IAM users created in the workload accounts. What should the company do?",
+      "options": [
+        "Add resource-based policies to the stacks, launch templates and security groups in each workload account that grant access to the tooling account",
+        "Create an IAM user in each workload account and store its access keys in AWS Secrets Manager in the tooling account",
+        "Create an IAM role in each workload account that trusts the tooling account, and have the pipeline assume it with AWS STS to get temporary credentials",
+        "Attach a service control policy (SCP) to the workload accounts that allows the tooling account to deploy resources"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Many of these resource types cannot carry a policy of their own. What lets one account temporarily act inside another with no stored keys?",
+      "explanation": "A cross-account IAM role with a trust policy for the tooling account lets the pipeline call AWS STS AssumeRole and get short-lived credentials, with no IAM users or long-term keys. Resource-based policies are not the answer: only some services support them (for example S3 buckets or KMS keys), and CloudFormation stacks, launch templates and security groups do not; SCPs only limit permissions and never grant them.",
+      "homework": true,
+      "reviewOf": "2026-11-10#4"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A media company processes each uploaded video in a fixed sequence: transcode it, generate thumbnails and subtitles in parallel, wait for an editor to approve the result (which can take several days), and then publish it. Failed steps must be retried automatically, errors must follow a separate path, and the team wants to see exactly which step each video is in. Which service should coordinate this workflow?",
+      "options": [
+        "AWS Step Functions",
+        "Amazon SNS",
+        "Amazon SQS",
+        "AWS Lambda on its own"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Sending a notification is not the same as remembering where each job is. Which service keeps the state of a multi-step process, including long waits?",
+      "explanation": "AWS Step Functions orchestrates steps as a state machine with parallel branches, built-in retries and catch paths, waits for a human callback for up to a year, and shows each execution visually. Amazon SNS only pushes messages to subscribers; it keeps no workflow state, cannot wait days for an approval, and has no branching or step-level retries.",
+      "homework": true,
+      "reviewOf": "2026-11-10#5"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A retailer adds new VPCs every month across several AWS accounts in one Region. Every VPC must reach a shared-services VPC, many VPCs must reach each other, and all of them must reach the data center over the company's existing AWS Direct Connect link. The growing number of VPC peering connections and route table entries is hard to manage. What should the company use?",
+      "options": [
+        "A second AWS Direct Connect connection to add bandwidth",
+        "Interface VPC endpoints (AWS PrivateLink) in every VPC",
+        "A separate AWS Site-to-Site VPN connection from each VPC to the data center",
+        "AWS Transit Gateway as a central hub, attached to every VPC and to the Direct Connect link"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The link to the data center already works. The problem is how many connections the VPCs need between themselves.",
+      "explanation": "AWS Transit Gateway is a regional hub that connects many VPCs and on-premises networks (through Direct Connect or VPN), replacing a mesh of peering connections with one attachment per network. Another Direct Connect connection only adds a private link to on premises; it does not connect VPCs to each other or simplify routing between them.",
+      "homework": true,
+      "reviewOf": "2026-11-10#6"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A law firm wants to add a feature that summarizes long contracts and answers questions about them by using generative AI. It wants to try foundation models from several providers through a single API, customize them with its own documents, and avoid managing any servers or training a model from scratch. Which AWS service fits best?",
+      "options": [
+        "Amazon SageMaker AI",
+        "Amazon Bedrock",
+        "Amazon Comprehend",
+        "Amazon Lex"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The firm wants ready-made foundation models from multiple companies, not a platform for building its own models.",
+      "explanation": "Amazon Bedrock is a fully managed service that offers foundation models from Amazon and other AI companies through one API, with options such as knowledge bases and fine-tuning, and no infrastructure to manage. Amazon SageMaker AI is mainly for building, training and deploying your own machine learning models, which means more work than the firm wants."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "An administrator of a standalone AWS account has an IAM user with the AdministratorAccess managed policy. Which TWO tasks still require signing in as the AWS account root user? (Choose two.)",
+      "options": [
+        "Create an IAM role that Amazon EC2 instances can assume",
+        "Change the account's AWS Support plan",
+        "Turn on MFA for another IAM user",
+        "Close the AWS account",
+        "Create a customer managed key in AWS KMS"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "hint": "Most everyday administration works with IAM permissions. Look for actions that affect the account as a whole.",
+      "explanation": "Changing or canceling the AWS Support plan and closing a standalone account are among the few tasks only the root user can do. Creating roles, managing MFA for IAM users and creating KMS keys are all allowed by IAM policies, so an administrator does not need root credentials for them."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company uses AWS Organizations with 60 accounts, and new accounts are created every week. The security team wants a set of AWS WAF rules applied to every Application Load Balancer and Amazon CloudFront distribution in all accounts, including new ones, without configuring each account by hand. Which service should it use?",
+      "options": [
+        "AWS WAF configured separately in each account",
+        "Amazon GuardDuty",
+        "AWS Firewall Manager",
+        "AWS Shield Standard"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "AWS WAF supplies the rules. Which service manages them centrally across an organization?",
+      "explanation": "AWS Firewall Manager uses AWS Organizations to centrally define and enforce AWS WAF rules (and Shield Advanced protections, security groups and Network Firewall policies) across accounts, and applies them automatically to new accounts and resources. Configuring AWS WAF in each account works, but it is exactly the manual, per-account effort the company wants to avoid."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A mobile game studio based in Europe decides on Monday to launch its game in Japan and Brazil. By Tuesday it has deployed the same architecture in the Asia Pacific (Tokyo) and South America (São Paulo) Regions, giving local players low latency without building or leasing any data centers. Which advantage of cloud computing does this show?",
+      "options": [
+        "Go global in minutes",
+        "Benefit from massive economies of scale",
+        "Trade fixed expense for variable expense",
+        "Stop guessing capacity"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Focus on what changed: where the game runs and how quickly it got there.",
+      "explanation": "Deploying to new AWS Regions around the world in a short time, to bring applications closer to users, is the 'go global in minutes' advantage. Economies of scale refers to lower prices because AWS aggregates usage from many customers, which is not what the scenario describes."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company reviews a workload against the AWS Well-Architected Framework. It replaces one large server with several smaller instances behind a load balancer, has Amazon CloudWatch alarms trigger automatic replacement of failed instances, and regularly simulates failures to confirm that recovery works. Which pillar do these practices mainly support?",
+      "options": [
+        "Performance Efficiency",
+        "Operational Excellence",
+        "Cost Optimization",
+        "Reliability"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Think about the goal behind scaling out, automatic replacement and failure drills: what should the workload keep doing when something breaks?",
+      "explanation": "Scaling horizontally to reduce the impact of a single failure, automatically recovering from failure and testing recovery procedures are design principles of the Reliability pillar. Performance Efficiency is about using computing resources efficiently to meet requirements, such as choosing the right resource types, not about surviving failures."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company has three AWS accounts that each store about 40 TB in Amazon S3 Standard and are billed separately. The finance team wants one bill and wants the combined usage to count toward S3's lower per-GB pricing tiers. What should the company do?",
+      "options": [
+        "Buy a Compute Savings Plan for the S3 usage",
+        "Use AWS Organizations with consolidated billing",
+        "Analyze the usage with AWS Cost Explorer",
+        "Upgrade all three accounts to AWS Enterprise Support"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Tiered pricing depends on total usage. How can usage from separate accounts be added together?",
+      "explanation": "Consolidated billing in AWS Organizations gives one bill for all accounts and treats their usage as if it came from one account, so the combined 120 TB reaches cheaper S3 volume tiers. Savings Plans cover compute such as Amazon EC2, AWS Fargate and AWS Lambda, not S3 storage."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company gives each development team a sandbox account with a monthly limit of $500. When forecasted spend in an account exceeds that limit, the company wants AWS to notify the team and automatically apply a policy that prevents launching new resources. Which tool should it use?",
+      "options": [
+        "AWS Cost Explorer",
+        "AWS Cost Anomaly Detection",
+        "AWS Budgets with budget actions",
+        "AWS Pricing Calculator"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Here the company sets the dollar limit itself and wants something to happen automatically when it is crossed.",
+      "explanation": "AWS Budgets tracks actual or forecasted cost against a threshold you set, sends alerts, and with budget actions can automatically apply an IAM policy or SCP, or stop specific EC2 or RDS instances. Cost Anomaly Detection uses machine learning to flag unusual spending patterns; it does not enforce a fixed budget or take actions such as applying a policy."
+    }
+  ]
+}
