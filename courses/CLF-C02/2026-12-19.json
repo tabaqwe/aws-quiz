@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-19",
+  "title": "Daily CLF-C02 quiz — 2026-12-19",
+  "questions": [
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A telecom provider models its network as routers, switches, fiber links, virtual servers, applications and customer contracts. When a router is scheduled for maintenance, engineers must instantly see every application and customer that depends on it through any chain of links, sometimes five or six levels deep. Which AWS database is the best fit for this impact analysis?",
+      "options": [
+        "Amazon Redshift",
+        "Amazon ElastiCache",
+        "Amazon Neptune",
+        "Amazon Athena"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The question is about walking from one item to whatever is connected to it, again and again, not about totals across a big table.",
+      "explanation": "Amazon Neptune is a graph database: devices, applications and customers are nodes and their dependencies are edges, so it can follow many hops quickly. Amazon Redshift is a data warehouse built for SQL analytics such as aggregations and trends over large data sets, not for fast, interactive traversal of relationship chains.",
+      "homework": true,
+      "reviewOf": "2026-11-10#7"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company's database software is licensed per physical core. Its auditors require proof of exactly which physical server each licensed instance ran on, and the instances must stay on that same server even after they are stopped and started. Which Amazon EC2 purchasing or tenancy option meets these requirements?",
+      "options": [
+        "Spot Instances",
+        "Dedicated Instances",
+        "On-Demand Capacity Reservations",
+        "Dedicated Hosts"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Look for the option that gives you a whole physical server you can see into and pin instances to.",
+      "explanation": "Dedicated Hosts give visibility into the physical sockets and cores and support host affinity, so an instance restarts on the same host, which is what per-core bring-your-own-license compliance needs. Spot Instances are only a discounted way to use spare capacity that AWS can interrupt; they give no host visibility or placement control.",
+      "homework": true,
+      "reviewOf": "2026-11-10#8"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A change to a logging agent quietly tripled the data processed through a company's NAT gateways, and nobody noticed for three weeks. The company spends across 15 accounts and hundreds of usage types, so setting a fixed dollar threshold for each one is not practical. It wants machine learning to learn normal spending patterns, flag unusual spikes, show the likely account, service and usage type behind each one, and email the team. Which AWS tool should it use?",
+      "options": [
+        "AWS Budgets",
+        "AWS Cost Anomaly Detection",
+        "AWS Trusted Advisor",
+        "AWS Cost Explorer"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Find the tool that learns what 'normal' spending looks like instead of checking resources against a best-practice list.",
+      "explanation": "AWS Cost Anomaly Detection uses machine learning to watch spending patterns, alerts on unusual increases and gives a root-cause breakdown by account, service, Region and usage type. AWS Trusted Advisor runs checks against best practices, such as idle or underused resources, so it would not flag a sudden spending spike on resources that are actually busy.",
+      "homework": true,
+      "reviewOf": "2026-11-10#9"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company stores 300 TB of research files in Amazon S3. Some files are read daily for a few weeks and then rarely, while others are suddenly needed again months later, and nobody can predict which. The company wants to lower storage costs automatically, without writing lifecycle rules and without paying retrieval fees when an old file is read. Which storage class should it use?",
+      "options": [
+        "S3 Intelligent-Tiering",
+        "S3 Standard-Infrequent Access",
+        "S3 One Zone-Infrequent Access",
+        "S3 Glacier Flexible Retrieval"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Which storage class watches how each object is used and moves it for you?",
+      "explanation": "S3 Intelligent-Tiering monitors each object's access and moves it between access tiers automatically, for a small monitoring charge and with no retrieval fees, which suits unknown or changing access patterns. S3 Standard-IA is cheaper to store but charges a retrieval fee on every read, and it does not move data for you."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A multiplayer game uses UDP for real-time traffic and runs on Amazon EC2 behind Network Load Balancers in three AWS Regions. Players around the world complain of lag and jitter caused by the public internet, and the company wants to give players two fixed IP addresses that never change, even when traffic fails over to another Region. Which service should it use?",
+      "options": [
+        "Amazon CloudFront",
+        "Amazon Route 53 latency-based routing",
+        "AWS Global Accelerator",
+        "AWS Direct Connect"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Nothing here needs caching. Think about static IP addresses and getting players onto the AWS network as early as possible.",
+      "explanation": "AWS Global Accelerator provides static anycast IP addresses, brings TCP and UDP traffic onto the AWS global network at the nearest edge location, and routes it to the closest healthy regional endpoint with fast failover. Amazon CloudFront is a content delivery network that caches web content over HTTP(S); it does not give fixed IP addresses for UDP game traffic."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's security team wants to find out whether any Amazon S3 buckets, IAM roles or AWS KMS keys in its AWS Organization can be accessed by a principal outside the organization, for example because a resource policy trusts an unknown account. It wants these findings generated continuously as policies change. Which service should it use?",
+      "options": [
+        "Amazon Macie",
+        "IAM Access Analyzer",
+        "Amazon Inspector",
+        "AWS Artifact"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The concern is who the resource policies let in from outside, not what data sits inside the resources.",
+      "explanation": "IAM Access Analyzer reviews resource-based and trust policies and reports resources that are shared with entities outside the zone of trust, such as the account or the organization. Amazon Macie discovers sensitive data, such as personal information, inside S3 buckets; it does not analyze which outside principals a policy grants access to."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company runs its customer database on Amazon RDS for PostgreSQL. Under the AWS shared responsibility model, which TWO tasks are AWS's responsibility? (Choose two.)",
+      "options": [
+        "Configuring the security group rules that control access to the DB instance",
+        "Patching the operating system of the database host",
+        "Creating database users and granting them permissions",
+        "Replacing failed hardware in the underlying servers",
+        "Choosing whether the DB instance is encrypted at rest"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "hint": "With a managed database service, think about what you could never log in to or touch yourself.",
+      "explanation": "For Amazon RDS, AWS manages the host operating system and its patching as well as the physical hardware and data centers. The customer still configures network access with security groups, manages database users and permissions, and decides whether to enable encryption."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A bank's regulator requires its encryption keys to be stored in single-tenant hardware security modules (HSMs) that the bank alone manages, with no access to the key material by the cloud provider. Its existing applications use the industry-standard PKCS#11 interface. Which AWS service meets these requirements?",
+      "options": [
+        "AWS Key Management Service (AWS KMS) with AWS managed keys",
+        "AWS Secrets Manager",
+        "AWS Certificate Manager (ACM)",
+        "AWS CloudHSM"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Focus on the words 'single-tenant' and 'the bank alone manages'.",
+      "explanation": "AWS CloudHSM gives a customer dedicated, single-tenant HSMs in its own VPC, where the customer exclusively manages users and keys, and it supports standard interfaces such as PKCS#11, JCE and CNG. AWS KMS is a managed, multi-tenant service in which AWS operates the HSMs, and AWS managed keys are created and controlled by AWS on the customer's behalf."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company reviews a workload against the AWS Well-Architected Framework. It removes all routine SSH access to servers and replaces manual log reviews with automated tools, sends every log and API call to a central account with alerts on suspicious activity, and adds controls at the edge, in the VPC, on each instance and in the application code. Which pillar's design principles is it following?",
+      "options": [
+        "Security",
+        "Operational Excellence",
+        "Reliability",
+        "Performance Efficiency"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "'Keep people away from data', 'enable traceability' and 'apply security at all layers' all come from the same pillar.",
+      "explanation": "Keeping people away from data, enabling traceability and applying security at all layers are design principles of the Security pillar. Operational Excellence also uses automation and monitoring, but its focus is running and improving workloads, through practices such as operations as code and small, reversible changes, not protecting data and systems."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company's executives want its cloud investments to clearly support its digital transformation. They plan to manage the cloud initiatives as a portfolio, decide which products to fund, use data and analytics for business insights, and track whether the cloud is delivering the expected business outcomes. Which AWS Cloud Adoption Framework (AWS CAF) perspective covers these capabilities?",
+      "options": [
+        "Governance",
+        "Platform",
+        "Business",
+        "People"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Which perspective is about strategy, products and business results rather than risk, controls or technology?",
+      "explanation": "The Business perspective helps make sure cloud investments speed up digital transformation and business outcomes, with capabilities such as strategy management, portfolio management, product management and business insights. The Governance perspective focuses on orchestrating initiatives while maximizing benefits and minimizing risk, with capabilities such as risk management, compliance and cloud financial management."
+    }
+  ]
+}
