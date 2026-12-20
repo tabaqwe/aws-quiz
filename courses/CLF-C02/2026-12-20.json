@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-20",
+  "title": "Daily CLF-C02 quiz — 2026-12-20",
+  "questions": [
+    {
+      "domain": "Cloud Concepts",
+      "q": "A hospital group already has a cloud center of excellence that sets cloud policies, tracks budgets and manages a risk register. Even so, nobody measures whether its patient portal on AWS meets the agreed availability targets, incidents are handled ad hoc, the same root cause keeps returning, and capacity is added only after users complain about slowdowns. Which AWS Cloud Adoption Framework (AWS CAF) perspective should the hospital group strengthen?",
+      "options": [
+        "Governance",
+        "Platform",
+        "Operations",
+        "Business"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Policies, budgets and risk are already covered. Which perspective is about running the workloads day to day so they meet their service levels?",
+      "explanation": "The Operations perspective covers observability, incident and problem management, capacity planning and running workloads at agreed service levels, which are exactly the gaps described. Governance (cloud policies, program and risk management, cloud financial management) is what the center of excellence already does well, so more governance would not fix how the portal is operated.",
+      "homework": true,
+      "reviewOf": "2026-11-10#1"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A data analyst always signs in to the AWS Management Console with multi-factor authentication (MFA). A policy attached to her IAM user allows ec2:* on all resources. A policy attached to her IAM group denies ec2:TerminateInstances on instances tagged Environment=Production; neither policy has any condition about MFA. She tries to terminate a production-tagged instance. What happens?",
+      "options": [
+        "The termination is denied, because an explicit deny in any applicable policy overrides any allow",
+        "The termination succeeds, because she signed in with MFA",
+        "The termination succeeds, because a policy attached directly to the user takes priority over a group policy",
+        "The termination is held until an administrator approves it in IAM"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "MFA only matters when a policy has a condition that checks for it. Does either policy here mention MFA?",
+      "explanation": "IAM evaluates every applicable policy together, and an explicit deny always wins over any allow, no matter where the policies are attached. Signing in with MFA changes nothing unless a policy has an MFA condition such as aws:MultiFactorAuthPresent, and neither policy does, so MFA cannot turn this deny into an allow.",
+      "homework": true,
+      "reviewOf": "2026-11-10#2"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's policy says every Amazon DynamoDB table must have point-in-time recovery turned on. The company needs each table checked continuously, a timeline showing when each table was out of compliance and what changed in its configuration, and point-in-time recovery turned back on automatically when someone disables it. Which solution meets these requirements?",
+      "options": [
+        "AWS Trusted Advisor",
+        "Amazon Inspector",
+        "AWS CloudTrail",
+        "An AWS Config rule with automatic remediation through AWS Systems Manager Automation"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "You need a per-resource configuration history and compliance rules that can trigger a fix, not a general best-practice report.",
+      "explanation": "AWS Config continuously evaluates resources against rules, records each resource's configuration history and compliance timeline, and can run Systems Manager Automation to remediate noncompliant resources. Trusted Advisor gives account-wide best-practice checks for cost, security, performance and limits, but it does not record configuration history per resource or enforce a custom rule like this one with automatic remediation.",
+      "homework": true,
+      "reviewOf": "2026-11-10#3"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A news agency's reporters in Asia, Africa and South America upload video files of several gigabytes each to a single Amazon S3 bucket in the us-east-1 Region over the public internet. Uploads from far away are slow and often have to be retried. The agency wants faster long-distance uploads by changing only the endpoint the upload tool uses. What should it use?",
+      "options": [
+        "AWS Direct Connect",
+        "Amazon S3 Transfer Acceleration",
+        "S3 Cross-Region Replication",
+        "AWS Storage Gateway"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Look for a feature of the bucket itself that routes uploads through AWS's nearby edge network.",
+      "explanation": "S3 Transfer Acceleration sends uploads to the nearest AWS edge location and carries them over the AWS backbone network to the bucket, which speeds up long-distance transfers with only an endpoint change. Direct Connect is a dedicated private line from a fixed site such as a data center, which does not suit reporters uploading from many places over the internet."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "An operations team runs an application on Amazon EC2 and AWS Lambda. It wants one service to collect the application's log files, search them, show latency and error metrics on dashboards, and raise an alarm when the error rate crosses a threshold. Which AWS service should it use?",
+      "options": [
+        "AWS CloudTrail",
+        "AWS Config",
+        "Amazon CloudWatch",
+        "AWS X-Ray"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The team cares about how the application performs and what it logs, not about who called which AWS API.",
+      "explanation": "Amazon CloudWatch collects metrics and logs (CloudWatch Logs), provides dashboards, and raises alarms when a metric crosses a threshold. AWS CloudTrail records API calls made in the account (who did what, when and from where), which is for auditing, not for application logs, performance dashboards or threshold alarms."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company runs a self-managed Apache Cassandra cluster in its data center and spends a lot of time patching, repairing and scaling the nodes. It wants a serverless, fully managed database on AWS, and its application must keep using its existing Cassandra Query Language (CQL) code and drivers with as few changes as possible. Which service should it choose?",
+      "options": [
+        "Amazon Keyspaces (for Apache Cassandra)",
+        "Amazon DynamoDB",
+        "Amazon DocumentDB (with MongoDB compatibility)",
+        "Amazon Neptune"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Find the service that speaks the same query language the application already uses.",
+      "explanation": "Amazon Keyspaces is a serverless, managed database that is compatible with Apache Cassandra, so existing CQL code and Cassandra drivers keep working. Amazon DynamoDB is also a serverless NoSQL database, but it uses its own API, so the application's CQL code would have to be rewritten."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company uses Amazon GuardDuty, Amazon Inspector, Amazon Macie and IAM Access Analyzer in 15 AWS accounts. Its analysts lose time signing in to each service's console in each account. They want one place that collects and prioritizes the findings from these services across all accounts and also runs automated checks against the AWS Foundational Security Best Practices standard. Which service should they use?",
+      "options": [
+        "Amazon Detective",
+        "AWS Trusted Advisor",
+        "AWS CloudTrail",
+        "AWS Security Hub"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The need is a single dashboard for findings that other security services already produce, plus compliance checks.",
+      "explanation": "AWS Security Hub aggregates and prioritizes findings from GuardDuty, Inspector, Macie, IAM Access Analyzer and partner tools across accounts, and its posture checks (Security Hub CSPM) evaluate resources against standards such as AWS Foundational Security Best Practices. Amazon Detective helps investigate the root cause of a specific finding by analyzing log data, but it is not a central findings and compliance-check dashboard."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A startup is about to launch a mobile app and has no idea whether it will attract 1,000 or 1,000,000 users. The CFO rejects the on-premises plan because it requires paying a large sum for servers before launch and predicting the peak number of users two years ahead. Which TWO advantages of cloud computing address these objections? (Choose two.)",
+      "options": [
+        "Go global in minutes",
+        "Stop guessing capacity",
+        "Benefit from massive economies of scale",
+        "Stop spending money running and maintaining data centers",
+        "Trade fixed expense for variable expense"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "hint": "Match each objection to one advantage: one is about money paid up front, the other is about forecasting demand.",
+      "explanation": "Trading fixed expense for variable expense removes the large up-front server purchase, because the startup pays only for what it uses, and stopping guessing capacity lets it scale up or down with real demand instead of forecasting the peak years ahead. Economies of scale refers to AWS's lower pay-as-you-go prices from aggregate usage, which does not address either objection directly."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company has bought Amazon EC2 Reserved Instances and a Compute Savings Plan. The finance team wants an automatic email whenever the month's Reserved Instance utilization or Savings Plans coverage falls below 80%. Which tool should it use?",
+      "options": [
+        "AWS Cost Anomaly Detection",
+        "AWS Trusted Advisor",
+        "AWS Budgets",
+        "AWS Pricing Calculator"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The team is setting its own fixed threshold for how well its commitments are used, and wants to be told when it is crossed.",
+      "explanation": "AWS Budgets supports reservation and Savings Plans budgets that track utilization or coverage against a threshold you set and send alerts when it is crossed. AWS Cost Anomaly Detection uses machine learning to flag unusual spending spikes without fixed thresholds, so it does not watch commitment utilization or coverage percentages."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company will run a critical application on Amazon EC2 around the clock for the next year, always in the same Availability Zone. It wants a discount compared with On-Demand pricing and also wants capacity to be reserved for these instances in that Availability Zone. Which option meets both requirements?",
+      "options": [
+        "Regional Reserved Instances",
+        "Zonal Reserved Instances (scoped to a specific Availability Zone)",
+        "Compute Savings Plans",
+        "Spot Instances"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Only one of these discount options also holds capacity for you, and only when it is tied to a single location.",
+      "explanation": "A Reserved Instance scoped to a specific Availability Zone (a zonal RI) gives the RI discount and also reserves capacity in that Availability Zone. Regional Reserved Instances and Savings Plans give a discount with more flexibility, but they do not reserve capacity."
+    }
+  ]
+}
