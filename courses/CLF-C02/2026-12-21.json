@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-21",
+  "title": "Daily CLF-C02 quiz — 2026-12-21",
+  "questions": [
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company automates employee onboarding: create the new hire's accounts in several internal systems, order a laptop and set up payroll in parallel, then wait — sometimes for days — until the manager approves access to sensitive data. Failed API calls must be retried automatically, and HR wants to see exactly which step each onboarding is currently on. Which AWS service should coordinate this process?",
+      "options": [
+        "Amazon Simple Notification Service (Amazon SNS)",
+        "Amazon Simple Queue Service (Amazon SQS)",
+        "AWS Step Functions",
+        "Amazon EventBridge"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Sending a message is not the same as remembering where each run is in a multi-step process. Which service keeps the state of every execution?",
+      "explanation": "AWS Step Functions is a workflow orchestrator: it runs steps in order or in parallel, retries failures, can pause for a human approval with a task token, and shows the state of each execution visually. Amazon SNS only pushes notifications to subscribers; it keeps no workflow state, cannot wait for an approval, and has no per-execution view.",
+      "homework": true,
+      "reviewOf": "2026-11-10#5"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company acquired a startup and moved the startup's 12 AWS accounts into its AWS Organization. The central incident-response team works from one security account and must be able to investigate Amazon EC2 instances, AWS Lambda functions, CloudTrail trails and S3 buckets in all 12 accounts, without anyone holding long-term credentials in those accounts. What is the recommended approach?",
+      "options": [
+        "Add a bucket policy to every S3 bucket in the 12 accounts that grants access to the security account",
+        "Create an IAM role in each of the 12 accounts that trusts the security account, and have responders assume it through AWS STS",
+        "Create an IAM user with access keys in each account and store the keys in AWS Secrets Manager",
+        "Share the root user credentials of each account with the incident-response team"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The team needs to reach many different services, not just storage. Which mechanism gives temporary access to a whole account's resources?",
+      "explanation": "A cross-account IAM role that trusts the security account lets responders call sts:AssumeRole and get temporary credentials that work across every service the role's policy allows. Resource-based policies such as S3 bucket policies exist only for some services (there is none for an EC2 instance), would have to be maintained resource by resource, and would still leave EC2 and CloudTrail out.",
+      "homework": true,
+      "reviewOf": "2026-11-10#4"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A logistics company has 15 VPCs in one AWS Region. Each VPC has its own Site-to-Site VPN connection to the head office, and dozens of VPC peering connections link the VPCs that must talk to each other. Bandwidth is sufficient; the problem is that every new VPC means more VPN tunnels, more peering connections and more route-table entries. Which service should the company use to simplify this network?",
+      "options": [
+        "AWS Direct Connect",
+        "More VPC peering connections, so that every pair of VPCs is connected directly",
+        "A separate AWS Site-to-Site VPN connection from the head office to each new VPC",
+        "AWS Transit Gateway"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The issue is the number of connections, not their speed or type. Look for a hub that everything attaches to once.",
+      "explanation": "AWS Transit Gateway is a regional hub: each VPC and the VPN attach to it once, and it routes traffic between all of them, replacing the mesh of peering connections and per-VPC tunnels. AWS Direct Connect is a dedicated private link between on premises and AWS; it changes how the office connects, but on its own does nothing to reduce the VPC-to-VPC peering mesh.",
+      "homework": true,
+      "reviewOf": "2026-11-10#6"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A retailer collects CSV files from hundreds of stores in Amazon S3. It wants a service that automatically crawls the files to discover their schemas, stores the table definitions in a central data catalog that Amazon Athena can use, and runs serverless jobs that clean the data and convert it to Parquet, without managing any clusters. Which service should it use?",
+      "options": [
+        "AWS Glue",
+        "Amazon Athena",
+        "Amazon QuickSight",
+        "Amazon Kinesis Data Streams"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "One service queries the data; another discovers, catalogs and transforms it. Which one is the ETL service?",
+      "explanation": "AWS Glue is a serverless data integration (ETL) service with crawlers that infer schemas, the AWS Glue Data Catalog, and managed jobs that transform data into formats such as Parquet. Amazon Athena runs SQL queries on data in S3 and uses the Glue Data Catalog for table definitions, but it is not the service that crawls sources and runs ETL jobs."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "An online store runs behind Amazon CloudFront and an Application Load Balancer. Its logs show SQL injection attempts in query strings, and one bot sends thousands of HTTP requests per minute from a single IP address. The company wants to block requests that contain SQL injection patterns and automatically block any IP address that exceeds a request rate. Which service should it use?",
+      "options": [
+        "Amazon GuardDuty",
+        "AWS Shield Standard",
+        "AWS WAF",
+        "Security groups on the Application Load Balancer"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The protection has to look inside HTTP requests (layer 7), not just at network packets or IP ports.",
+      "explanation": "AWS WAF is a web application firewall that attaches to CloudFront and ALBs; managed rule groups block SQL injection patterns, and rate-based rules block IP addresses that exceed a request limit. AWS Shield Standard automatically protects against common network and transport layer (layer 3/4) DDoS attacks, but it does not inspect request content or let you write SQL injection or rate rules."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company builds its order API with AWS Lambda functions. Under the AWS shared responsibility model, which TWO of the following are the company's responsibility? (Choose two.)",
+      "options": [
+        "Patching the operating system of the servers that run the functions",
+        "Writing secure function code and keeping its third-party libraries up to date",
+        "Adding compute capacity to the underlying fleet when requests increase",
+        "Giving each function's execution role only the permissions the function needs",
+        "Physical security of the data centers that host the functions"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "hint": "Lambda is serverless: think about what you still create yourself, rather than what runs underneath.",
+      "explanation": "With Lambda, the customer is responsible for its code, the libraries it packages, and IAM permissions such as the execution role (least privilege). AWS patches the operating system and runtime environment, scales the underlying fleet, and secures the physical data centers."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company reviews a workload against the AWS Well-Architected Framework. It sets up a small team to own cloud financial management, tags every resource so spending can be attributed to the product that caused it, tracks the cost of each order processed, and moves from self-managed databases to managed services so engineers stop spending time on undifferentiated heavy lifting. Which pillar do these practices belong to?",
+      "options": [
+        "Operational Excellence",
+        "Sustainability",
+        "Reliability",
+        "Cost Optimization"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Attributing spend and measuring cost per business outcome point to one pillar's design principles.",
+      "explanation": "Implementing cloud financial management, analyzing and attributing expenditure, measuring overall efficiency, and stopping spending on undifferentiated heavy lifting are design principles of the Cost Optimization pillar. Sustainability also values efficient use of resources, but its goal is to reduce environmental impact, not to attribute and control spending."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "During portfolio discovery for a large migration to AWS, a company finds that 40 of its 300 applications have had no user logins for more than a year, and their functions are already covered by a newer ERP system. Which migration strategy should it apply to these 40 applications?",
+      "options": [
+        "Retire",
+        "Retain",
+        "Rehost",
+        "Repurchase"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Nobody uses them and something else already does their job. Should they move at all, or keep running?",
+      "explanation": "Retire means decommissioning applications that are no longer needed, which removes their cost and shrinks what has to be migrated and secured. Retain means keeping an application where it is for now (for example, because it was recently upgraded or is not ready to move), so the company would keep paying to run software nobody uses."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company hosts a video-sharing website on Amazon EC2 in the us-east-1 Region. When reviewing its bill, which type of data transfer generally has NO charge?",
+      "options": [
+        "Data transferred out from EC2 to viewers on the internet",
+        "Data transferred into AWS from the internet, such as video uploads",
+        "Data transferred between EC2 instances in two different AWS Regions",
+        "Data transferred between EC2 instances in different Availability Zones of the same Region"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "AWS generally doesn't charge for one direction of internet traffic.",
+      "explanation": "Inbound data transfer from the internet into AWS is generally free. Data transferred out to the internet is charged per GB, and so is traffic between Regions and between Availability Zones in the same Region."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A team is moving a scheduled reporting job from an always-on Amazon EC2 instance to AWS Lambda. It runs a few hundred times a day and is idle the rest of the time. How will AWS Lambda charge for this job?",
+      "options": [
+        "A fixed monthly fee for each deployed function",
+        "An hourly rate for every hour the function is deployed, even when it is idle",
+        "The number of requests plus the compute duration, based on the memory allocated to the function",
+        "The number of EC2 instances that AWS provisions to run the function"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "With serverless, you pay when the code actually runs.",
+      "explanation": "Lambda pricing is based on the number of requests and on duration measured in GB-seconds (memory allocated × run time), so an idle function costs nothing for compute. Unlike an always-on EC2 instance, there is no hourly charge for a deployed function, and the underlying servers are not billed to the customer."
+    }
+  ]
+}
