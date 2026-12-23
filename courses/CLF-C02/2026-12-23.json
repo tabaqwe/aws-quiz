@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-23",
+  "title": "Daily CLF-C02 quiz — 2026-12-23",
+  "questions": [
+    {
+      "domain": "Cloud Concepts",
+      "q": "A video streaming company moved to AWS a year ago. Its governance board approves cloud policies and tracks spending, yet viewers still suffer from outages during big live events: nobody forecasts capacity ahead of time, service-level objectives are not defined, and recurring incidents are never traced to a root cause. Which AWS Cloud Adoption Framework (AWS CAF) perspective should the company strengthen?",
+      "options": [
+        "Governance",
+        "Platform",
+        "Operations",
+        "Business"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The board already sets policy and watches costs. The gap is in how the workloads are run day to day.",
+      "explanation": "The Operations perspective covers running cloud services at agreed service levels: observability, event and incident management, problem management and capacity planning. Governance is about orchestrating cloud initiatives, policies, risk and cost oversight, which the company already has in place.",
+      "homework": true,
+      "reviewOf": "2026-11-10#1"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A security engineer's IAM user is in a group whose policy allows kms:* on all keys. A second policy attached directly to her user contains a statement that denies kms:ScheduleKeyDeletion on all keys, with no conditions. She signs in with multi-factor authentication (MFA) and tries to schedule a key for deletion. What is the result?",
+      "options": [
+        "The request is allowed, because she signed in with MFA",
+        "The request is allowed, because the group policy grants kms:*",
+        "The request is denied, because an explicit deny overrides any allow",
+        "The request is denied, because group policies cannot grant AWS KMS permissions"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Look closely at the deny statement: does it have any condition that MFA could satisfy?",
+      "explanation": "IAM evaluates all applicable policies, and an explicit deny always wins over any allow. The deny statement has no MFA condition, so signing in with MFA changes nothing; MFA only matters when a policy explicitly checks for it with a condition key such as aws:MultiFactorAuthPresent.",
+      "homework": true,
+      "reviewOf": "2026-11-10#2"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company allows only a short list of approved, hardened AMIs for Amazon EC2 instances. It needs every instance checked automatically whenever it is launched or changed, a timeline of each instance's configuration for auditors, and noncompliant instances stopped automatically. Which AWS service meets these requirements?",
+      "options": [
+        "AWS Trusted Advisor",
+        "Amazon Inspector",
+        "AWS CloudTrail",
+        "AWS Config with a managed rule and automatic remediation"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "One option gives general best-practice recommendations; another records who made API calls. Which one evaluates resources against your own rules and keeps a configuration history?",
+      "explanation": "AWS Config records configuration changes over time, evaluates resources against rules (such as the approved-AMIs managed rule) and can run automatic remediation through Systems Manager Automation. Trusted Advisor runs a fixed set of AWS best-practice checks; it cannot enforce a company-specific rule, keep a per-resource configuration timeline or remediate automatically.",
+      "homework": true,
+      "reviewOf": "2026-11-10#3"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A visual-effects company renders frames on Amazon EC2. Each job writes many gigabytes of temporary intermediate files that need very fast local disk access and can be regenerated if lost. The team is considering EC2 instance store for this scratch data. Which TWO statements about EC2 instance store are correct? (Choose two.)",
+      "options": [
+        "It provides temporary block-level storage on disks that are physically attached to the host computer",
+        "Its data persists when the instance is stopped, just like an Amazon EBS root volume",
+        "It can be detached from one instance and attached to another instance in the same Availability Zone",
+        "Its data is lost when the instance is stopped, hibernated or terminated",
+        "It is automatically replicated to a second Availability Zone"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "hint": "Think about where the disks physically live and what happens to them when the instance moves to different hardware.",
+      "explanation": "Instance store is ephemeral block storage on disks attached to the physical host, which makes it a good fit for fast scratch data that can be recreated; its data survives a reboot but is lost when the instance stops, hibernates or terminates. Persistence across stops and detaching to another instance are features of Amazon EBS volumes, not instance store."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A gaming company stores player profiles and inventories in Amazon DynamoDB in us-east-1. It is launching in Europe and Asia and wants players in every region to read and write their data with single-digit-millisecond latency, even if one AWS Region becomes unavailable. The team does not want to build its own replication. Which feature should it use?",
+      "options": [
+        "DynamoDB Accelerator (DAX)",
+        "DynamoDB global tables",
+        "DynamoDB point-in-time recovery",
+        "Amazon S3 Cross-Region Replication"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Players must be able to write in several Regions, not just read faster in one.",
+      "explanation": "DynamoDB global tables are a fully managed multi-Region, multi-active option that replicates table data across the chosen Regions, so each Region serves local reads and writes. DAX is an in-memory cache for one Region's table; it speeds up reads but does not replicate data to other Regions."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company is building a data lake in Amazon S3 that analysts query with Amazon Athena and Amazon Redshift Spectrum. The data team wants one place to grant permissions at the database, table and column level (for example, hiding salary columns from most analysts) instead of writing separate S3 bucket policies. Which AWS service should it use?",
+      "options": [
+        "Amazon Macie",
+        "AWS Glue DataBrew",
+        "AWS Lake Formation",
+        "Amazon QuickSight"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "You need a service that governs who can see which tables and columns across the whole data lake.",
+      "explanation": "AWS Lake Formation centrally manages fine-grained permissions (database, table, column and row level) on data lakes in Amazon S3, and services such as Athena and Redshift Spectrum enforce them. Amazon Macie discovers sensitive data such as PII in S3, but it does not grant or restrict query access to columns."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's administrators connect to Linux Amazon EC2 instances in private subnets through a bastion host with SSH keys. The security team wants to close all inbound ports, stop managing SSH keys, control access with IAM policies and keep a log of every session's commands. Which AWS capability should it use?",
+      "options": [
+        "AWS Systems Manager Session Manager",
+        "EC2 Instance Connect with the instances' public IP addresses",
+        "AWS Client VPN",
+        "A NAT gateway in a public subnet"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Look for a managed way to open a shell that does not need any inbound rule in the security group.",
+      "explanation": "Session Manager gives browser or CLI shell access through the Systems Manager agent with no inbound ports, bastion hosts or SSH keys, uses IAM for access control and can log session activity to Amazon S3 or CloudWatch Logs. AWS Client VPN still requires network access and SSH key management to the instances, and a NAT gateway only provides outbound internet access."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company runs a self-managed Oracle database on servers in its data center. As part of its move to AWS, it wants to run the same database engine on Amazon RDS for Oracle so that AWS handles patching and backups, without changing the application's code or core architecture. Which migration strategy is this?",
+      "options": [
+        "Rehost",
+        "Refactor",
+        "Repurchase",
+        "Replatform"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The engine stays the same, but the database moves onto a managed service instead of a copy of the same server.",
+      "explanation": "Replatforming ('lift, tinker and shift') makes a few cloud optimizations, such as moving to a managed database service, without changing the core architecture. Rehosting would move the database server as-is onto Amazon EC2 with no managed-service benefits, and refactoring would re-architect the application."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company runs a steady fleet of Amazon EC2 instances in the M7g family in eu-west-1 and expects to keep using that family in that Region for three years, although instance sizes will change. It does not use AWS Fargate or AWS Lambda. Which option gives the largest discount for this usage?",
+      "options": [
+        "Compute Savings Plans",
+        "EC2 Instance Savings Plans",
+        "Spot Instances",
+        "On-Demand Capacity Reservations"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The company is willing to commit to one instance family in one Region. Which plan rewards that narrower commitment?",
+      "explanation": "EC2 Instance Savings Plans give the deepest Savings Plans discount (up to 72%) in exchange for committing to an instance family in a Region, while still allowing changes of size, OS and tenancy. Compute Savings Plans are more flexible (any family, Region, Fargate and Lambda) but offer a smaller maximum discount (up to 66%)."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "Each development team tags its resources with a 'Project' tag. The finance team opens AWS Cost Explorer to group last month's costs by project, but the 'Project' tag does not appear as an option. What must the finance team do?",
+      "options": [
+        "Activate 'Project' as a user-defined cost allocation tag in the Billing and Cost Management console",
+        "Create an AWS Organizations service control policy that requires the tag",
+        "Turn on AWS CloudTrail in every Region",
+        "Create an AWS Resource Groups group for each project"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Tags exist on the resources, but billing tools only use the ones you tell them about.",
+      "explanation": "User-defined tags appear in Cost Explorer and cost reports only after they are activated as cost allocation tags, and they apply to costs from the activation onward. A service control policy can force tagging in the future, but it does not make an existing tag visible in billing tools."
+    }
+  ]
+}
