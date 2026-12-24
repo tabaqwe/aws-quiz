@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-24",
+  "title": "Daily CLF-C02 quiz — 2026-12-24",
+  "questions": [
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's FinOps analysts work in a single 'finops' account in AWS Organizations. To find idle resources, they must run read-only describe and list calls against Amazon EC2 instances, Amazon EBS volumes and Amazon RDS databases in 30 member accounts. The security team does not want IAM users or long-term access keys created in the member accounts. What should the company do?",
+      "options": [
+        "Attach resource-based policies to every EC2 instance, EBS volume and RDS database that grant the finops account read access",
+        "Create a read-only IAM role in each member account whose trust policy allows the finops account, and have the analysts assume it with AWS STS",
+        "Attach a service control policy (SCP) to the member accounts that grants the finops account read-only access",
+        "Create one IAM user in each member account and store the access keys in AWS Secrets Manager in the finops account"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Think about which kind of policy can be attached to the resources in this scenario at all, and how people in one account get temporary credentials in another.",
+      "explanation": "A cross-account IAM role with a trust policy for the finops account lets analysts assume it through AWS STS and get temporary credentials, with no users or keys in member accounts. Resource-based policies are not a general cross-account mechanism: EC2 instances, EBS volumes and RDS databases do not support them, and even where they exist (such as S3 buckets) you would have to manage them one resource at a time. SCPs only limit permissions and never grant access.",
+      "homework": true,
+      "reviewOf": "2026-11-10#4"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "An electronics retailer wants to automate product returns. Each return must check that the order is inside the return window, create a shipping label, then wait (sometimes for several days) until the warehouse confirms it received the item. After that it must issue the refund and update inventory in parallel. If the refund API fails, it must retry three times and then send the return to a manual-review branch. Support staff want to see exactly which step each return is in. Which AWS service should coordinate this process?",
+      "options": [
+        "Amazon Simple Notification Service (Amazon SNS)",
+        "Amazon Simple Queue Service (Amazon SQS)",
+        "Amazon EventBridge",
+        "AWS Step Functions"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Sending a message to subscribers is not the same as remembering where a long, multi-step process is and deciding what happens next.",
+      "explanation": "AWS Step Functions runs workflows as state machines with sequential and parallel steps, built-in retries and error branches, waits for callbacks lasting days, and a visual history of each execution. Amazon SNS only fans out messages to subscribers; it keeps no workflow state and has no retry-then-branch logic or per-execution view.",
+      "homework": true,
+      "reviewOf": "2026-11-10#5"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "An airline has 22 VPCs across eight AWS accounts in one Region and connects eight airport offices with AWS Site-to-Site VPN. Today every new VPC needs peering connections to most of the other VPCs and its own VPN tunnels to each airport, and the network team can no longer keep the routes straight. It wants a central hub that each VPC and each VPN connection attaches to once, with route tables to keep some VPCs isolated. Which service should it use?",
+      "options": [
+        "AWS Transit Gateway",
+        "AWS Direct Connect",
+        "AWS PrivateLink",
+        "More VPC peering connections with larger route tables"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "The problem is connecting many networks to each other, not making one link to the data center faster or more private.",
+      "explanation": "AWS Transit Gateway is a regional hub: VPCs and VPN or Direct Connect connections attach once, and its route tables control which attachments can talk to each other. AWS Direct Connect is a dedicated private link between an on-premises site and AWS; it does not interconnect VPCs or replace the peering mesh.",
+      "homework": true,
+      "reviewOf": "2026-11-10#6"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A sports streaming app sends millions of clickstream events per minute. A real-time dashboard, a fraud-detection application and an archiving job must each read the same events independently and in order per user, and the team wants to replay the last few days of events after fixing a bug in a consumer. Which service should ingest the events?",
+      "options": [
+        "Amazon Simple Queue Service (Amazon SQS) standard queue",
+        "Amazon Simple Email Service (Amazon SES)",
+        "Amazon Kinesis Data Streams",
+        "AWS Batch"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Look for a service where reading a record does not remove it for everyone else.",
+      "explanation": "Amazon Kinesis Data Streams ingests high-volume streaming data, keeps records for a configurable retention period (24 hours by default, extendable up to 365 days) so they can be replayed, preserves order within a shard, and lets several consumers read the same stream independently. In Amazon SQS a message is meant to be processed by one consumer and is deleted after processing, so multiple independent readers and replay do not fit."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "Amazon GuardDuty raised a finding that an IAM role made unusual API calls from an unfamiliar IP address. The security team now needs to investigate: see what else that role and IP address did over the past weeks, which resources were involved, and how the activity compares with normal behavior, using a prebuilt graph built from CloudTrail logs, VPC Flow Logs and GuardDuty findings. Which service should it use?",
+      "options": [
+        "Amazon Detective",
+        "Amazon GuardDuty",
+        "AWS Config",
+        "Amazon Inspector"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "One service raised the alarm. The team needs a different one to dig into the root cause.",
+      "explanation": "Amazon Detective automatically builds a behavior graph from CloudTrail, VPC Flow Logs, GuardDuty findings and other sources, so analysts can investigate the scope and root cause of a security finding. GuardDuty detects threats and generates the finding, but it is not built for interactive, historical investigation of the entities involved."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company runs a public e-commerce site on Amazon CloudFront and Application Load Balancers, and it is considering upgrading from AWS Shield Standard to AWS Shield Advanced. Which TWO benefits does Shield Advanced add? (Choose two.)",
+      "options": [
+        "Protection that is automatically turned on for every AWS customer at no additional cost",
+        "24/7 access to the AWS Shield Response Team (SRT) during DDoS attacks",
+        "Continuous scanning of Amazon EC2 instances for software vulnerabilities",
+        "Discovery and classification of sensitive data such as PII in Amazon S3",
+        "Cost protection that credits scaling charges on protected resources caused by a DDoS attack"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "hint": "One option describes the free tier of the same service; two others describe different security services entirely.",
+      "explanation": "Shield Advanced adds paid features such as 24/7 access to the Shield Response Team and DDoS cost protection for scaling charges, plus enhanced detection and visibility. Automatic, no-cost protection describes Shield Standard; vulnerability scanning is Amazon Inspector and sensitive-data discovery is Amazon Macie."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company reviews a workload against the AWS Well-Architected Framework. It sets a goal to reduce the energy and carbon emissions per order processed, tracks progress with the AWS Customer Carbon Footprint Tool, moves instances to AWS Graviton processors, shuts down idle development environments at night and adds lifecycle rules to delete data it no longer needs. Which pillar are these improvements mainly aimed at?",
+      "options": [
+        "Cost Optimization",
+        "Performance Efficiency",
+        "Operational Excellence",
+        "Sustainability"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Several of these changes also save money, but look at the goal and the metric the company chose.",
+      "explanation": "The Sustainability pillar focuses on minimizing the environmental impact of workloads: setting sustainability goals, maximizing utilization, adopting more efficient hardware and reducing unneeded data. Cost Optimization would be measured in dollars, not energy or carbon per unit of work."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "During its migration planning, a company decides to stop running its self-hosted IT help-desk ticketing application on servers in its data center. Instead it will subscribe to a commercial software-as-a-service (SaaS) ticketing product and move its ticket history into it. Which migration strategy is this?",
+      "options": [
+        "Rehost",
+        "Repurchase",
+        "Replatform",
+        "Refactor"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The company is not moving its own application at all; it is buying a different one.",
+      "explanation": "Repurchase means replacing an application with a different product, usually SaaS, sometimes called 'drop and shop'. Rehost would move the existing application unchanged onto AWS infrastructure such as Amazon EC2."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A research lab runs large image-processing batch jobs a few times a month. The jobs save checkpoints, can be stopped and restarted at any time without losing work, and have no fixed deadline. The lab wants the lowest possible Amazon EC2 compute cost for these jobs. Which purchasing option should it choose?",
+      "options": [
+        "On-Demand Instances",
+        "Three-year Reserved Instances",
+        "Spot Instances",
+        "Dedicated Instances"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The usage is irregular, and interruptions don't hurt this workload.",
+      "explanation": "Spot Instances use spare EC2 capacity at discounts of up to 90% compared with On-Demand and suit fault-tolerant, flexible workloads that can handle interruptions. Reserved Instances need a one- or three-year commitment and pay off for steady, continuous usage, not for jobs that run only a few times a month."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company's security team wants to use a third-party intrusion detection product. It wants to find the product in a curated catalog, launch it from a preconfigured image in its own AWS account, pay by the hour of use, and have the charges appear on its existing AWS bill instead of signing a separate contract with the vendor. Which service should it use?",
+      "options": [
+        "AWS Marketplace",
+        "AWS Service Catalog",
+        "AWS License Manager",
+        "AWS Artifact"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Two of these sound like catalogs. Only one is where outside vendors sell software to AWS customers.",
+      "explanation": "AWS Marketplace is a digital catalog where customers find, buy and deploy third-party software, often with hourly or usage-based pricing billed through their AWS bill. AWS Service Catalog lets an organization publish its own approved products for internal users; it is not a place to buy from vendors."
+    }
+  ]
+}
