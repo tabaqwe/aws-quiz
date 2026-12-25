@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-25",
+  "title": "Daily CLF-C02 quiz — 2026-12-25",
+  "questions": [
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A pharmaceutical research team is building a knowledge graph that connects drugs, proteins, genes, diseases and published studies. Scientists run interactive queries such as 'which approved drugs target proteins linked to genes associated with this disease?' and need answers in milliseconds as they explore the connections. Which AWS database should the team use?",
+      "options": [
+        "Amazon Redshift",
+        "Amazon Neptune",
+        "Amazon DynamoDB",
+        "Amazon Timestream"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The question is not about adding up huge tables of numbers; it is about following chains of relationships from one entity to the next.",
+      "explanation": "Amazon Neptune is a managed graph database built to traverse many-hop relationships (with Gremlin, openCypher or SPARQL) at low latency. Amazon Redshift is a columnar data warehouse for large analytical aggregations and BI reports, so walking relationship chains interactively would need many expensive joins.",
+      "homework": true,
+      "reviewOf": "2026-11-10#7"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "An engineering firm runs a commercial simulation application whose license is tied to the number of physical sockets of the server it runs on. The license terms also require the application to stay on the same physical server for long periods, and the firm wants to bring its existing licenses to Amazon EC2. Which EC2 purchasing or tenancy option meets these requirements?",
+      "options": [
+        "Spot Instances",
+        "Dedicated Instances",
+        "Dedicated Hosts",
+        "On-Demand Instances with default (shared) tenancy"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The cheapest option is not the point here: the license needs visibility into, and stickiness to, a specific physical server.",
+      "explanation": "Dedicated Hosts give you a whole physical server, show its sockets and cores for per-socket BYOL licensing, and support host affinity so instances keep running on the same host. Spot Instances only lower the price of spare capacity, can be interrupted at any time, and give no socket visibility or placement control, so they cannot satisfy the license.",
+      "homework": true,
+      "reviewOf": "2026-11-10#8"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company with 25 AWS accounts wants a service that learns each account's and service's normal spending pattern with machine learning, sends a daily email summary when spend deviates unusually from that pattern, and points to the likely cause, such as the account, Region, service and usage type. The company does not want to maintain a fixed budget amount for every service. Which AWS tool should it use?",
+      "options": [
+        "AWS Trusted Advisor",
+        "AWS Budgets",
+        "AWS Cost and Usage Report",
+        "AWS Cost Anomaly Detection"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Look for the tool that compares spending to its own learned history, rather than to best-practice checklists or thresholds you set by hand.",
+      "explanation": "AWS Cost Anomaly Detection uses machine learning to spot unusual spend against historical patterns, sends alerts or daily/weekly summaries, and provides a root-cause analysis. AWS Trusted Advisor checks your resources against best practices (such as idle or underused resources), but it does not watch spending trends or alert on sudden spikes.",
+      "homework": true,
+      "reviewOf": "2026-11-10#9"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company runs a MySQL database on servers in its own data center and wants to move it to a fully managed relational database on AWS. It wants MySQL compatibility with higher throughput than standard MySQL, storage that grows automatically, and data that is stored as six copies across three Availability Zones. Which service meets these requirements?",
+      "options": [
+        "Amazon Aurora",
+        "Amazon DynamoDB",
+        "Amazon Redshift",
+        "Amazon DocumentDB (with MongoDB compatibility)"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Look for the AWS-built relational engine that is compatible with MySQL and PostgreSQL.",
+      "explanation": "Amazon Aurora is a managed relational database compatible with MySQL and PostgreSQL; it automatically grows its storage and keeps six copies of the data across three Availability Zones. DynamoDB is a NoSQL key-value database, so it would not be MySQL-compatible."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A production Amazon EC2 instance was terminated during the night. The security team must find out which IAM user or role made the termination request, at what time, and from which source IP address. Which AWS service provides this information?",
+      "options": [
+        "Amazon CloudWatch metrics",
+        "VPC Flow Logs",
+        "AWS CloudTrail",
+        "AWS Trusted Advisor"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "You are looking for a record of API calls: who called what, and when.",
+      "explanation": "AWS CloudTrail records API activity in the account, including the identity of the caller, the time and the source IP address of a TerminateInstances call. CloudWatch metrics show performance data such as CPU use, and VPC Flow Logs record network traffic, but neither records who made an API request."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "An online retailer receives thousands of product reviews and support emails every day. It wants to automatically find out whether each message is positive, negative, neutral or mixed, and extract key phrases and product names, without building or training its own machine learning models. Which AWS service should it use?",
+      "options": [
+        "Amazon Textract",
+        "Amazon Translate",
+        "Amazon Transcribe",
+        "Amazon Comprehend"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The input is already text; the goal is to understand what the text means and how the writer feels.",
+      "explanation": "Amazon Comprehend is a natural language processing service that detects sentiment, key phrases and entities in text. Amazon Textract extracts text and data from scanned documents and images, which this retailer does not need because its messages are already text."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A cloud engineer is explaining to a new team member how security groups control traffic to Amazon EC2 instances. Which TWO statements about security groups are correct? (Choose two.)",
+      "options": [
+        "They support both allow rules and deny rules",
+        "They are stateful, so return traffic for an allowed inbound request is automatically allowed",
+        "Their rules are evaluated in order, starting with the lowest rule number",
+        "They automatically apply to every instance in the subnets they are associated with",
+        "They act as a virtual firewall at the instance (network interface) level"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "hint": "Two of the wrong statements actually describe network ACLs.",
+      "explanation": "Security groups are stateful virtual firewalls attached to instances' network interfaces, and they contain only allow rules. Network ACLs are the ones that work at the subnet level, support deny rules and are evaluated in rule-number order."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A small company serves its website through Amazon CloudFront and uses Amazon Route 53 for DNS. It has a tight budget and wants protection against common network and transport layer DDoS attacks, such as SYN floods and UDP reflection attacks, without paying anything extra or signing up for a new service. What already provides this protection?",
+      "options": [
+        "AWS Shield Advanced",
+        "AWS Shield Standard",
+        "AWS WAF with a rate-based rule",
+        "Amazon GuardDuty"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "One DDoS protection is on by default for every AWS customer.",
+      "explanation": "AWS Shield Standard is automatically enabled for all AWS customers at no additional charge and protects against the most common layer 3 and layer 4 DDoS attacks, especially for CloudFront and Route 53. Shield Advanced adds features such as the Shield Response Team and cost protection, but it is a paid subscription."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company reviews a workload against the AWS Well-Architected Framework. It defines all of its infrastructure in AWS CloudFormation templates, ships small changes that can be rolled back easily many times a week, and holds a blameless review after every incident to improve its runbooks. Which pillar do these practices mainly support?",
+      "options": [
+        "Reliability",
+        "Security",
+        "Performance Efficiency",
+        "Operational Excellence"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Think about the pillar that focuses on how a team runs and improves its day-to-day operations.",
+      "explanation": "Performing operations as code, making frequent small reversible changes and learning from operational failures are design principles of the Operational Excellence pillar. Reliability is about a workload recovering from failures and meeting demand, not about how the team runs and improves its processes."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company is preparing a total cost of ownership (TCO) comparison before closing its data center and moving all of its workloads to AWS. Which cost will the company no longer pay directly after the move?",
+      "options": [
+        "Power, cooling and physical security for the server rooms",
+        "Licenses for software it brings to AWS under its existing agreements",
+        "Staff time to design and secure its application architecture",
+        "Data transferred out from AWS to its users on the internet"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Under the shared responsibility model, think about what AWS now runs on your behalf.",
+      "explanation": "When workloads move to AWS, AWS operates the data centers, so facility costs such as power, cooling, real estate and physical security become part of the service price instead of separate costs. Bring-your-own licenses, architecture and security work, and data transfer out are still costs the company pays."
+    }
+  ]
+}
