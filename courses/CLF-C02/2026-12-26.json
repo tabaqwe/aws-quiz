@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-26",
+  "title": "Daily CLF-C02 quiz — 2026-12-26",
+  "questions": [
+    {
+      "domain": "Cloud Concepts",
+      "q": "An online bank finished moving its core apps to AWS. Its cloud steering committee already defines cloud policies, approves budgets and manages risk, but on-call engineers keep missing alarms, outages are fixed without anyone tracking the root cause, and storage keeps running out unexpectedly. Which AWS Cloud Adoption Framework (AWS CAF) perspective focuses on closing these gaps?",
+      "options": [
+        "Governance",
+        "Platform",
+        "Operations",
+        "Business"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The committee that sets policies and budgets is already working well; the gaps are in running the workloads day to day.",
+      "explanation": "The Operations perspective covers observability, event and incident management, problem management and capacity planning so that cloud services are delivered at agreed service levels. Governance is about policies, benefits management, financial oversight and risk, which the steering committee already handles.",
+      "homework": true,
+      "reviewOf": "2026-11-10#1"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A contractor's IAM user belongs to a group with a policy that allows ec2:* on all resources. A permissions policy attached directly to the user explicitly denies ec2:TerminateInstances. The contractor signs in with MFA and tries to terminate an instance. What is the result?",
+      "options": [
+        "The request is denied, because an explicit deny always overrides an allow",
+        "The request is allowed, because signing in with MFA overrides the deny",
+        "The request is allowed, because the group policy is evaluated after the user policy",
+        "The request is denied only if the instance has a 'Production' tag"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Think about IAM's policy evaluation order, not about how the user authenticated.",
+      "explanation": "In IAM policy evaluation an explicit Deny in any applicable policy wins over every Allow, so the call is denied. MFA only matters if a policy has a condition such as aws:MultiFactorAuthPresent; this deny has no condition, so signing in with MFA does not change it.",
+      "homework": true,
+      "reviewOf": "2026-11-10#2"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's policy requires every Amazon S3 bucket to block public access and to have default encryption turned on. It needs each bucket evaluated continuously against these rules, a timeline of each bucket's configuration changes for auditors, and noncompliant buckets fixed automatically. Which AWS service meets all of these needs?",
+      "options": [
+        "AWS Trusted Advisor",
+        "Amazon Inspector",
+        "AWS CloudTrail",
+        "AWS Config with managed rules and automatic remediation"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "One service records resource configurations over time and can judge them against rules you choose; the other offers general best-practice checks.",
+      "explanation": "AWS Config records configuration history, evaluates resources continuously against rules (including your own requirements) and can run automatic remediation through Systems Manager Automation. Trusted Advisor gives a fixed set of best-practice recommendations, but it does not keep a configuration timeline or enforce your custom rules with remediation.",
+      "homework": true,
+      "reviewOf": "2026-11-10#3"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A media company runs a content management system on a fleet of Linux Amazon EC2 instances spread across three Availability Zones. All instances must read and write the same set of uploaded files at the same time, and storage must grow and shrink automatically as files are added or deleted. Which storage service should the company use?",
+      "options": [
+        "Amazon EBS General Purpose (gp3) volumes",
+        "Amazon Elastic File System (Amazon EFS)",
+        "EC2 instance store volumes",
+        "Amazon S3 Glacier Flexible Retrieval"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The key words are 'many Linux instances', 'several Availability Zones' and 'the same files at the same time'.",
+      "explanation": "Amazon EFS is a managed, elastic NFS file system that thousands of Linux instances across multiple Availability Zones can mount at once. An EBS volume is block storage in a single Availability Zone that is normally attached to one instance at a time, so it cannot serve a shared file system across AZs."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A manufacturer must keep production-line data inside its own factory because of very low latency and local data processing requirements. It still wants to run Amazon EC2, Amazon EBS and Amazon ECS on premises, managed by AWS, using the same APIs and console it uses in the AWS Region. Which AWS offering fits?",
+      "options": [
+        "AWS Local Zones",
+        "AWS Wavelength",
+        "AWS Direct Connect",
+        "AWS Outposts"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The infrastructure needs to sit physically inside the customer's own building.",
+      "explanation": "AWS Outposts delivers AWS-managed racks or servers to a customer's own site so it can run AWS services locally with the same APIs and tools. AWS Local Zones place AWS infrastructure in AWS-operated locations near large metro areas, not inside the customer's factory."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "An e-commerce site runs on Amazon RDS for MySQL. The same product catalog queries are run thousands of times per minute, which overloads the database, and the site also needs a fast place to keep user session data. The team wants an in-memory store with sub-millisecond response times. Which service should it add?",
+      "options": [
+        "Amazon ElastiCache",
+        "Amazon RDS Multi-AZ deployment",
+        "AWS Storage Gateway",
+        "Amazon Redshift"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Look for a service that keeps frequently used data in memory, in front of the database.",
+      "explanation": "Amazon ElastiCache (Valkey, Redis OSS or Memcached) is a managed in-memory cache that serves repeated reads and session data in under a millisecond, taking load off the database. An RDS Multi-AZ deployment adds a standby for high availability and failover; it is not an in-memory cache and does not speed up repeated reads."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A development team stores the username and password of its Amazon RDS database in plain text in its application code. The security team wants the credentials stored encrypted, retrieved by the application at runtime through an API call, and rotated automatically every 30 days without code changes. Which AWS service should the team use?",
+      "options": [
+        "AWS Key Management Service (AWS KMS)",
+        "AWS Certificate Manager (ACM)",
+        "AWS Secrets Manager",
+        "Amazon Cognito"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "You need something that stores the secret itself and can change it on a schedule, not only something that manages encryption keys.",
+      "explanation": "AWS Secrets Manager stores secrets encrypted with AWS KMS, lets applications fetch them at runtime, and has built-in automatic rotation for Amazon RDS credentials. AWS KMS creates and manages encryption keys, but it does not store or rotate database passwords."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company reviews a workload against the reliability pillar of the AWS Well-Architected Framework. Which TWO of the following are design principles of the reliability pillar? (Choose two.)",
+      "options": [
+        "Experiment more often",
+        "Automatically recover from failure",
+        "Analyze and attribute expenditure",
+        "Test recovery procedures",
+        "Apply security at all layers"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "hint": "Two options belong to the performance efficiency, cost optimization and security pillars; focus on surviving and bouncing back from failures.",
+      "explanation": "Automatically recover from failure and test recovery procedures are reliability design principles, along with scaling horizontally, stopping guessing capacity and managing change through automation. Experiment more often is a performance efficiency principle, analyze and attribute expenditure belongs to cost optimization, and apply security at all layers belongs to security."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "An online ticketing company uses Amazon EC2 Auto Scaling. When a big concert goes on sale, the number of instances rises from 4 to 60 within minutes, and a few hours later it drops back to 4 so the company stops paying for the extra capacity. Which cloud benefit does this best demonstrate?",
+      "options": [
+        "High availability",
+        "Elasticity",
+        "Economies of scale",
+        "Durability"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The resources grow AND shrink with demand, automatically.",
+      "explanation": "Elasticity is the ability to acquire resources as demand rises and release them when it falls, so you pay only for what you need. High availability is about keeping a workload running despite failures (for example across multiple Availability Zones), not about matching capacity to demand."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company has six AWS accounts, and each one stores a moderate amount of data in Amazon S3. The finance team learns that S3 storage gets cheaper per GB at higher volumes and wants the combined usage of all accounts to count toward those lower price tiers, while also receiving a single bill. What should the company do?",
+      "options": [
+        "Buy a Compute Savings Plan in each account",
+        "Move every account to the AWS Enterprise Support plan",
+        "Use consolidated billing in AWS Organizations",
+        "Create an AWS Budgets budget for each account"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Volume tiers are calculated per bill, so think about how to combine bills.",
+      "explanation": "Consolidated billing in AWS Organizations combines usage from all member accounts, so they share volume pricing tiers (such as S3 storage tiers) and pay with one bill. A Compute Savings Plan discounts compute usage such as EC2, Fargate and Lambda, not S3 storage, and buying one per account would not combine the accounts' usage."
+    }
+  ]
+}
