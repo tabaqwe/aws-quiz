@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-27",
+  "title": "Daily CLF-C02 quiz — 2026-12-27",
+  "questions": [
+    {
+      "domain": "Security & Compliance",
+      "q": "A company runs its CI/CD pipeline in a shared 'tools' account in AWS Organizations. The pipeline must deploy AWS CloudFormation stacks into 30 application accounts. The security team forbids IAM users and long-term access keys in the application accounts. What is the recommended way to give the pipeline access?",
+      "options": [
+        "Create an IAM user with access keys in each application account and store the keys in the pipeline's configuration",
+        "Add resource-based policies to the S3 buckets and other resources in every application account that grant the tools account access",
+        "Create an IAM role in each application account that trusts the tools account, and have the pipeline assume that role through AWS STS to get temporary credentials",
+        "Turn on consolidated billing so the tools account automatically inherits permissions in the member accounts"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Look for something the pipeline can temporarily 'become' inside each account, with one permission set per account rather than one per resource.",
+      "explanation": "A cross-account IAM role that trusts the tools account lets the pipeline assume it with AWS STS and receive temporary credentials, with no IAM users or stored keys. Resource-based policies only exist on some services, would have to be maintained on every single resource, and cannot grant account-level actions such as creating CloudFormation stacks.",
+      "homework": true,
+      "reviewOf": "2026-11-10#4"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "An insurance company wants to automate claim handling: extract data from the claim form, run a fraud check, and, if the claim is over $10,000, wait (sometimes for days) until an adjuster approves it before paying. Failed payment calls must be retried, and the operations team wants to see exactly which step each claim is in. Which AWS service should coordinate this process?",
+      "options": [
+        "AWS Step Functions",
+        "Amazon SNS",
+        "Amazon SQS",
+        "Amazon EventBridge"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "You need something that remembers where each claim is in an ordered, branching process, not just something that delivers a message.",
+      "explanation": "AWS Step Functions runs workflows as state machines with ordered steps, branching, built-in retries, wait-for-approval (callback) steps and a visual history of each execution. Amazon SNS only pushes messages to subscribers; it keeps no workflow state, cannot branch on the claim amount and cannot pause for a human approval.",
+      "homework": true,
+      "reviewOf": "2026-11-10#5"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A university has 18 VPCs in several AWS accounts in one Region and connects three campuses with AWS Site-to-Site VPN. Because VPC peering is not transitive, every new VPC needs new peering connections to all the others and its own VPN setup. The network team wants a central hub that every VPC and VPN attaches to once. Which service should it use?",
+      "options": [
+        "AWS Direct Connect",
+        "AWS Transit Gateway",
+        "AWS PrivateLink (interface VPC endpoints)",
+        "Amazon CloudFront"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The problem is routing between many VPCs and VPNs, not the speed or privacy of the link to the campuses.",
+      "explanation": "AWS Transit Gateway is a regional hub: each VPC and VPN connection attaches once and traffic is routed between all of them, replacing the mesh of peering connections. AWS Direct Connect is a dedicated private link from on premises into AWS; it does not route traffic between VPCs and would still need a hub such as Transit Gateway.",
+      "homework": true,
+      "reviewOf": "2026-11-10#6"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "An online banking application runs on Amazon EC2 with an Amazon RDS database in one AWS Region. Regulations require customer data to stay in that country, which has only one Region. The application must keep running if a single data center loses power, and database replication must be synchronous with very low latency. What should the company do?",
+      "options": [
+        "Serve the application from multiple edge locations through Amazon CloudFront",
+        "Move to larger EC2 instances and a larger RDS instance in a single Availability Zone",
+        "Deploy a copy of the application in a second AWS Region in a neighboring country",
+        "Run EC2 instances in multiple Availability Zones of the Region behind a load balancer, and enable RDS Multi-AZ"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Each Region contains several isolated groups of data centers that are close enough for synchronous replication.",
+      "explanation": "Availability Zones are physically separate data centers within a Region, linked by low-latency networking, so spreading EC2 across AZs and using RDS Multi-AZ (synchronous standby) survives a single data center failure while keeping data in the country. A second Region would break the data-residency rule and replicates asynchronously over longer distances."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "An external auditor asks a healthcare company to provide AWS's SOC 2 Type II report and ISO 27001 certificate as evidence that the underlying AWS infrastructure meets required controls. Where can the company download these documents on demand?",
+      "options": [
+        "AWS Audit Manager",
+        "AWS Artifact",
+        "AWS Config conformance packs",
+        "AWS Security Hub"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The auditor wants AWS's own third-party audit reports, not evidence about how the company configured its resources.",
+      "explanation": "AWS Artifact is the self-service portal for AWS's compliance reports (such as SOC and ISO) and for agreements such as the HIPAA Business Associate Addendum. AWS Audit Manager collects evidence about the customer's own use of AWS to help prepare its audits; it does not provide AWS's third-party reports."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company wants encryption keys for Amazon S3 and Amazon EBS that it creates and controls itself. It must decide who can use each key through key policies, have AWS rotate the key material automatically, and log every use of each key in AWS CloudTrail. It does not want to manage hardware security module (HSM) clusters. What should it use?",
+      "options": [
+        "AWS CloudHSM",
+        "AWS Secrets Manager",
+        "AWS managed keys in AWS KMS (such as aws/s3)",
+        "AWS KMS customer managed keys"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "You need full control over the key policy, but someone else should run the hardware.",
+      "explanation": "AWS KMS customer managed keys let the company write the key policy, turn on automatic rotation, and audit every key use in CloudTrail, while AWS operates the underlying HSMs. AWS CloudHSM gives dedicated single-tenant HSMs whose clusters and users the customer must manage, and AWS managed keys cannot have their key policies changed."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company reviews a workload against the performance efficiency pillar of the AWS Well-Architected Framework. Which TWO of the following are design principles of that pillar? (Choose two.)",
+      "options": [
+        "Use serverless architectures",
+        "Implement a strong identity foundation",
+        "Adopt a consumption model",
+        "Automatically recover from failure",
+        "Go global in minutes"
+      ],
+      "answer": [
+        0,
+        4
+      ],
+      "hint": "Pick the principles about using the right resources efficiently and getting close to users, not about protection, spending or failure handling.",
+      "explanation": "'Use serverless architectures' and 'Go global in minutes' are performance efficiency design principles, along with democratizing advanced technologies, experimenting more often and mechanical sympathy. 'Adopt a consumption model' belongs to cost optimization, 'Implement a strong identity foundation' to security, and 'Automatically recover from failure' to reliability."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A travel booking company runs a large monolithic Java application in its data center. Every small change requires redeploying the whole application, and one slow module slows down everything. As part of its move to AWS, it will split the application into microservices built on AWS Lambda and Amazon DynamoDB so it can add features faster and scale each part independently. Which migration strategy is this?",
+      "options": [
+        "Replatform",
+        "Rehost",
+        "Refactor (re-architect)",
+        "Repurchase"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The application's architecture itself is being redesigned, not just moved or lightly tuned.",
+      "explanation": "Refactoring (re-architecting) changes how the application is built, typically to cloud-native services such as microservices and serverless, to gain agility and scalability. Replatforming makes only a few cloud optimizations (for example moving to a managed database) without changing the core architecture."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A CIO uses the AWS Cloud Adoption Framework (AWS CAF) to explain to the board what a successful cloud transformation can deliver. Which of the following is one of the business outcomes that the AWS CAF describes?",
+      "options": [
+        "Transfer of all security and compliance responsibilities to AWS",
+        "Fixed, predictable infrastructure spending that does not change with usage",
+        "Lower latency for every application without any changes",
+        "Improved environmental, social and governance (ESG) performance"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The AWS CAF lists four outcomes: one about risk, one about revenue, one about efficiency, and one about sustainability.",
+      "explanation": "The AWS CAF names reduced business risk, improved ESG performance, increased revenue and increased operational efficiency as the business outcomes of cloud transformation. Security and compliance remain a shared responsibility, so they are never fully transferred to AWS."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A startup has designed a new architecture with an Application Load Balancer, six Amazon EC2 instances, an Amazon Aurora cluster and 5 TB in Amazon S3. Before creating any resources, it needs a monthly cost estimate it can share with investors as a link. Which tool should it use?",
+      "options": [
+        "AWS Pricing Calculator",
+        "AWS Cost Explorer",
+        "AWS Budgets",
+        "AWS Cost and Usage Report"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Nothing has been deployed yet, so there is no usage history to analyze.",
+      "explanation": "AWS Pricing Calculator estimates the cost of planned AWS architectures before anything is deployed and produces a shareable estimate link. AWS Cost Explorer analyzes and forecasts costs based on usage the account has already incurred, so it cannot price resources that do not exist yet."
+    }
+  ]
+}
