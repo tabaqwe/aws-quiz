@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-28",
+  "title": "Daily CLF-C02 quiz — 2026-12-28",
+  "questions": [
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A travel booking site wants to show every possible itinerary between two cities with up to two connecting flights, ranked by total travel time. Airports, flights and airlines are stored as items linked to each other, and the search must return in milliseconds while thousands of users search at the same time. Which AWS database fits this workload best?",
+      "options": [
+        "Amazon Redshift",
+        "Amazon RDS for PostgreSQL",
+        "Amazon Neptune",
+        "Amazon DynamoDB Accelerator (DAX)"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The core of the query is following links from one airport to the next, hop by hop, for live users, not summarizing historical data.",
+      "explanation": "Amazon Neptune is a managed graph database built to traverse relationships such as airport-to-flight-to-airport paths with low latency for online queries. Amazon Redshift is a data warehouse for large analytical SQL and reporting jobs, not for millisecond multi-hop traversals serving live users.",
+      "homework": true,
+      "reviewOf": "2026-11-10#7"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company runs licensed engineering software that the vendor counts per physical CPU core. The license terms forbid running the software on hardware shared with other AWS customers, and the company must report the exact physical cores used during each annual audit. Which Amazon EC2 option meets these requirements?",
+      "options": [
+        "Spot Instances",
+        "On-Demand Instances with default (shared) tenancy",
+        "A Compute Savings Plan",
+        "Dedicated Hosts"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Think about which option gives you a whole physical server and tells you how many sockets and cores it has.",
+      "explanation": "Dedicated Hosts give the company a physical server for its own use, with visibility into sockets and cores and control over instance placement, which is what per-core bring-your-own-license terms need. Spot Instances are only a discounted, interruptible way to buy spare capacity on shared hardware and give no socket or core visibility.",
+      "homework": true,
+      "reviewOf": "2026-11-10#8"
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "An online retailer's AWS bill grows every November and December, so fixed monthly thresholds either fire false alerts during the holidays or miss real problems the rest of the year. After a deployment, Amazon S3 request charges in one account jumped fivefold for a week before anyone saw it. The company wants AWS to learn normal spending patterns and send a daily summary of unusual spend with the likely service, account and Region behind it. What should it use?",
+      "options": [
+        "AWS Trusted Advisor cost optimization checks",
+        "AWS Cost Anomaly Detection",
+        "AWS Budgets with a fixed monthly cost budget",
+        "The AWS Cost and Usage Report (CUR)"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "The company wants something that understands seasonality on its own and explains a sudden change, not a list of savings ideas or a fixed limit.",
+      "explanation": "AWS Cost Anomaly Detection uses machine learning to learn spending patterns, flags unusual spikes and sends alerts or daily summaries with root-cause details such as service, account and Region. AWS Trusted Advisor recommends ways to save, for example idle or underused resources, but it does not watch for sudden spending spikes against a learned baseline.",
+      "homework": true,
+      "reviewOf": "2026-11-10#9"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A bank replicates several terabytes of transaction data every day between its data center and a VPC. Over its Site-to-Site VPN on the public internet, transfer speeds and latency vary widely, and the security team prefers that the traffic not travel over the public internet. Which AWS service should the bank use?",
+      "options": [
+        "AWS Direct Connect",
+        "Amazon CloudFront",
+        "AWS Global Accelerator",
+        "Amazon Route 53 Resolver"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "Look for a dedicated physical connection between the data center and AWS.",
+      "explanation": "AWS Direct Connect provides a dedicated private network connection from the data center to AWS, giving more consistent bandwidth and latency than a VPN over the internet. AWS Global Accelerator improves performance for internet users reaching applications through the AWS global network; it is not a private link from a data center to a VPC."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A retail chain wants its business analysts to run complex SQL queries that join years of sales, inventory and customer data, several petabytes in total, and feed dashboards in Amazon QuickSight. The queries scan huge amounts of data in columnar format and run as reports, not as per-customer website lookups. Which AWS service is designed for this?",
+      "options": [
+        "Amazon DynamoDB",
+        "Amazon ElastiCache",
+        "Amazon Neptune",
+        "Amazon Redshift"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "This is a data warehouse problem: large analytical queries for reporting.",
+      "explanation": "Amazon Redshift is a managed, columnar data warehouse built for complex analytical SQL across terabytes to petabytes of data and integrates with BI tools such as QuickSight. Amazon DynamoDB is a key-value and document database for fast lookups by key, not for large ad hoc joins and aggregations."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company uses AWS Organizations. For data residency reasons, no one in the accounts under its 'EU' organizational unit (OU) may create resources outside the eu-central-1 and eu-west-1 Regions, including administrators in those accounts. What is the most effective way to enforce this?",
+      "options": [
+        "Add a deny statement to every IAM user's identity-based policy in each account",
+        "Attach a service control policy (SCP) to the EU OU that denies actions when aws:RequestedRegion is not one of the two approved Regions",
+        "Create an AWS Budgets alert that notifies the security team about spend in other Regions",
+        "Enable AWS CloudTrail in all Regions so the team can review activity in unapproved Regions"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "You need a guardrail set from above the accounts that local administrators cannot remove.",
+      "explanation": "An SCP attached to the OU sets the maximum permissions for every account in it, so a Region-restriction SCP blocks out-of-Region actions even for account administrators. Per-user IAM policies can be changed or forgotten by local administrators, and CloudTrail or Budgets only detect activity after it happens instead of preventing it."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company stores customer contracts in an Amazon S3 bucket. Its security policy requires the data to be encrypted both while it travels over the network and while it is stored. Which TWO actions meet these requirements? (Choose two.)",
+      "options": [
+        "Add a bucket policy that denies any request where aws:SecureTransport is false, so only HTTPS is allowed",
+        "Enable S3 Transfer Acceleration on the bucket",
+        "Turn on S3 Versioning for the bucket",
+        "Configure default bucket encryption with SSE-KMS",
+        "Move the objects to the S3 Glacier Flexible Retrieval storage class"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "hint": "One answer covers the network path, the other covers the stored objects.",
+      "explanation": "Denying requests that do not use TLS forces encryption in transit, and default encryption with SSE-KMS encrypts every object at rest. Transfer Acceleration only speeds up uploads over long distances, and versioning protects against overwrites and deletions; neither one is an encryption control."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A payments company must pass a PCI DSS audit of its own AWS workloads. It wants a service that continuously and automatically collects evidence from its AWS accounts, such as configuration snapshots and user activity, maps that evidence to the PCI DSS controls, and helps it build audit-ready reports. Which AWS service should it use?",
+      "options": [
+        "AWS Artifact",
+        "Amazon Inspector",
+        "AWS Audit Manager",
+        "Amazon Macie"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "The company needs evidence about its own environment, not AWS's reports about AWS's infrastructure.",
+      "explanation": "AWS Audit Manager continuously collects evidence from the customer's AWS usage and maps it to frameworks such as PCI DSS to simplify audit preparation. AWS Artifact only provides AWS's own compliance reports and agreements, which describe AWS's side of the shared responsibility model, not the customer's workloads."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company runs 900 virtual machines on VMware vSphere in its data center, and its hardware support contract ends in six weeks. It wants to move the VMs to AWS as quickly as possible without buying new hardware, rewriting the applications or converting each VM, and keep using its existing VMware tools. Which migration strategy is this?",
+      "options": [
+        "Rehost (lift and shift)",
+        "Relocate",
+        "Replatform",
+        "Repurchase"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Here a whole virtualized platform moves as is, not individual servers that are converted one by one.",
+      "explanation": "Relocate moves a large number of servers from an on-premises platform such as VMware vSphere to a cloud version of the same platform, for example VMware Cloud on AWS, without converting VMs or changing the applications. Rehost moves each server onto Amazon EC2, which means converting VMs, for example with AWS Application Migration Service."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "After every production incident, an online gaming company holds a blameless review, records what went wrong and what helped, and shares the lessons and improved runbooks with all of its engineering teams. Which AWS Well-Architected Framework design principle does this practice reflect?",
+      "options": [
+        "Automatically recover from failure",
+        "Stop guessing capacity",
+        "Go global in minutes",
+        "Learn from all operational events and metrics"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "This is an operational excellence principle about turning experience into lasting improvements across the whole organization.",
+      "explanation": "Learn from all operational events and metrics is an operational excellence design principle: teams review incidents and share what they learn so the whole organization improves. Automatically recover from failure is a reliability principle about systems healing themselves through automation, not about people reviewing incidents."
+    }
+  ]
+}
