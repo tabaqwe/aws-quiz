@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-29",
+  "title": "Daily CLF-C02 quiz — 2026-12-29",
+  "questions": [
+    {
+      "domain": "Cloud Concepts",
+      "q": "A ride-hailing company moved its dispatch and payments applications to AWS last year. Its cloud leadership team already sets cloud policies, manages cloud spending and tracks risks. Even so, every new city launch overloads the dispatch service because nobody forecasts demand, alerts go to a shared inbox that nobody watches, and the same incidents keep coming back because their root causes are never analyzed. Which AWS Cloud Adoption Framework (AWS CAF) perspective should the company focus on to fix this?",
+      "options": [
+        "Governance",
+        "Platform",
+        "Operations",
+        "Security"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Policies, budgets and risk are already in good shape. The gaps are in how the workloads are run day to day.",
+      "explanation": "The Operations perspective covers observability, event and incident management, problem management and capacity planning, so that cloud services are delivered at agreed service levels. Governance is about orchestrating cloud initiatives and managing benefits, risk and cloud spending, which this company already does well; it does not cover running workloads day to day.",
+      "homework": true,
+      "reviewOf": "2026-11-10#1"
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company's security policy says no Amazon RDS DB instance may be publicly accessible. The security team wants every DB instance evaluated automatically whenever its settings change, a timeline showing how each instance's configuration changed over time, and any instance that becomes publicly accessible to be fixed automatically. Which solution meets all of these requirements?",
+      "options": [
+        "AWS Trusted Advisor security checks",
+        "Amazon GuardDuty",
+        "Amazon Inspector",
+        "AWS Config with a managed rule and automatic remediation"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "Look for the service that records each resource's configuration history and evaluates it against rules every time it changes.",
+      "explanation": "AWS Config records every configuration change to each RDS instance, evaluates it against a managed rule such as rds-instance-public-access-check, and can run automatic remediation through Systems Manager Automation. Trusted Advisor runs periodic best-practice checks and lists recommendations, but it keeps no per-resource configuration timeline and does not fix noncompliant resources automatically.",
+      "homework": true,
+      "reviewOf": "2026-11-10#3"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A pharmacy chain wants to automate prescription refills. Each refill must verify the patient's insurance through an external API (retrying if the call times out), check stock at the chosen store, pause until a pharmacist approves it if the drug is a controlled substance, and then notify the patient that it is ready for pickup. Operations staff want to see where each refill is in the process and which step failed. Which AWS service should coordinate this process?",
+      "options": [
+        "Amazon Simple Notification Service (Amazon SNS)",
+        "AWS Step Functions",
+        "Amazon Simple Queue Service (Amazon SQS)",
+        "Amazon EventBridge"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Notifying the patient is only the last step. You need something that tracks the whole multi-step flow, including its branches, retries and waits.",
+      "explanation": "AWS Step Functions orchestrates multi-step workflows as a state machine, with built-in retries, error handling, branching, waits for a human approval, and a visual view of each execution. Amazon SNS only pushes messages to subscribers; it cannot keep track of state, branch, retry a step or pause for an approval.",
+      "homework": true,
+      "reviewOf": "2026-11-10#5"
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A financial services firm must keep scanned customer records for 10 years to meet regulations. The records are almost never read, and when an auditor asks for one, waiting up to 48 hours is acceptable. The firm wants the lowest possible storage cost while still storing the data across multiple Availability Zones. Which Amazon S3 storage class should it use?",
+      "options": [
+        "S3 Glacier Instant Retrieval",
+        "S3 One Zone-Infrequent Access",
+        "S3 Glacier Deep Archive",
+        "S3 Standard-Infrequent Access"
+      ],
+      "answer": [
+        2
+      ],
+      "hint": "Retrieval speed barely matters here, but storage price and multi-AZ durability do.",
+      "explanation": "S3 Glacier Deep Archive is the lowest-cost S3 storage class, stores data across at least three Availability Zones, and returns objects within 12 hours (bulk within 48 hours), which fits rarely accessed long-term records. S3 Glacier Instant Retrieval gives millisecond access but costs more per GB stored, so the firm would pay for speed it does not need."
+    },
+    {
+      "domain": "Cloud Technology & Services",
+      "q": "A company runs dozens of microservices on Kubernetes in its data center. Its engineers want to keep using kubectl, their Helm charts and their existing Kubernetes manifests on AWS, but they no longer want to install, patch and scale the Kubernetes control plane themselves. Which AWS service should they use?",
+      "options": [
+        "Amazon Elastic Kubernetes Service (Amazon EKS)",
+        "Amazon Elastic Container Service (Amazon ECS)",
+        "AWS Elastic Beanstalk",
+        "AWS Batch"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "The team wants to keep the same container orchestrator it already uses, just without running its control plane.",
+      "explanation": "Amazon EKS is a managed, upstream-conformant Kubernetes service: AWS runs and scales the control plane, and teams keep using kubectl, Helm and their existing manifests. Amazon ECS is AWS's own container orchestrator, so the company would have to rewrite its deployments and could not use its Kubernetes tooling."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A healthcare startup stores millions of files in more than 200 Amazon S3 buckets. Its compliance officer needs to find out which buckets contain personal data such as names, passport numbers and credit card numbers, and wants to be alerted when a bucket becomes publicly accessible. Which AWS service should it use?",
+      "options": [
+        "Amazon GuardDuty",
+        "Amazon Macie",
+        "Amazon Inspector",
+        "AWS Shield Advanced"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Which service actually looks inside the stored objects to classify the data?",
+      "explanation": "Amazon Macie uses machine learning and pattern matching to discover sensitive data such as PII in Amazon S3, and it also evaluates bucket security and access settings, raising findings when a bucket becomes public. Amazon GuardDuty detects threats from activity such as CloudTrail events and network logs, but it does not scan object contents to classify sensitive data."
+    },
+    {
+      "domain": "Security & Compliance",
+      "q": "A company moves its application database from self-managed servers to Amazon RDS for PostgreSQL. Under the AWS shared responsibility model, which TWO tasks remain the company's responsibility? (Choose two.)",
+      "options": [
+        "Patching the operating system of the database hosts",
+        "Managing database user accounts and the permissions granted to them",
+        "Replacing failed disks in the underlying storage hardware",
+        "Configuring security groups to control which networks can reach the database",
+        "Providing physical security for the data center"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "hint": "AWS runs everything underneath the database engine. Think about who decides who may connect and what they may do.",
+      "explanation": "With Amazon RDS, the customer still controls access: database users and their privileges, and network access through security groups (plus choices such as encryption). Patching the host operating system is the customer's job on Amazon EC2, but for a managed service like RDS AWS patches the OS, along with managing the hardware and physical facilities."
+    },
+    {
+      "domain": "Cloud Concepts",
+      "q": "A company's development and test environments on Amazon EC2 are used only during business hours, about 40 hours a week, yet they run 24/7. The team schedules them to stop every evening and weekend, which cuts their cost by about 75%. Which design principle of the cost optimization pillar of the AWS Well-Architected Framework is the team applying?",
+      "options": [
+        "Measure overall efficiency",
+        "Stop spending money on undifferentiated heavy lifting",
+        "Analyze and attribute expenditure",
+        "Adopt a consumption model"
+      ],
+      "answer": [
+        3
+      ],
+      "hint": "The savings come from paying only for the hours when the resources are actually needed.",
+      "explanation": "'Adopt a consumption model' means paying only for the computing resources you need and scaling usage up or down with business requirements, such as stopping dev and test environments outside working hours. 'Stop spending money on undifferentiated heavy lifting' is about letting AWS handle data center work and using managed services, not about scheduling when resources run."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company spends about $20,000 per month on compute. Over the next three years it plans to move some workloads from Amazon EC2 to AWS Fargate and AWS Lambda, switch EC2 instance families as new generations launch, and possibly move some workloads to another AWS Region. In exchange for a usage commitment, it wants a discount that keeps applying automatically through all of these changes. Which option should it choose?",
+      "options": [
+        "Compute Savings Plans",
+        "EC2 Instance Savings Plans",
+        "Standard Reserved Instances",
+        "Spot Instances"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "The commitment has to follow the workload across instance families, Regions and even serverless compute.",
+      "explanation": "Compute Savings Plans apply automatically to EC2 usage regardless of instance family, size, Availability Zone, Region or operating system, and they also cover AWS Fargate and AWS Lambda. EC2 Instance Savings Plans offer a larger discount but are tied to one instance family in one Region and do not cover Fargate or Lambda."
+    },
+    {
+      "domain": "Billing, Pricing & Support",
+      "q": "A company's FinOps team wants the most detailed billing data AWS offers: hourly line items for every resource, including resource IDs, cost allocation tags and Savings Plans details. The data must be delivered automatically to an Amazon S3 bucket so the team can query it with Amazon Athena and build its own reports. Which AWS feature should it use?",
+      "options": [
+        "AWS Cost Explorer",
+        "AWS Cost and Usage Report (CUR), delivered through AWS Data Exports",
+        "AWS Budgets",
+        "AWS Pricing Calculator"
+      ],
+      "answer": [
+        1
+      ],
+      "hint": "Look for the option whose output is raw data files in your own bucket, not an interactive chart in the console.",
+      "explanation": "The AWS Cost and Usage Report, delivered through AWS Data Exports, is the most comprehensive cost and usage dataset, with line items down to hourly and resource level, tags and Savings Plans details, written to Amazon S3 and ready for Athena. Cost Explorer is an interactive console tool for viewing, grouping and forecasting costs, but it does not deliver line-item files to S3."
+    }
+  ]
+}
