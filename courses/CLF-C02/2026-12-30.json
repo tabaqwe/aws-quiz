@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-30",
+ "title": "Daily CLF-C02 quiz — 2026-12-30",
+ "questions": [
+  {
+   "domain": "Security & Compliance",
+   "q": "A data analyst's IAM user has the AWS managed policy AmazonRDSFullAccess attached. An inline policy on the same user explicitly denies rds:DeleteDBInstance on all resources. The analyst signs in to the AWS Management Console with MFA and tries to delete a test DB instance. What is the result?",
+   "options": [
+    "The deletion is allowed, because signing in with MFA lifts the deny statement",
+    "The deletion is allowed, because AWS managed policies take precedence over inline policies",
+    "The deletion is allowed, because AWS applies the most permissive of the user's policies",
+    "The deletion is denied, because an explicit deny always overrides an allow"
+   ],
+   "answer": [
+    3
+   ],
+   "hint": "Think about how IAM evaluates an explicit Deny against any Allow. Does MFA or the type of policy change that order?",
+   "explanation": "IAM policy evaluation always lets an explicit deny win over any allow, whatever kind of policy contains it, so the deletion is denied. Signing in with MFA does not cancel a deny; MFA only matters when a policy has an aws:MultiFactorAuthPresent condition, and this deny has none.",
+   "homework": true,
+   "reviewOf": "2026-11-10#2"
+  },
+  {
+   "domain": "Security & Compliance",
+   "q": "A company has 15 AWS accounts in AWS Organizations. Its incident response team works in a dedicated security account and must be able to inspect Amazon EC2 instances and AWS CloudTrail logs in every member account during an investigation. The company does not want any long-term credentials or IAM users in the member accounts. What should it do?",
+   "options": [
+    "Create an IAM user with access keys in each member account and store the keys in a shared password vault",
+    "Create an IAM role in each member account that trusts the security account, and have responders assume the role through AWS STS",
+    "Attach resource-based policies to every EC2 instance that grant access to the security account",
+    "Give the incident response team the root user credentials of each member account"
+   ],
+   "answer": [
+    1
+   ],
+   "hint": "Look for the option that hands out temporary credentials across accounts and works for every service, not just a few resource types.",
+   "explanation": "A cross-account IAM role in each member account, trusted by the security account, lets responders get temporary credentials from AWS STS with no IAM users or long-term keys. Resource-based policies are supported only by some resources (such as S3 buckets or KMS keys), not by EC2 instances, and even where available they would have to be managed one resource at a time.",
+   "homework": true,
+   "reviewOf": "2026-11-10#4"
+  },
+  {
+   "domain": "Cloud Technology & Services",
+   "q": "A retail company already has an AWS Direct Connect connection from its head office to AWS. Over time it has created 30 VPCs across several accounts in one Region, and each new VPC needs more VPC peering connections and route table changes, so the network is hard to manage. The company wants a central hub that connects all VPCs and the on-premises network. Which service should it use?",
+   "options": [
+    "A second AWS Direct Connect connection",
+    "More VPC peering connections with transitive routing turned on",
+    "AWS Transit Gateway",
+    "AWS Global Accelerator"
+   ],
+   "answer": [
+    2
+   ],
+   "hint": "The company already has a link from its office. The problem is how the VPCs connect to each other.",
+   "explanation": "AWS Transit Gateway is a regional hub that connects many VPCs and on-premises networks (through VPN or Direct Connect), replacing a mesh of peering connections. Direct Connect is a private link between on premises and AWS; adding another one improves that link but does nothing to connect the VPCs to each other.",
+   "homework": true,
+   "reviewOf": "2026-11-10#6"
+  },
+  {
+   "domain": "Security & Compliance",
+   "q": "A company has 40 AWS accounts in AWS Organizations and runs public applications behind Application Load Balancers and Amazon CloudFront. The security team wants to define AWS WAF rules once and have them applied automatically to all existing and new resources in every account, and to see which resources are not compliant. Which service should it use?",
+   "options": [
+    "AWS Firewall Manager",
+    "AWS Network Firewall",
+    "AWS Shield Standard",
+    "Security groups"
+   ],
+   "answer": [
+    0
+   ],
+   "hint": "One service is built to manage firewall rules centrally across all the accounts in an organization.",
+   "explanation": "AWS Firewall Manager uses AWS Organizations to centrally apply AWS WAF rules, Shield Advanced protections and other firewall policies across accounts, including new resources, and reports noncompliant resources. AWS Network Firewall is a managed firewall that filters traffic at the VPC level; it is not the tool for deploying WAF rules across accounts."
+  },
+  {
+   "domain": "Cloud Technology & Services",
+   "q": "A legal software company wants to add a feature that summarizes long contracts and answers questions about them. It wants to try foundation models from several providers through one API and customize them with its own data, without building, training or hosting models or managing any infrastructure. Which AWS service fits best?",
+   "options": [
+    "Amazon SageMaker AI",
+    "Amazon Comprehend",
+    "Amazon Lex",
+    "Amazon Bedrock"
+   ],
+   "answer": [
+    3
+   ],
+   "hint": "The team wants ready-made generative AI models from multiple providers, served as a fully managed API.",
+   "explanation": "Amazon Bedrock is a fully managed service that gives access to foundation models from Amazon and other providers through a single API, with options to customize them with your data. Amazon SageMaker AI is for building, training and deploying your own machine learning models, which means more work than this team wants to take on."
+  },
+  {
+   "domain": "Cloud Technology & Services",
+   "q": "An online bookstore wants its website search box to return relevant results as customers type, tolerate spelling mistakes, and let customers filter results by author, price and format. It also wants to analyze its application logs with interactive dashboards. Which managed AWS service fits best?",
+   "options": [
+    "Amazon Athena",
+    "Amazon OpenSearch Service",
+    "Amazon DynamoDB",
+    "Amazon Redshift"
+   ],
+   "answer": [
+    1
+   ],
+   "hint": "Look for a service built around full-text search engines and log analytics.",
+   "explanation": "Amazon OpenSearch Service runs OpenSearch clusters for full-text search with relevance ranking, fuzzy matching and faceted filters, and for log analytics with OpenSearch Dashboards. Amazon Athena runs SQL queries on data in Amazon S3 for ad hoc analysis; it is not a low-latency search engine for a website search box."
+  },
+  {
+   "domain": "Cloud Concepts",
+   "q": "A logistics company's IT staff spend most of their time replacing failed disks, upgrading power and cooling, and racking new servers. The CIO wants these people to work on projects that set the company apart from its competitors instead. Which advantage of cloud computing does this describe?",
+   "options": [
+    "Stop spending money running and maintaining data centers",
+    "Benefit from massive economies of scale",
+    "Trade fixed expense for variable expense",
+    "Go global in minutes"
+   ],
+   "answer": [
+    0
+   ],
+   "hint": "Focus on what the staff would stop doing, not on how much the company pays.",
+   "explanation": "Moving to AWS lets a company stop the heavy lifting of racking, stacking and powering servers and focus on its customers, which is the 'stop spending money running and maintaining data centers' advantage. Economies of scale is about AWS's huge aggregated usage leading to lower pay-as-you-go prices, not about freeing staff from data center work."
+  },
+  {
+   "domain": "Cloud Concepts",
+   "q": "A company is designing a highly available application in one AWS Region and plans to spread its resources across several Availability Zones. Which TWO statements about Availability Zones are correct? (Choose two.)",
+   "options": [
+    "Each Availability Zone is located in a different AWS Region",
+    "Each Availability Zone consists of one or more discrete data centers with redundant power, networking and connectivity",
+    "Data stored in one Availability Zone is automatically copied to every other AWS Region",
+    "Edge locations are Availability Zones that are used to run Amazon EC2 instances closer to users",
+    "Availability Zones in a Region are physically separated and connected by high-bandwidth, low-latency networking"
+   ],
+   "answer": [
+    1,
+    4
+   ],
+   "hint": "Think about how AWS structures a single Region and what keeps one AZ's failure from affecting another.",
+   "explanation": "Each AWS Region contains multiple Availability Zones; each AZ is one or more discrete data centers with redundant power and networking, physically separated from the others but linked by high-bandwidth, low-latency connections. AZs are inside a Region, not spread across Regions, and edge locations serve CloudFront and similar services rather than being AZs for EC2."
+  },
+  {
+   "domain": "Billing, Pricing & Support",
+   "q": "A video-sharing startup runs its application on Amazon EC2 in us-east-1. Users upload large video files from the internet, the application processes them, and viewers stream the results over the internet. The finance team asks which type of data transfer generally has no charge. What should the cloud engineer answer?",
+   "options": [
+    "Data transferred out from Amazon EC2 to the internet",
+    "Data transferred between EC2 instances in different Availability Zones",
+    "Data transferred from us-east-1 to another AWS Region",
+    "Data transferred into Amazon EC2 from the internet"
+   ],
+   "answer": [
+    3
+   ],
+   "hint": "AWS charges for data in some directions but not in others.",
+   "explanation": "Inbound data transfer from the internet into AWS is generally free, so the uploads cost nothing to receive. Data transferred out to the internet is charged per GB, and so are transfers between AZs and between Regions."
+  },
+  {
+   "domain": "Billing, Pricing & Support",
+   "q": "A marketing agency needs extra Amazon EC2 capacity for a two-month campaign. The load is unpredictable from day to day, the application cannot tolerate interruption, and the agency does not want any long-term commitment or upfront payment. Which EC2 pricing option is most suitable?",
+   "options": [
+    "Spot Instances",
+    "Standard Reserved Instances with a 1-year term",
+    "On-Demand Instances",
+    "Dedicated Hosts"
+   ],
+   "answer": [
+    2
+   ],
+   "hint": "Rule out anything that needs a commitment, and anything that AWS can reclaim.",
+   "explanation": "On-Demand Instances are billed per second or hour with no commitment or upfront payment, which fits a short, unpredictable workload that cannot be interrupted. Spot Instances are cheaper but AWS can reclaim them with a two-minute warning, and Reserved Instances require a 1- or 3-year term."
+  }
+ ]
+}
