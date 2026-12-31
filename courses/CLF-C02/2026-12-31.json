@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-31",
+ "title": "Daily CLF-C02 quiz — 2026-12-31",
+ "questions": [
+  {
+   "domain": "Cloud Technology & Services",
+   "q": "A social media app wants a \"people you may know\" feature. For each user it must find friends of friends who also follow the same groups, walking several levels of connections and returning results in milliseconds while the user scrolls. Which AWS database fits this access pattern best?",
+   "options": [
+    "Amazon Redshift",
+    "Amazon RDS for PostgreSQL",
+    "Amazon Neptune",
+    "Amazon DynamoDB"
+   ],
+   "answer": [
+    2
+   ],
+   "hint": "The data is mostly about connections between people, and the query follows those connections hop by hop in real time. Is that a reporting job or a relationship lookup?",
+   "explanation": "Amazon Neptune is a managed graph database built to traverse many-hop relationships with low latency, which is exactly what friends-of-friends lookups need. Amazon Redshift is a data warehouse for large analytical SQL aggregations and reports, not for millisecond relationship traversals in an app.",
+   "homework": true,
+   "reviewOf": "2026-11-10#7"
+  },
+  {
+   "domain": "Billing, Pricing & Support",
+   "q": "A company is moving Windows Server and SQL Server workloads to Amazon EC2 and wants to reuse its existing licenses. The license agreement counts physical cores and requires the software to stay on the same physical server for at least 90 days. The company must be able to report core counts and keep instances on that server. Which EC2 option should it choose?",
+   "options": [
+    "Spot Instances",
+    "Dedicated Hosts",
+    "Dedicated Instances",
+    "Reserved Instances with default (shared) tenancy"
+   ],
+   "answer": [
+    1
+   ],
+   "hint": "Look for the option that gives you a whole physical server you can see into and place instances on. Is a discount model the same thing as a tenancy model?",
+   "explanation": "Dedicated Hosts give a physical server fully dedicated to you, with visibility into its sockets and cores and control over instance placement (host affinity), which is what per-core, server-bound BYOL licenses need. Spot Instances are only a discounted pricing model on shared capacity that AWS can reclaim at any time, so they give no core visibility and no way to stay on one server.",
+   "homework": true,
+   "reviewOf": "2026-11-10#8"
+  },
+  {
+   "domain": "Billing, Pricing & Support",
+   "q": "A developer left a fleet of GPU instances running over a long weekend, and nobody noticed until the monthly bill arrived. The finance team now wants AWS to learn each team's normal daily spend, alert them by email when spend deviates from it, and show which account, service and Region caused the spike, without maintaining fixed thresholds for every team. Which AWS tool should they set up?",
+   "options": [
+    "AWS Trusted Advisor",
+    "AWS Budgets",
+    "AWS Cost Explorer",
+    "AWS Cost Anomaly Detection"
+   ],
+   "answer": [
+    3
+   ],
+   "hint": "The key words are 'learn normal spend' and 'without fixed thresholds'. Which tool uses machine learning on your spending history rather than best-practice checks?",
+   "explanation": "AWS Cost Anomaly Detection uses machine learning to learn spending patterns, sends alerts when spend deviates, and shows root-cause details such as account, service, Region and usage type. AWS Trusted Advisor runs best-practice checks (for example, flagging idle or underused resources) but does not model your normal spend or alert on unexpected spikes.",
+   "homework": true,
+   "reviewOf": "2026-11-10#9"
+  },
+  {
+   "domain": "Cloud Technology & Services",
+   "q": "A photo-printing website accepts orders on its web tier and passes each one to a separate tier that renders the print files. During holiday spikes the rendering tier falls behind and some orders are lost. The company wants orders to wait safely until a worker is free, each order to be handled by one worker, and the two tiers to scale independently. Which service should it put between the tiers?",
+   "options": [
+    "Amazon Simple Queue Service (Amazon SQS)",
+    "Amazon Simple Notification Service (Amazon SNS)",
+    "Amazon CloudFront",
+    "Amazon ElastiCache"
+   ],
+   "answer": [
+    0
+   ],
+   "hint": "You need something that stores work items until a consumer pulls them, so a slow consumer does not lose anything.",
+   "explanation": "Amazon SQS is a managed message queue that durably stores messages until a worker polls and processes them, decoupling the tiers so each scales on its own. Amazon SNS pushes each message to subscribers right away (fan-out) and does not hold a backlog for workers to pull later."
+  },
+  {
+   "domain": "Cloud Technology & Services",
+   "q": "A real estate website needs to create resized thumbnails whenever an agent uploads a listing photo to Amazon S3. Uploads are sporadic, with long idle periods. The team does not want to manage or patch any servers and wants to pay only while the resizing code actually runs. Which service fits best?",
+   "options": [
+    "Amazon EC2 instances in an Auto Scaling group",
+    "AWS Elastic Beanstalk",
+    "Amazon Lightsail",
+    "AWS Lambda"
+   ],
+   "answer": [
+    3
+   ],
+   "hint": "Think event-driven and serverless: code that starts when something happens and costs nothing while idle.",
+   "explanation": "AWS Lambda runs code in response to events such as S3 uploads, with no servers to manage, and bills only for requests and compute time used. Elastic Beanstalk simplifies deployment but it still runs EC2 instances that keep running, and costing money, while no photos are uploaded."
+  },
+  {
+   "domain": "Security & Compliance",
+   "q": "A company with 400 employees has 25 AWS accounts in AWS Organizations. Employees already sign in to a corporate identity provider. The company wants them to use those same credentials to sign in once and reach the accounts they need, with permissions managed centrally, and without creating IAM users in each account. Which service should it use?",
+   "options": [
+    "IAM users with identical passwords created in each account",
+    "Amazon Cognito user pools",
+    "AWS IAM Identity Center",
+    "AWS Key Management Service (AWS KMS)"
+   ],
+   "answer": [
+    2
+   ],
+   "hint": "These are the company's own workforce, not customers of an app. Which service gives workforce single sign-on across many accounts?",
+   "explanation": "AWS IAM Identity Center connects to an external identity provider and gives employees single sign-on to multiple AWS accounts, with access defined centrally through permission sets. Amazon Cognito is meant for adding sign-up and sign-in for the end users of your own web and mobile applications, not workforce access to AWS accounts."
+  },
+  {
+   "domain": "Security & Compliance",
+   "q": "A security team wants AWS to automatically and continuously scan its Amazon EC2 instances, container images in Amazon ECR and AWS Lambda functions for known software vulnerabilities (CVEs) and unintended network exposure, and to prioritize the findings by risk. Which service should it enable?",
+   "options": [
+    "Amazon GuardDuty",
+    "Amazon Inspector",
+    "Amazon Macie",
+    "AWS Shield Advanced"
+   ],
+   "answer": [
+    1
+   ],
+   "hint": "The focus is on weaknesses inside the software packages of your workloads, not on suspicious activity in your logs.",
+   "explanation": "Amazon Inspector continuously scans EC2 instances, ECR images and Lambda functions for software vulnerabilities and network exposure and gives a risk score for each finding. Amazon GuardDuty detects threats by analyzing activity such as CloudTrail events, VPC Flow Logs and DNS logs; it does not scan software packages for CVEs."
+  },
+  {
+   "domain": "Security & Compliance",
+   "q": "A startup just created its first AWS account and is reviewing how to protect the account's root user. Which TWO actions follow AWS best practices for the root user?",
+   "options": [
+    "Enable multi-factor authentication (MFA) on the root user",
+    "Create access keys for the root user so automation scripts can call AWS APIs",
+    "Use the root user for everyday administrative work so permissions are never missing",
+    "Use the root user only for the few tasks that require it, and use other identities for daily work",
+    "Share the root user password with all team leads so someone can always sign in"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "hint": "The root user has unrestricted access that cannot be limited by IAM policies. How should something that powerful be guarded and how often should it be used?",
+   "explanation": "AWS recommends protecting the root user with MFA and using it only for the tasks that specifically require it, while daily work is done with IAM Identity Center users or IAM roles. Creating root access keys is discouraged because they give unrestricted, long-term programmatic access to the whole account."
+  },
+  {
+   "domain": "Cloud Concepts",
+   "q": "A company runs 120 virtual machines in a colocation facility whose contract ends in four months. Leadership wants every application on AWS before then with no code or architecture changes, and plans to optimize the workloads after the move. Which migration strategy fits this plan?",
+   "options": [
+    "Replatform",
+    "Refactor (re-architect)",
+    "Rehost (lift and shift)",
+    "Retain"
+   ],
+   "answer": [
+    2
+   ],
+   "hint": "The deadline is tight and nothing about the applications may change during the move.",
+   "explanation": "Rehost moves applications to AWS as they are, with no changes, which is the fastest strategy and lets the company optimize later. Replatform makes a few cloud optimizations during the move (for example, switching to a managed database), which the company explicitly wants to avoid for now."
+  },
+  {
+   "domain": "Cloud Concepts",
+   "q": "A CFO notices that AWS has lowered the prices of many of its services over the years, without the company changing anything. Which advantage of cloud computing best explains these lower prices?",
+   "options": [
+    "Trade fixed expense for variable expense",
+    "Benefit from massive economies of scale",
+    "Go global in minutes",
+    "Stop guessing capacity"
+   ],
+   "answer": [
+    1
+   ],
+   "hint": "Ask why a provider serving a huge number of customers can keep reducing its unit costs.",
+   "explanation": "Because usage from hundreds of thousands of customers is aggregated in the cloud, AWS achieves higher economies of scale and passes the savings on as lower pay-as-you-go prices. Trading fixed for variable expense describes paying only for what you use instead of buying hardware up front; it does not explain why unit prices fall."
+  }
+ ]
+}
