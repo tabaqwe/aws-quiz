@@ -1,0 +1,164 @@
+{
+ "date": "2027-01-01",
+ "title": "Daily CLF-C02 quiz — 2027-01-01",
+ "questions": [
+  {
+   "domain": "Cloud Concepts",
+   "homework": true,
+   "reviewOf": "2026-11-10#1",
+   "q": "A video streaming company runs all of its services on AWS. Its cloud center of excellence already sets cloud policies, tracks budgets and manages risk. What is still missing is day-to-day service management: agreed service level objectives, observability dashboards, runbook-driven incident and problem handling, and capacity planning before big live events. Which AWS Cloud Adoption Framework (AWS CAF) perspective addresses these gaps?",
+   "options": [
+    "Platform",
+    "Governance",
+    "Operations",
+    "Business"
+   ],
+   "answer": [
+    2
+   ],
+   "hint": "Policies, budgets and risk are already covered. What is missing is how the workloads are actually run and kept healthy every day.",
+   "explanation": "The Operations perspective covers observability, event, incident and problem management, and performance and capacity management, so that cloud services meet the levels the business agreed on. Governance is about oversight (program management, risk, cloud financial management and policies), which this company already has; it does not run the workloads day to day."
+  },
+  {
+   "domain": "Security & Compliance",
+   "homework": true,
+   "reviewOf": "2026-11-10#3",
+   "q": "A company's security standard says no security group may allow inbound SSH (port 22) from 0.0.0.0/0. The security team wants every security group checked automatically whenever it changes, a timeline of each security group's past configurations for auditors, and any violating rule removed automatically. Which solution meets all of these requirements?",
+   "options": [
+    "AWS Trusted Advisor",
+    "Amazon Inspector",
+    "AWS CloudTrail",
+    "AWS Config with a managed rule and automatic remediation"
+   ],
+   "answer": [
+    3
+   ],
+   "hint": "Look for the service that evaluates each resource against your own rule, records how each resource was configured over time, and can fix it.",
+   "explanation": "AWS Config evaluates resources against rules (such as the managed restricted-ssh rule) whenever their configuration changes, keeps a configuration history per resource, and can run automatic remediation through Systems Manager Automation. Trusted Advisor can flag security groups with unrestricted ports as a best-practice recommendation, but it does not record configuration history or automatically fix resources against your policy."
+  },
+  {
+   "domain": "Cloud Technology & Services",
+   "homework": true,
+   "reviewOf": "2026-11-10#5",
+   "q": "A mortgage lender wants to automate loan applications. Each application needs a credit check, then a risk score and a document verification that run in parallel. If the risk is high, the application must wait, sometimes for several days, until an underwriter approves or rejects it. Failed calls to external APIs must be retried, and operators need to see exactly which step each application is on. Which AWS service should coordinate this process?",
+   "options": [
+    "Amazon Simple Notification Service (Amazon SNS)",
+    "AWS Step Functions",
+    "Amazon Simple Queue Service (Amazon SQS)",
+    "Amazon EventBridge"
+   ],
+   "answer": [
+    1
+   ],
+   "hint": "Sending a message is not the hard part here. Something has to remember where each application is across ordered, parallel and waiting steps.",
+   "explanation": "AWS Step Functions runs workflows as state machines with sequential and parallel steps, choices, built-in retries and error handling, waits for a human callback, and a visual history of each execution. Amazon SNS only pushes notifications to subscribers; it does not track each application's state, branch on results, or wait for an approval."
+  },
+  {
+   "domain": "Cloud Technology & Services",
+   "q": "A development team has packaged its web application as Docker containers. Nobody on the team knows Kubernetes, and the team does not want to learn or operate it. It wants an AWS-native container orchestration service that integrates directly with IAM, Elastic Load Balancing and Amazon CloudWatch. Which service should it use?",
+   "options": [
+    "Amazon Elastic Container Service (Amazon ECS)",
+    "Amazon Elastic Kubernetes Service (Amazon EKS)",
+    "AWS Batch",
+    "Amazon Lightsail"
+   ],
+   "answer": [
+    0
+   ],
+   "hint": "Two of the options orchestrate containers; only one of them requires Kubernetes knowledge.",
+   "explanation": "Amazon ECS is AWS's own fully managed container orchestration service and works natively with IAM, load balancers and CloudWatch, with no Kubernetes to learn. Amazon EKS runs Kubernetes, which fits teams that already use Kubernetes tools but is exactly what this team wants to avoid."
+  },
+  {
+   "domain": "Cloud Technology & Services",
+   "q": "A photo-sharing app keeps original images in Amazon S3 Standard and also stores thumbnails generated from them. The thumbnails are read only a few times a month, must load within milliseconds when requested, and can easily be regenerated from the originals if they are ever lost. Which storage class is the most cost-effective for the thumbnails?",
+   "options": [
+    "S3 Standard",
+    "S3 Standard-Infrequent Access (S3 Standard-IA)",
+    "S3 Glacier Deep Archive",
+    "S3 One Zone-Infrequent Access (S3 One Zone-IA)"
+   ],
+   "answer": [
+    3
+   ],
+   "hint": "The data is infrequently used and can be recreated. Do you need to pay for copies in several Availability Zones?",
+   "explanation": "S3 One Zone-IA gives millisecond access at a lower price than S3 Standard-IA by storing data in a single Availability Zone, which suits infrequently accessed data that can be recreated. S3 Standard-IA stores data across multiple AZs, so the company would pay for resilience it does not need; Glacier Deep Archive takes hours to retrieve."
+  },
+  {
+   "domain": "Security & Compliance",
+   "q": "A developer creates a new Amazon S3 bucket with the default settings and uploads files to it without specifying any encryption options in the requests. What happens to the uploaded objects?",
+   "options": [
+    "They are stored unencrypted until the company adds a bucket policy that requires encryption",
+    "They are automatically encrypted at rest with server-side encryption using Amazon S3 managed keys (SSE-S3)",
+    "The uploads fail, because every request must include an encryption header",
+    "They are encrypted with a new customer managed AWS KMS key that S3 creates in the account"
+   ],
+   "answer": [
+    1
+   ],
+   "hint": "AWS changed the baseline for all new S3 object uploads a few years ago, at no extra cost.",
+   "explanation": "Since January 2023, Amazon S3 automatically applies SSE-S3 as the base level of encryption to every new object that is uploaded without other encryption settings. Customers can choose SSE-KMS instead, but S3 does not create a customer managed KMS key for them, and objects are never stored unencrypted by default."
+  },
+  {
+   "domain": "Security & Compliance",
+   "q": "A company wants a managed service that continuously watches its AWS accounts for malicious or unauthorized activity, such as an Amazon EC2 instance communicating with a known command-and-control server or API calls coming from known malicious IP addresses. The service should analyze AWS CloudTrail events, VPC Flow Logs and DNS logs without the company deploying agents or collecting the logs itself. Which service meets these requirements?",
+   "options": [
+    "Amazon GuardDuty",
+    "Amazon Inspector",
+    "Amazon Macie",
+    "Amazon Detective"
+   ],
+   "answer": [
+    0
+   ],
+   "hint": "The goal is to detect active threats as they happen, not to find vulnerable software or sensitive data.",
+   "explanation": "Amazon GuardDuty is a threat detection service that uses threat intelligence and machine learning on CloudTrail events, VPC Flow Logs and DNS logs to produce findings about suspicious activity. Amazon Inspector scans workloads for software vulnerabilities and unintended network exposure, and Detective helps investigate findings after they are raised rather than detecting them."
+  },
+  {
+   "domain": "Cloud Concepts",
+   "q": "A company is reviewing a workload against the sustainability pillar of the AWS Well-Architected Framework. Which TWO of the following are design principles of the sustainability pillar? (Choose two.)",
+   "options": [
+    "Provision extra capacity well ahead of demand so the workload never runs short",
+    "Use managed services",
+    "Keep all data in the highest-performance storage class so it is always ready",
+    "Anticipate and adopt new, more efficient hardware and software offerings",
+    "Run workloads on dedicated single-tenant hardware to control energy use"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "hint": "Sustainability is about doing more work with fewer resources, for example by sharing infrastructure and using more efficient technology.",
+   "explanation": "The sustainability pillar's design principles include using managed services, which share infrastructure across many customers, and adopting newer, more efficient hardware and software offerings. Provisioning extra idle capacity works against the principle of maximizing utilization, and keeping rarely used data on the highest-performance storage wastes resources."
+  },
+  {
+   "domain": "Billing, Pricing & Support",
+   "q": "A finance manager wants to explore the company's actual AWS costs over the past year, broken down by service and by linked account, see which services are growing fastest, and view a forecast of spending for the next three months. She does not need alerts. Which tool should she use?",
+   "options": [
+    "AWS Budgets",
+    "AWS Pricing Calculator",
+    "AWS Cost Explorer",
+    "AWS Trusted Advisor"
+   ],
+   "answer": [
+    2
+   ],
+   "hint": "She wants to analyze and visualize spend that has already happened, plus a forecast, not set thresholds.",
+   "explanation": "AWS Cost Explorer provides interactive reports of historical cost and usage that can be grouped by service, account or tag, and it also forecasts future spending. AWS Budgets is for setting cost or usage thresholds and sending alerts or taking actions when they are exceeded, and the Pricing Calculator only estimates planned architectures."
+  },
+  {
+   "domain": "Billing, Pricing & Support",
+   "q": "A company will run a steady workload on three Amazon EC2 instances of the same type in one specific Availability Zone for at least the next year. It wants a discount compared with On-Demand pricing and also needs capacity for those instances to be reserved in that Availability Zone. Which purchase option meets both requirements?",
+   "options": [
+    "Compute Savings Plans",
+    "Zonal Reserved Instances scoped to that Availability Zone",
+    "Regional Reserved Instances",
+    "Spot Instances"
+   ],
+   "answer": [
+    1
+   ],
+   "hint": "Several options lower the price, but only one of them also holds capacity in a particular Availability Zone.",
+   "explanation": "Reserved Instances scoped to a specific Availability Zone (zonal RIs) give a billing discount and also reserve capacity in that AZ. Regional Reserved Instances and Savings Plans give the discount with more flexibility, but they do not reserve capacity; Spot Instances can be interrupted."
+  }
+ ]
+}
