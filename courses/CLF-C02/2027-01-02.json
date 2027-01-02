@@ -1,0 +1,164 @@
+{
+ "date": "2027-01-02",
+ "title": "Daily CLF-C02 quiz — 2027-01-02",
+ "questions": [
+  {
+   "domain": "Security & Compliance",
+   "homework": true,
+   "reviewOf": "2026-11-10#2",
+   "q": "An application on Amazon EC2 uses an IAM role whose identity-based policy allows s3:GetObject on all buckets. The Amazon S3 bucket 'payroll' has a bucket policy with a statement that explicitly denies s3:GetObject to that role. What happens when the application tries to read an object from 'payroll'?",
+   "options": [
+    "The request is allowed, because the role's identity-based policy grants s3:GetObject",
+    "The request is denied, because an explicit deny in any policy that applies to the request overrides every allow",
+    "The request is denied only if the role's session was created without multi-factor authentication (MFA)",
+    "The request is allowed, because the identity-based policy is evaluated before the bucket policy"
+   ],
+   "answer": [
+    1
+   ],
+   "hint": "It doesn't matter which policy type holds the deny or how the caller authenticated; think about the one rule IAM policy evaluation never breaks.",
+   "explanation": "AWS evaluates all applicable policies together, and an explicit Deny in any of them (identity-based, resource-based, SCP, boundary) always wins over an Allow. MFA only matters when a policy has an MFA condition such as aws:MultiFactorAuthPresent, and this deny has none, so it applies regardless of how the session was created."
+  },
+  {
+   "domain": "Security & Compliance",
+   "homework": true,
+   "reviewOf": "2026-11-10#4",
+   "q": "A company hires a third-party monitoring vendor that runs its service from the vendor's own AWS account. The vendor needs read-only access to Amazon CloudWatch metrics and Amazon EC2 descriptions in the company's account. The company does not want to create long-term credentials for the vendor or manage access resource by resource. What is the recommended approach?",
+   "options": [
+    "Create an IAM user for the vendor and email it the user's access keys",
+    "Add resource-based policies to each EC2 instance and CloudWatch metric to grant the vendor's account access",
+    "Invite the vendor's account into the company's AWS Organization",
+    "Create an IAM role with read-only permissions that trusts the vendor's AWS account (with an external ID), and have the vendor assume it through AWS STS"
+   ],
+   "answer": [
+    3
+   ],
+   "hint": "Look for the option that gives temporary credentials and keeps all of the vendor's permissions in one place that the company controls.",
+   "explanation": "A cross-account IAM role that trusts the vendor's account lets the vendor call AWS STS AssumeRole for short-lived credentials, and one role policy controls everything it can do. Resource-based policies are not supported by many services (such as EC2 instances) and would have to be managed per resource, and access keys are long-term credentials."
+  },
+  {
+   "domain": "Cloud Technology & Services",
+   "homework": true,
+   "reviewOf": "2026-11-10#6",
+   "q": "After acquiring two companies, a business now has 25 VPCs across several AWS accounts in one Region and two data centers connected by AWS Site-to-Site VPN. It wants every network to reach every other one through a single central hub, where each new VPC needs only one attachment instead of many new peering links. Which AWS service should it use?",
+   "options": [
+    "AWS Transit Gateway",
+    "AWS Direct Connect",
+    "Additional VPC peering connections",
+    "AWS PrivateLink"
+   ],
+   "answer": [
+    0
+   ],
+   "hint": "You need a regional router that VPCs and VPN connections attach to, not a new physical link to AWS.",
+   "explanation": "AWS Transit Gateway is a hub-and-spoke regional router: VPCs and VPN or Direct Connect connections attach to it once, and it routes between all of them. AWS Direct Connect is a dedicated private connection from on premises to AWS; it does not route traffic between many VPCs, and VPC peering is point to point and not transitive."
+  },
+  {
+   "domain": "Cloud Technology & Services",
+   "q": "A company runs a business-critical application on Amazon EC2 instances with Amazon EBS volumes in one AWS Region. If that Region has a major outage, it must be running again in a second Region within minutes and lose no more than a few seconds of data, while paying as little as possible for idle resources in the second Region. Which service best meets these requirements?",
+   "options": [
+    "AWS Backup with daily cross-Region copies",
+    "Amazon S3 Cross-Region Replication",
+    "AWS Elastic Disaster Recovery",
+    "Amazon EC2 Auto Scaling"
+   ],
+   "answer": [
+    2
+   ],
+   "hint": "Look for continuous block-level replication into a low-cost staging area, with recovery instances launched only when needed.",
+   "explanation": "AWS Elastic Disaster Recovery continuously replicates servers' block storage into a low-cost staging area in the target Region, giving an RPO of seconds and an RTO of minutes by launching recovery instances on demand. Daily AWS Backup copies would mean hours of data loss and slower restores."
+  },
+  {
+   "domain": "Cloud Technology & Services",
+   "q": "A mobile app's backend uses Amazon API Gateway, several AWS Lambda functions, Amazon DynamoDB and calls to an external payment API. Some requests take 8 seconds, and developers need a service map and an end-to-end trace of each request showing which downstream call adds the delay. Which AWS service should they use?",
+   "options": [
+    "AWS X-Ray",
+    "AWS CloudTrail",
+    "AWS Config",
+    "Amazon Inspector"
+   ],
+   "answer": [
+    0
+   ],
+   "hint": "You want to follow one request as it travels through many components and see time spent in each.",
+   "explanation": "AWS X-Ray collects distributed traces across API Gateway, Lambda, DynamoDB and HTTP calls, and shows a service map and per-segment timing so the slow component is visible. AWS CloudTrail records who made AWS API calls for auditing; it does not measure application request latency."
+  },
+  {
+   "domain": "Security & Compliance",
+   "q": "A security team wants to find out whether any of the company's Amazon S3 buckets, IAM roles, or AWS KMS keys are shared with principals outside its AWS organization, and to be notified when a new policy grants such external access. Which AWS service provides this?",
+   "options": [
+    "Amazon Macie",
+    "AWS Trusted Advisor",
+    "AWS Shield",
+    "AWS IAM Access Analyzer"
+   ],
+   "answer": [
+    3
+   ],
+   "hint": "The question is about who can reach the resources from outside, based on their policies, not about what data is inside them.",
+   "explanation": "IAM Access Analyzer analyzes resource-based and trust policies and generates findings for resources shared with external entities outside the zone of trust (an account or the organization). Amazon Macie discovers sensitive data such as PII inside S3 objects; it does not analyze cross-account access grants across roles and keys."
+  },
+  {
+   "domain": "Cloud Concepts",
+   "q": "An engineering manager wants each product team to review its workload against the six pillars of AWS best practices, save a baseline milestone, see a list of high-risk and medium-risk issues with an improvement plan, and track progress at later reviews. Which AWS offering supports this process?",
+   "options": [
+    "AWS Trusted Advisor",
+    "AWS Well-Architected Tool",
+    "AWS Config conformance packs",
+    "AWS Health Dashboard"
+   ],
+   "answer": [
+    1
+   ],
+   "hint": "Think of the service built around answering questions per pillar for a specific workload.",
+   "explanation": "The AWS Well-Architected Tool guides teams through questions for each pillar for a defined workload, identifies high and medium risks, suggests an improvement plan and records milestones over time. AWS Trusted Advisor runs automated checks on account resources, but it does not run a question-based architecture review of a workload."
+  },
+  {
+   "domain": "Cloud Concepts",
+   "q": "During migration planning, a company's discovery finds that an old reporting application has had no users for a year, and that its on-premises CRM will be replaced with a commercial SaaS CRM product. Which TWO migration strategies apply to these two applications? (Choose two.)",
+   "options": [
+    "Retire",
+    "Rehost",
+    "Refactor",
+    "Repurchase",
+    "Relocate"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "hint": "One application is no longer needed at all; the other is being swapped for a product the company buys rather than moves.",
+   "explanation": "Retire means decommissioning applications that are no longer useful, and repurchase means moving to a different product, usually SaaS, instead of migrating the existing one. Rehost (lift and shift) would move the unused application or the old CRM as-is, which neither plan calls for."
+  },
+  {
+   "domain": "Billing, Pricing & Support",
+   "q": "A startup is moving an image-processing function to AWS Lambda. The function runs only when users upload files and is idle most of the day. How is the startup charged for the Lambda function itself?",
+   "options": [
+    "A fixed hourly fee for each function, whether or not it runs",
+    "The number of Amazon EC2 instances that Lambda launches behind the scenes",
+    "The number of requests and the duration of each invocation, based on the memory allocated",
+    "A monthly fee based on the size of the deployment package"
+   ],
+   "answer": [
+    2
+   ],
+   "hint": "Serverless pricing follows actual use; consider what happens to cost when nothing is invoked.",
+   "explanation": "Lambda charges per request and per unit of compute duration (GB-seconds, determined by allocated memory), so an idle function costs nothing for compute. There is no hourly charge for an idle function, and customers never pay for or see the underlying servers."
+  },
+  {
+   "domain": "Billing, Pricing & Support",
+   "q": "A company is estimating the data transfer charges for a new web application on Amazon EC2. Which type of data transfer is generally free of charge?",
+   "options": [
+    "Data transferred out from EC2 to the internet",
+    "Data transferred in from the internet to EC2",
+    "Data transferred between EC2 instances in different AWS Regions",
+    "Data transferred between EC2 instances in different Availability Zones"
+   ],
+   "answer": [
+    1
+   ],
+   "hint": "AWS usually charges for traffic leaving a location, not for traffic arriving.",
+   "explanation": "Inbound data transfer from the internet into AWS is generally not charged. Data transfer out to the internet, between Regions, and between Availability Zones are billed per GB."
+  }
+ ]
+}
